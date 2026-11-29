@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from urllib.error import HTTPError
 from financial_probe import check, safe_reason
 
+MAP = {'0': {'ticker': 'AAPL', 'cik_str': 1}}
+
 
 class FinancialProbeTests(unittest.TestCase):
     def test_verified_numbers_never_become_formal_entry(self):
@@ -17,7 +19,7 @@ class FinancialProbeTests(unittest.TestCase):
                             prior_operating_income=1,quality={'pass':True},
                             evidence_sha256='a'*64,submissions_sha256='b'*64,
                             source='https://data.sec.gov/example',cik='0000000001')
-            r=check(['AAPL','AAPL'],root,fetch=lambda _: {},collect=collect)
+            r=check(['AAPL','AAPL'],root,fetch=lambda _: MAP,collect=collect)
             self.assertEqual(calls,['AAPL'])
             self.assertEqual(r['status'],'NUMBERS_VERIFIED')
             self.assertFalse(r['may_register'])
@@ -29,7 +31,7 @@ class FinancialProbeTests(unittest.TestCase):
         def collect(symbol,*args,**kwargs):
             if symbol=='APLD':raise ValueError('conflicting reported quarter values; review restatement')
             raise RuntimeError('secret token=do-not-echo')
-        r=check(['APLD','NBIS'],fetch=lambda _: {},collect=collect)
+        r=check(['APLD','NBIS'],fetch=lambda _: MAP,collect=collect)
         self.assertEqual([x['reason'] for x in r['results']],
                          ['COMPARABLE_QUARTER_CONFLICT','SEC_DATA_UNVERIFIED'])
         self.assertNotIn('do-not-echo',str(r));self.assertFalse(r['may_register'])

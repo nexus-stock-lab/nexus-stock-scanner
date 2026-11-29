@@ -19,6 +19,15 @@ from strategy_rules import VERSION, financial_quality
 
 REVENUE_TAGS = ('RevenueFromContractWithCustomerExcludingAssessedTax',
                 'RevenueFromContractWithCustomerIncludingAssessedTax', 'Revenues', 'SalesRevenueNet')
+DOMESTIC_FORMS = ('10-Q', '10-K')
+FOREIGN_FORMS = ('6-K', '20-F', '40-F')
+FOREIGN_CONCEPTS = {
+    'us-gaap': (REVENUE_TAGS, 'OperatingIncomeLoss'),
+    'ifrs-full': (('Revenue',), 'ProfitLossFromOperatingActivities'),
+}
+NO_DOMESTIC_REPORT = 'no accepted quarterly US-GAAP report'
+NO_COMPARISON = 'latest report lacks unambiguous comparable quarterly revenue/operating income'
+NO_FOREIGN_COMPARISON = 'latest foreign SEC filing lacks one comparable consolidated quarterly pair'
 MAX_SEC_DOCUMENT_BYTES = 8_000_000
 TICKER_MAP_URL = 'https://www.sec.gov/files/company_tickers.json'
 EXCHANGE_MAP_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
@@ -121,18 +130,19 @@ def accepted_filings(submissions, at):
     return result
 
 
-def quarter_values(units, filings, relevant_end=None):
+def quarter_values(units, filings, relevant_end=None, forms=DOMESTIC_FORMS, *, derive=True):
     """Use accepted, non-amended consolidated USD facts and derive Q4 as FY-9M."""
     rows=[]
     for row in units:
-        if row.get('accn') not in filings or row.get('form') not in ('10-Q','10-K'):
+        filing = filings.get(row.get('accn'))
+        if not filing or row.get('form') not in forms or (filing.get('form') and filing['form'] != row['form']):
             continue
         if not row.get('start') or not row.get('end'):
             continue
         duration=(date.fromisoformat(row['end'])-date.fromisoformat(row['start'])).days+1
         rows.append({**row,'duration':duration,'accepted_at':filings[row['accn']]['accepted_at']})
     quarters=[dict(row) for row in rows if 70<=row['duration']<=100]
-    for annual in (row for row in rows if 330<=row['duration']<=400):
+    for annual in (row for row in rows if derive and 330<=row['duration']<=400):
         nine=[r for r in rows if r['start']==annual['start'] and 250<=r['duration']<=300
               and 70<=(date.fromisoformat(annual['end'])-date.fromisoformat(r['end'])).days<=100]
         if nine:
@@ -163,7 +173,7 @@ def extract_financials(symbol, facts, submissions, at, checked_at, evidence_sha2
     filings=accepted_filings(submissions,at)
     reports=[f for f in filings.values() if f['form'] in ('10-Q','10-K') and f['report_date']]
     if not reports:
-        raise ValueError('no accepted quarterly US-GAAP report')
+        raise ValueError(NO_DOMESTIC_REPORT)
     latest=max(reports,key=lambda f:(f['report_date'],f['accepted_at']))
     # An earnings release or amendment newer than the last structured report
     # prevents silently evaluating an outdated quarter.
@@ -172,43 +182,133 @@ def extract_financials(symbol, facts, submissions, at, checked_at, evidence_sha2
             if filing['form'] in ('10-Q/A','10-K/A') or (filing['form']=='8-K' and '2.02' in filing.get('items','')):
                 raise ValueError('newer official results/amendment require financial reconciliation')
     end=latest['report_date']
-    gaap=facts['facts']['us-gaap']
+    gaap=facts.get('facts', {}).get('us-gaap', {})
     # A complete comparison presented in the latest filing uses that filing's
     # current comparative basis, including explicit recasts of prior periods.
     # Never mix a recast revenue with an old-basis operating income. If the four
     # numbers are not all present there, retain the strict cross-filing check.
     latest_only={k:v for k,v in filings.items() if v is latest}
-    for basis,scope in (('SAME_LATEST_FILING',latest_only),('UNAMBIGUOUS_CROSS_FILING',filings)):
-        operating=quarter_values(gaap['OperatingIncomeLoss']['units']['USD'],scope,end)
-        for tag in REVENUE_TAGS:
-            if tag not in gaap:
-                continue
-            revenue=quarter_values(gaap[tag]['units'].get('USD',[]),scope,end)
-            current=[r for r in revenue if r['end']==end]
-            current_op=[r for r in operating if r['end']==end]
-            if len(current)!=1 or len(current_op)!=1 or current[0]['start']!=current_op[0]['start']:
-                continue
-            prior=[r for r in revenue if 350<=(date.fromisoformat(end)-date.fromisoformat(r['end'])).days<=380
-                   and 350<=(date.fromisoformat(current[0]['start'])-date.fromisoformat(r['start'])).days<=380]
-            if len(prior)!=1:
-                continue
-            old=prior[0]
-            old_op=[r for r in operating if r['start']==old['start'] and r['end']==old['end']]
-            if len(old_op)!=1:
-                continue
-            selected=(current[0],old,current_op[0],old_op[0])
-            accessions=sorted({a for r in selected for a in r.get('derived_from',[r['accn']])})
-            quality=financial_quality(*(r['val'] for r in selected))
-            return {'symbol':symbol,'period_end':end,'prior_period_end':old['end'],
-                    'revenue':current[0]['val'],'prior_revenue':old['val'],
-                    'operating_income':current_op[0]['val'],'prior_operating_income':old_op[0]['val'],
-                    'revenue_tag':tag,'quality':quality,'checked_at':checked_at,
-                    'published_at':latest['accepted_at'],'evidence_sha256':evidence_sha256,
-                    'comparison_basis':basis,'comparison_accessions':accessions,'rules_version':VERSION}
-    raise ValueError('latest report lacks unambiguous comparable quarterly revenue/operating income')
+    for basis, scope in (('SAME_LATEST_FILING', latest_only), ('UNAMBIGUOUS_CROSS_FILING', filings)):
+        if match := match_quarters(gaap, REVENUE_TAGS, 'OperatingIncomeLoss', 'USD', scope, end):
+            tag, selected = match
+            return financial_result(symbol, selected, tag, latest, basis, checked_at, evidence_sha256)
+    raise ValueError(NO_COMPARISON)
 
 
-def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, ticker_map=None):
+def match_quarters(concepts, revenue_tags, operating_tag, currency, filings, end,
+                   forms=DOMESTIC_FORMS):
+    def values(tag):
+        units = concepts.get(tag, {}).get('units', {}).get(currency, [])
+        return quarter_values(units, filings, end, forms, derive=forms == DOMESTIC_FORMS)
+
+    operating = values(operating_tag)
+    for tag in revenue_tags:
+        revenue = values(tag)
+        current = [row for row in revenue if row['end'] == end]
+        current_op = [row for row in operating if row['end'] == end]
+        if len(current) != 1 or len(current_op) != 1 or current[0]['start'] != current_op[0]['start']:
+            continue
+        prior = [row for row in revenue
+                 if 350 <= (date.fromisoformat(end) - date.fromisoformat(row['end'])).days <= 380
+                 and 350 <= (date.fromisoformat(current[0]['start']) - date.fromisoformat(row['start'])).days <= 380]
+        if len(prior) != 1:
+            continue
+        old = prior[0]
+        old_op = [row for row in operating if row['start'] == old['start'] and row['end'] == old['end']]
+        if len(old_op) == 1:
+            return tag, (current[0], old, current_op[0], old_op[0])
+    return None
+
+
+def financial_result(symbol, selected, tag, latest, basis, checked_at, evidence_sha256):
+    current, prior, operating, prior_operating = selected
+    accessions = sorted({a for row in selected for a in row.get('derived_from', [row['accn']])})
+    return {'symbol':symbol,'period_end':current['end'],'prior_period_end':prior['end'],
+            'revenue':current['val'],'prior_revenue':prior['val'],
+            'operating_income':operating['val'],'prior_operating_income':prior_operating['val'],
+            'revenue_tag':tag,'quality':financial_quality(*(row['val'] for row in selected)),
+            'checked_at':checked_at,'published_at':latest['accepted_at'],'evidence_sha256':evidence_sha256,
+            'comparison_basis':basis,'comparison_accessions':accessions,'rules_version':VERSION}
+
+
+def foreign_financials(symbol, facts, submissions, at, now):
+    filings = accepted_filings(submissions, at)
+    candidates = [(a, f) for a, f in filings.items()
+                  if f['form'].removesuffix('/A') in FOREIGN_FORMS]
+    if not candidates:
+        raise ValueError(NO_DOMESTIC_REPORT)
+    accession, latest = max(candidates, key=lambda pair: timestamp_ns(pair[1]['accepted_at']))
+    if latest['form'] not in FOREIGN_FORMS:
+        raise ValueError('newer official results/amendment require financial reconciliation')
+    # A later untagged release may change the result. Use only figures explicitly
+    # tagged in the newest accepted foreign filing, never an earlier filing.
+    scope = {accession: latest}
+    accepted_day = date.fromisoformat(latest['accepted_at'][:10])
+    matches = []
+    latest_end = ''
+    for taxonomy, (tags, operating_tag) in FOREIGN_CONCEPTS.items():
+        concepts = facts.get('facts', {}).get(taxonomy, {})
+        for currency, rows in concepts.get(operating_tag, {}).get('units', {}).items():
+            if not re.fullmatch(r'[A-Z]{3}', currency):
+                continue
+            values = quarter_values(rows, scope, forms=FOREIGN_FORMS, derive=False)
+            for tag in tags:
+                units = concepts.get(tag, {}).get('units', {}).get(currency, [])
+                values.extend(quarter_values(units, scope, forms=FOREIGN_FORMS, derive=False))
+            end = max((r['end'] for r in values if date.fromisoformat(r['end']) <= accepted_day), default='')
+            if not end:
+                continue
+            latest_end = max(latest_end, end)
+            if ((accepted_day - date.fromisoformat(end)).days <= 120
+                    and (match := match_quarters(concepts, tags, operating_tag, currency, scope,
+                                                  end, FOREIGN_FORMS))):
+                matches.append((taxonomy, currency, operating_tag, *match))
+    if len(matches) != 1:
+        raise ValueError(NO_FOREIGN_COMPARISON)
+    taxonomy, currency, operating_tag, tag, selected = matches[0]
+    if selected[0]['end'] != latest_end:
+        raise ValueError(NO_FOREIGN_COMPARISON)
+    result = financial_result(symbol, selected, tag, latest, 'SAME_LATEST_FOREIGN_FILING',
+                              now.isoformat(), 'pending')
+    result.update(accounting_taxonomy=taxonomy, reporting_currency=currency,
+                  operating_income_tag=operating_tag)
+    return result
+
+
+def fetch_company_concepts(cik, fetch):
+    concepts, sources = {}, {}
+    for tag in ('OperatingIncomeLoss', *REVENUE_TAGS):
+        url = f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{tag}.json'
+        try:
+            payload = fetch(url)
+        except HTTPError as exc:
+            if exc.code == 404:
+                continue
+            raise
+        if (int(payload['cik']) != int(cik) or payload.get('taxonomy') != 'us-gaap'
+                or payload.get('tag') != tag):
+            raise ValueError('SEC entity or concept mismatch')
+        concepts[tag] = {'units': payload['units']}
+        sources[tag] = {'source': url, 'raw_response_sha256': digest(payload)}
+    return {'cik': cik, 'facts': {'us-gaap': concepts}}, sources
+
+
+def verify_concept_overlap(aggregate, alternate, result):
+    original = aggregate.get('facts', {}).get('us-gaap', {})
+    accessions = set(result['comparison_accessions'])
+    for tag in (result['revenue_tag'], 'OperatingIncomeLoss'):
+        rows = original.get(tag, {}).get('units', {}).get('USD', [])
+        comparison = alternate['facts']['us-gaap'][tag]['units'].get('USD', [])
+        values = {(r.get('accn'), r.get('start'), r.get('end')): r['val'] for r in comparison
+                  if r.get('accn') in accessions}
+        for row in rows:
+            key = (row.get('accn'), row.get('start'), row.get('end'))
+            if key in values and row['val'] != values[key]:
+                raise ValueError('conflicting reported quarter values; review restatement')
+
+
+def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, ticker_map=None,
+                       *, include_documents=True):
     if ticker_map is None:
         ticker_map=load_ticker_map(fetch)
     matches=[r for r in ticker_map.values() if r['ticker'].replace('-','.')==symbol]
@@ -217,25 +317,60 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
     cik=f"{int(matches[0]['cik_str']):010d}"
     fact_url=f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json'
     sub_url=f'https://data.sec.gov/submissions/CIK{cik}.json'
-    facts,submissions=fetch(fact_url),fetch(sub_url)
-    if int(facts['cik'])!=int(cik) or int(submissions['cik'])!=int(cik):
+    submissions = fetch(sub_url)
+    if int(submissions['cik']) != int(cik):
         raise ValueError('SEC entity mismatch')
-    result=extract_financials(symbol,facts,submissions,at,now.isoformat(),'pending')
-    # Permanent proof keeps the actual relevant XBRL facts and source hashes,
-    # rather than repeatedly committing an issuer's entire multi-year dataset.
-    oldest=date.fromisoformat(result['prior_period_end']).replace(month=1,day=1)
-    selected={}
-    for tag in (result['revenue_tag'],'OperatingIncomeLoss'):
-        selected[tag]=[r for r in facts['facts']['us-gaap'][tag]['units']['USD']
-                       if r.get('start') and oldest<=date.fromisoformat(r['start'])
-                       and r['end']<=result['period_end']]
-    fsha=store_json(root,fact_url,{'selected_us_gaap_usd':selected,'raw_response_sha256':digest(facts)},now.isoformat())
+    sources = {}
+    try:
+        facts = fetch(fact_url)
+    except HTTPError as exc:
+        if exc.code not in (404, 500, 502, 503, 504):
+            raise
+        facts = None
+    except (URLError, TimeoutError, json.JSONDecodeError):
+        facts = None
+    if facts is not None and int(facts['cik']) != int(cik):
+        raise ValueError('SEC entity mismatch')
+    try:
+        result = extract_financials(symbol, facts or {}, submissions, at, now.isoformat(), 'pending')
+    except ValueError as exc:
+        if str(exc) == NO_DOMESTIC_REPORT:
+            result = foreign_financials(symbol, facts or {}, submissions, at, now)
+        elif str(exc) == NO_COMPARISON:
+            alternate, sources = fetch_company_concepts(cik, fetch)
+            result = extract_financials(symbol, alternate, submissions, at, now.isoformat(), 'pending')
+            verify_concept_overlap(facts or {}, alternate, result)
+            facts = alternate
+        else:
+            raise
+    taxonomy = result.get('accounting_taxonomy', 'us-gaap')
+    currency = result.get('reporting_currency', 'USD')
+    operating_tag = result.get('operating_income_tag', 'OperatingIncomeLoss')
+    # Keep evidence bytes for the exact comparison, and link each alternate concept to its SEC URL.
+    oldest = date.fromisoformat(result['prior_period_end']).replace(month=1, day=1)
+    selected = {}
+    for tag in (result['revenue_tag'], operating_tag):
+        selected[tag] = [r for r in facts['facts'][taxonomy][tag]['units'][currency]
+                         if r.get('start') and oldest <= date.fromisoformat(r['start'])
+                         and r['end'] <= result['period_end']]
+    if sources:
+        fact_url = sources[result['revenue_tag']]['source']
+        result['financial_acquisition'] = 'SEC_COMPANY_CONCEPT'
+        proof = {'selected_us_gaap_usd': selected, 'concept_sources': {k: sources[k] for k in selected}}
+    elif taxonomy != 'us-gaap' or 'reporting_currency' in result:
+        result['financial_acquisition'] = 'SEC_FOREIGN_COMPANY_FACTS'
+        proof = {'selected_consolidated_facts': selected, 'taxonomy': taxonomy, 'currency': currency,
+                 'raw_response_sha256': digest(facts)}
+    else:
+        proof = {'selected_us_gaap_usd': selected, 'raw_response_sha256': digest(facts)}
+    fsha = store_json(root, fact_url, proof, now.isoformat())
     accepted=accepted_filings(submissions,at)
     selected_accns={r['accn'] for rows in selected.values() for r in rows}
     ssha=store_json(root,sub_url,{'accepted_filings':{k:v for k,v in accepted.items() if k in selected_accns},
                                 'raw_response_sha256':digest(submissions)},now.isoformat())
     result.update(evidence_sha256=fsha,submissions_sha256=ssha,source=fact_url,cik=cik)
-    result['official_documents']=collect_documents(submissions,cik,at,now,root,symbol=symbol)
+    if include_documents:
+        result['official_documents']=collect_documents(submissions,cik,at,now,root,symbol=symbol)
     return result
 
 
