@@ -1,5 +1,5 @@
 {
-  "prepared_at": "2026-11-28T04:09:25.602801+09:00",
+  "prepared_at": "2026-11-30T08:31:38.903049+09:00",
   "decision_time_jst": "2026-11-30T23:45:00+09:00",
   "kind": "RESEARCH_ONLY",
   "source_sha256": "cb59c7bf78a2a214c499f83d616f38d2a1658839c29fce2624913e09b62d385b",
@@ -51441,6 +51441,60 @@
           "status": "ARCHIVED_NOT_REVIEWED"
         }
       ]
+    },
+    "AFYA": {
+      "symbol": "AFYA",
+      "period_end": "2026-09-30",
+      "prior_period_end": "2025-09-30",
+      "revenue": 985161000.0,
+      "prior_revenue": 928505000.0,
+      "operating_income": 304800000.0,
+      "prior_operating_income": 277433000.0,
+      "quality": {
+        "pass": true,
+        "revenue_growth_pct": 6.1018519017129735,
+        "operating_income": 304800000.0,
+        "prior_operating_income": 277433000.0
+      },
+      "reporting_currency": "BRL",
+      "checked_at": "2026-11-29T23:23:58.773220+00:00",
+      "published_at": "2026-11-12T21:22:30.000Z",
+      "comparison_basis": "SAME_FILED_CONSOLIDATED_STATEMENT",
+      "comparison_accessions": [
+        "0001292814-26-005281"
+      ],
+      "financial_acquisition": "SEC_FILED_STATEMENT",
+      "evidence_sha256": "547fe54a5df6cc19abc83367786ca68b5b26ddcb1b8e1340a60d6bd50ab91962",
+      "submissions_sha256": "1277c12ec93eec7faba28c8849e78c13be21891cbd2e1769df3cfdd9482c1d1e",
+      "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005281/ex99-1.htm",
+      "cik": "0001771007",
+      "rules_version": "nexus_rules_20261105_v3",
+      "official_documents": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005277/ex99-1.htm",
+          "published_at": "2026-11-12T21:14:02.000Z",
+          "evidence_sha256": "a7da776347e626fa55b4d241169533eeab468fb9754f57a1b3ecdbab17cf56c7",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004218/ex99-1.htm",
+          "published_at": "2026-08-13T20:04:51.000Z",
+          "evidence_sha256": "ae2909f4102408d672ac3a10e3f506a2838f4c61560c40ae36fa56ca4a60611d",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004684/ex99-1.htm",
+          "published_at": "2026-09-24T00:31:41.000Z",
+          "evidence_sha256": "e3544889b44ba6a13105b1034b11c311ddc337d5195a4a7f21c46ff4d52d6bf2",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005404/ex99-1.htm",
+          "published_at": "2026-11-25T21:52:04.000Z",
+          "evidence_sha256": "a9a0daaa891a2aeefd1f90209a58455fdaeed080bbd3d27a9ebe0b430e3352b0",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        }
+      ]
     }
   },
   "financial_audit": [
@@ -51451,11 +51505,6 @@
     },
     {
       "symbol": "INTR",
-      "status": "UNVERIFIED",
-      "reason": "ValueError"
-    },
-    {
-      "symbol": "AFYA",
       "status": "UNVERIFIED",
       "reason": "ValueError"
     },
@@ -51637,5 +51686,19 @@
       "index_evidence_sha256": "5f9aaa81f0c8d63536eae93188a303a5953407c25777dd14b5fdb7aea71ecef0"
     }
   },
-  "snapshot_sha256": "ff461a9278ed5f98cca7afb40b29833367effd5f61b9fdd73da3622177051d1f"
+  "preopen_financial_recovery": {
+    "kind": "PRE_DECISION_OFFICIAL_FINANCIAL_RECOVERY",
+    "symbol": "AFYA",
+    "original_snapshot_sha256": "ff461a9278ed5f98cca7afb40b29833367effd5f61b9fdd73da3622177051d1f",
+    "original_prepared_at": "2026-11-28T04:09:25.602801+09:00",
+    "original_financial_audit": {
+      "symbol": "AFYA",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    "financial_probe_run_id": 46323016013,
+    "financial_probe_artifact_id": 15334342931,
+    "artifact_sha256": "8daaf3c24cc2f7203b68c14affcf6a4ec23e1ed91a1c6a2e278792d09993d9fb"
+  },
+  "snapshot_sha256": "fe32b8e2b54823a1446939f1ed8ff992719295514275302fdd0a8990ca522749"
 }
