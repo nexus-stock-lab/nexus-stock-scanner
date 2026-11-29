@@ -1,10 +1,93 @@
 {
   "kind": "SOURCE_REVIEW_REPORT",
-  "research_sha256": "ff461a9278ed5f98cca7afb40b29833367effd5f61b9fdd73da3622177051d1f",
+  "research_sha256": "fe32b8e2b54823a1446939f1ed8ff992719295514275302fdd0a8990ca522749",
   "decision_time_jst": "2026-11-30T23:45:00+09:00",
-  "observed_at": "2026-11-30T07:43:37.472683+09:00",
+  "observed_at": "2026-11-30T08:47:40.948192+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
+    {
+      "symbol": "AFYA",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "financial_evidence_sha256": "547fe54a5df6cc19abc83367786ca68b5b26ddcb1b8e1340a60d6bd50ab91962",
+      "reasons": [
+        "no_material_business_impairment: Q3は増収・営業黒字で、11月25日公表は合併完了までは独立運営と記載。一方で株主承認済みの計画ではAfya法人とNasdaq上場株式が消滅する。規制承認と実施時期は未確定で、重大な事業・保有継続リスクがないとは確認できない。",
+        "next_earnings: 11月12日の決算発表はSECで確認し、11月30日NY枠は18暦日後。企業IRのイベント欄は動的表示であり、次回の正式日程も未公表の明示も確認できない。候補CSVの推定日付は承認根拠に用いない。"
+      ],
+      "assertions": {
+        "guidance_not_lowered": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005277/ex99-1.htm",
+          "published_at": "2026-11-12T21:14:02.000Z",
+          "evidence_sha256": "a7da776347e626fa55b4d241169533eeab468fb9754f57a1b3ecdbab17cf56c7",
+          "value": true,
+          "excerpt": "Revenue R$ 3,950 mn ≤ ∆ ≤ R$ 4,100 mn",
+          "rationale": "SECの8月13日第2四半期と11月12日第3四半期の同一FY2026連結売上見通しはともに39.50億～41.00億レアル。Q3は据え置きを明言。前回公式資料ハッシュ ae2909f4102408d672ac3a10e3f506a2838f4c61560c40ae36fa56ca4a60611d",
+          "checked_at": "2026-11-30T08:31:38.903049+09:00"
+        },
+        "decline_explanation_verified": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004684/ex99-1.htm",
+          "published_at": "2026-09-24T00:31:41.000Z",
+          "evidence_sha256": "e3544889b44ba6a13105b1034b11c311ddc337d5195a4a7f21c46ff4d52d6bf2",
+          "value": true,
+          "excerpt": "Afya’s Class A common shares would be delisted from Nasdaq",
+          "rationale": "SECの9月23日米国時間の契約発表は、合併後のNasdaq上場廃止・B3のみの上場と、非適格保有者の市場売却・FX等に依存する現金受取を公表。凍結済み日足では9月24日13.73ドルから9月29日11.82ドルまで下落。11月25日の株主承認後、11月27日は11.88ドルへ反発した。株式の受取条件と取引継続性の不確実性が織り込まれた可能性は合理的。全下落日について単一原因を確定したものではない。",
+          "checked_at": "2026-11-30T08:31:38.903049+09:00"
+        },
+        "no_material_business_impairment": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005404/ex99-1.htm",
+          "published_at": "2026-11-25T21:52:04.000Z",
+          "evidence_sha256": "a9a0daaa891a2aeefd1f90209a58455fdaeed080bbd3d27a9ebe0b430e3352b0",
+          "value": null,
+          "excerpt": "continue to conduct their activities and business decisions autonomously",
+          "rationale": "Q3は増収・営業黒字で、11月25日公表は合併完了までは独立運営と記載。一方で株主承認済みの計画ではAfya法人とNasdaq上場株式が消滅する。規制承認と実施時期は未確定で、重大な事業・保有継続リスクがないとは確認できない。",
+          "checked_at": "2026-11-30T08:31:38.903049+09:00"
+        },
+        "next_earnings": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005277/ex99-1.htm",
+          "published_at": "2026-11-12T21:14:02.000Z",
+          "evidence_sha256": "a7da776347e626fa55b4d241169533eeab468fb9754f57a1b3ecdbab17cf56c7",
+          "value": null,
+          "excerpt": "November 12, 2026",
+          "rationale": "11月12日の決算発表はSECで確認し、11月30日NY枠は18暦日後。企業IRのイベント欄は動的表示であり、次回の正式日程も未公表の明示も確認できない。候補CSVの推定日付は承認根拠に用いない。",
+          "checked_at": "2026-11-30T08:31:38.903049+09:00"
+        }
+      },
+      "official_documents": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005277/ex99-1.htm",
+          "published_at": "2026-11-12T21:14:02.000Z",
+          "evidence_sha256": "a7da776347e626fa55b4d241169533eeab468fb9754f57a1b3ecdbab17cf56c7",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004218/ex99-1.htm",
+          "published_at": "2026-08-13T20:04:51.000Z",
+          "evidence_sha256": "ae2909f4102408d672ac3a10e3f506a2838f4c61560c40ae36fa56ca4a60611d",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004684/ex99-1.htm",
+          "published_at": "2026-09-24T00:31:41.000Z",
+          "evidence_sha256": "e3544889b44ba6a13105b1034b11c311ddc337d5195a4a7f21c46ff4d52d6bf2",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005404/ex99-1.htm",
+          "published_at": "2026-11-25T21:52:04.000Z",
+          "evidence_sha256": "a9a0daaa891a2aeefd1f90209a58455fdaeed080bbd3d27a9ebe0b430e3352b0",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        }
+      ],
+      "issuer_ir": {
+        "symbol": "AFYA",
+        "kind": "IR_RESEARCH_ONLY",
+        "may_register": false,
+        "coverage_complete": false,
+        "documents": [],
+        "audit": [],
+        "registry_version": "official_ir_20261029_v1",
+        "status": "IR_SOURCE_NOT_CONFIGURED"
+      }
+    },
     {
       "symbol": "LINC",
       "status": "PASS",
@@ -168,16 +251,22 @@
   "counts": {
     "PASS": 1,
     "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 0
+    "INSUFFICIENT_EVIDENCE": 1
   },
-  "financial_pass_count": 1,
-  "direct_review_focus": [],
+  "financial_pass_count": 2,
+  "direct_review_focus": [
+    "AFYA"
+  ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-11-30T07:43:30.818843+09:00",
+    "observed_at": "2026-11-30T08:47:34.571078+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
+      {
+        "symbol": "AFYA",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
       {
         "symbol": "LINC",
         "status": "EXPLICIT_REVIEW_PRESERVED"

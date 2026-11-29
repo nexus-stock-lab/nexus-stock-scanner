@@ -1,0 +1,346 @@
+{
+  "kind": "SOURCE_REVIEW_QUEUE",
+  "research_sha256": "fe32b8e2b54823a1446939f1ed8ff992719295514275302fdd0a8990ca522749",
+  "decision_time_jst": "2026-11-30T23:45:00+09:00",
+  "started_at": "2026-11-30T08:47:34.571078+09:00",
+  "may_register": false,
+  "reference_only": false,
+  "collection_deadline_jst": "2026-12-01T05:45:00+09:00",
+  "results": [
+    {
+      "symbol": "AFYA",
+      "documents": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005277/ex99-1.htm",
+          "published_at": "2026-11-12T21:14:02.000Z",
+          "evidence_sha256": "a7da776347e626fa55b4d241169533eeab468fb9754f57a1b3ecdbab17cf56c7",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004218/ex99-1.htm",
+          "published_at": "2026-08-13T20:04:51.000Z",
+          "evidence_sha256": "ae2909f4102408d672ac3a10e3f506a2838f4c61560c40ae36fa56ca4a60611d",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426004684/ex99-1.htm",
+          "published_at": "2026-09-24T00:31:41.000Z",
+          "evidence_sha256": "e3544889b44ba6a13105b1034b11c311ddc337d5195a4a7f21c46ff4d52d6bf2",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1771007/000129281426005404/ex99-1.htm",
+          "published_at": "2026-11-25T21:52:04.000Z",
+          "evidence_sha256": "a9a0daaa891a2aeefd1f90209a58455fdaeed080bbd3d27a9ebe0b430e3352b0",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        }
+      ],
+      "errors": [],
+      "sec": {
+        "symbol": "AFYA",
+        "cik": "0001771007",
+        "source": "https://data.sec.gov/submissions/CIK0001771007.json",
+        "submissions_sha256": "ecf50757456ebd7e3163d02422260ef4981271a207617261f77e25a99f89b9a8",
+        "financial_status": "NOT_EVALUATED_SOURCE_REVIEW_ONLY",
+        "official_documents": []
+      },
+      "issuer_ir": {
+        "symbol": "AFYA",
+        "kind": "IR_RESEARCH_ONLY",
+        "may_register": false,
+        "coverage_complete": false,
+        "documents": [],
+        "audit": [],
+        "registry_version": "official_ir_20261029_v1",
+        "status": "IR_SOURCE_NOT_CONFIGURED"
+      },
+      "assertion_names": [
+        "guidance_not_lowered",
+        "decline_explanation_verified",
+        "no_material_business_impairment",
+        "next_earnings"
+      ],
+      "status": "EXPLICIT_SEMANTIC_REVIEW_REQUIRED",
+      "source_content_sha256": "df3c34aa710ec36fc5d27f49c8a54107894a4a46b857cbee23493f0be17658e5",
+      "source_content_changed": true,
+      "unresolved_items": [
+        {
+          "name": "no_material_business_impairment",
+          "reason": "Q3は増収・営業黒字で、11月25日公表は合併完了までは独立運営と記載。一方で株主承認済みの計画ではAfya法人とNasdaq上場株式が消滅する。規制承認と実施時期は未確定で、重大な事業・保有継続リスクがないとは確認できない。",
+          "action": "WORK_REVIEW_CHANGED_SOURCES"
+        },
+        {
+          "name": "next_earnings",
+          "reason": "11月12日の決算発表はSECで確認し、11月30日NY枠は18暦日後。企業IRのイベント欄は動的表示であり、次回の正式日程も未公表の明示も確認できない。候補CSVの推定日付は承認根拠に用いない。",
+          "action": "WORK_REVIEW_CHANGED_SOURCES"
+        }
+      ],
+      "collection_blockers": [
+        {
+          "status": "IR_SOURCE_NOT_CONFIGURED"
+        }
+      ],
+      "requires_revalidation_of_known_items": false,
+      "assessment_status": "EXISTING_ATTESTATION_PRESERVED"
+    },
+    {
+      "symbol": "LINC",
+      "documents": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_8k.htm",
+          "evidence_sha256": "987b5f7e68d2ed6b8b91737dbc24665d6caf1e5b0cfa0cf255e8a1f2cb111e91",
+          "published_at": "2026-11-09T21:18:52.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+          "evidence_sha256": "28e1f4bd63a1ff999357f516464f37c37d6b29fb6af18df716ada3cc1ed9fe6d",
+          "published_at": "2026-11-09T21:18:52.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_8k.htm",
+          "evidence_sha256": "75f85411b2ce680c2488258faf2c369b2bb16c25dadcbe27edac61f052b288f3",
+          "published_at": "2026-08-10T19:09:21.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+          "evidence_sha256": "f95cb42dc7fa9fe39dbc1b379356f5cb1c4981caeb5567cea0d717c588c2cb4d",
+          "published_at": "2026-08-10T19:09:21.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+          "evidence_sha256": "47d9a5274cc7955343c47ce4e275f1f95236eee1b854062b3605a524f4ba2c2d",
+          "published_at": "2026-11-09T21:58:46.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031995/ef20075880_10q.htm",
+          "evidence_sha256": "3731ae76f751d2b5aeb489789815346a29bcf90e62f3ee8302605e16946cb21e",
+          "published_at": "2026-08-10T18:57:43.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126028230/ef20077785_8k.htm",
+          "evidence_sha256": "9a6d15291444519e6fc057b8d567c1f8528510d5c8892b0579ee0d057d97b4ba",
+          "published_at": "2026-07-10T20:55:28.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126021084/ef20073367_8k.htm",
+          "evidence_sha256": "d0fd7a88f99d9b6de059d08cf670a5cba360604b2798e941b261bcacfcf691af",
+          "published_at": "2026-05-13T20:50:22.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_8k.htm",
+          "evidence_sha256": "b116a7d95ff7460e119ee084beb79ddad3b496f18fdf09bede184195bb610ba2",
+          "published_at": "2026-11-09T21:18:52.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+          "evidence_sha256": "bb40aab0138c95244416956395bc5f36e92ad7b374623f8c650a4256f7437b9d",
+          "published_at": "2026-11-09T21:18:52.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_8k.htm",
+          "evidence_sha256": "4f94ccdb2656e7f14688bd2a6fcdc520c286d33f4a17c96357cdb1c1e5ba4411",
+          "published_at": "2026-08-10T19:09:21.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+          "evidence_sha256": "2726332fec6eacafd172c56b74b42f742feeea9f0915092c6e4605bc522c92ed",
+          "published_at": "2026-08-10T19:09:21.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+          "evidence_sha256": "c3175f83ddd450c629a5f3c36d4b8db80cadb6e6845b0980a2f1d09204ceddb8",
+          "published_at": "2026-11-09T21:58:46.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031995/ef20075880_10q.htm",
+          "evidence_sha256": "38601892b000154fa5effbec9563f7b1e077bf09feb289382e9265ee61baa6df",
+          "published_at": "2026-08-10T18:57:43.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126028230/ef20077785_8k.htm",
+          "evidence_sha256": "49c218af1e9d746b2068b3b90dbd3fe66de7996858b9b545b4c004bf430277dc",
+          "published_at": "2026-07-10T20:55:28.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        },
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126021084/ef20073367_8k.htm",
+          "evidence_sha256": "78f7beee3e7d831912ac020c8fe7c800203d23e660f54cbac13cb65984e10278",
+          "published_at": "2026-05-13T20:50:22.000Z",
+          "status": "ARCHIVED_NOT_REVIEWED"
+        }
+      ],
+      "errors": [
+        "ASSESSMENT_BINDING_STALE_REVIEW_REQUIRED"
+      ],
+      "sec": {
+        "symbol": "LINC",
+        "cik": "0001286613",
+        "source": "https://data.sec.gov/submissions/CIK0001286613.json",
+        "submissions_sha256": "8dbe6951802a3a01bb0e8f830e6d8507bde50b748257018f4517fce36f31b61b",
+        "financial_status": "NOT_EVALUATED_SOURCE_REVIEW_ONLY",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_8k.htm",
+            "evidence_sha256": "b116a7d95ff7460e119ee084beb79ddad3b496f18fdf09bede184195bb610ba2",
+            "published_at": "2026-11-09T21:18:52.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+            "evidence_sha256": "bb40aab0138c95244416956395bc5f36e92ad7b374623f8c650a4256f7437b9d",
+            "published_at": "2026-11-09T21:18:52.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_8k.htm",
+            "evidence_sha256": "4f94ccdb2656e7f14688bd2a6fcdc520c286d33f4a17c96357cdb1c1e5ba4411",
+            "published_at": "2026-08-10T19:09:21.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+            "evidence_sha256": "2726332fec6eacafd172c56b74b42f742feeea9f0915092c6e4605bc522c92ed",
+            "published_at": "2026-08-10T19:09:21.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+            "evidence_sha256": "c3175f83ddd450c629a5f3c36d4b8db80cadb6e6845b0980a2f1d09204ceddb8",
+            "published_at": "2026-11-09T21:58:46.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031995/ef20075880_10q.htm",
+            "evidence_sha256": "38601892b000154fa5effbec9563f7b1e077bf09feb289382e9265ee61baa6df",
+            "published_at": "2026-08-10T18:57:43.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126028230/ef20077785_8k.htm",
+            "evidence_sha256": "49c218af1e9d746b2068b3b90dbd3fe66de7996858b9b545b4c004bf430277dc",
+            "published_at": "2026-07-10T20:55:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126021084/ef20073367_8k.htm",
+            "evidence_sha256": "78f7beee3e7d831912ac020c8fe7c800203d23e660f54cbac13cb65984e10278",
+            "published_at": "2026-05-13T20:50:22.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "issuer_ir": {
+        "symbol": "LINC",
+        "kind": "IR_RESEARCH_ONLY",
+        "may_register": false,
+        "coverage_complete": false,
+        "documents": [],
+        "audit": [
+          {
+            "status": "IR_INDEX_UNVERIFIED",
+            "reason": "IR_HTTP_403"
+          }
+        ],
+        "registry_version": "official_ir_20261029_v1",
+        "status": "IR_COLLECTION_ATTEMPTED"
+      },
+      "assertion_names": [
+        "guidance_not_lowered",
+        "decline_explanation_verified",
+        "no_material_business_impairment",
+        "next_earnings"
+      ],
+      "status": "EXPLICIT_SEMANTIC_REVIEW_REQUIRED",
+      "source_content_sha256": "40c23222ad3854ac9345df480aa07bf34a65f9147bf845b20174f228857a082d",
+      "source_content_changed": false,
+      "unresolved_items": [
+        {
+          "name": "guidance_not_lowered",
+          "reason": "11月9日開示で同一2026年通期の売上見通しを590–600百万ドルから600–605百万ドルへ引き上げた。入学者見通しの上限縮小は売上見通しと区別した。11月29日確認時点のSEC提出一覧では、その後の新しい決算または業績修正は見当たらない。",
+          "action": "RESOLVE_EXISTING_EVIDENCE_GAP"
+        },
+        {
+          "name": "decline_explanation_verified",
+          "reason": "保存済み日足で8月7日40.99ドルから8月10日30.77ドルへ下落。8月10日の8-K添付資料は募集から入学への転換低下を説明し、11月9日資料は転換率が従来水準へ改善し、入学者は前年同期比14.2%増と報告した。決算発表と価格変化が同日に重なり、後続開示に改善があるため、当時の下落に一時的な業務要因が寄与したとの推論を支持する。市場要因の寄与や、その後も続く株価低迷の全因果は確定できない。",
+          "action": "RESOLVE_EXISTING_EVIDENCE_GAP"
+        },
+        {
+          "name": "no_material_business_impairment",
+          "reason": "11月9日10-Qの流動性、債務、認定、訴訟の記述を検討。自社株買いに伴う債務契約違反は貸し手が免除し、資金調達枠と認定を維持している。証券訴訟、Title IV依存、設備投資超過は残存リスク。11月29日時点のSEC一覧に後続の重大な毀損を裏付ける新規決算・8-Kを確認できず、既存の事業継続を支持する証拠を採用した。",
+          "action": "RESOLVE_EXISTING_EVIDENCE_GAP"
+        },
+        {
+          "name": "next_earnings",
+          "reason": "公式IRのUpcoming Eventsは今後の予定なしと表示し、直近の決算イベントは11月9日。11月30日NY枠は21暦日後であり、次回日程未公表の既存v3例外を適用する。新規発表時は既存の決算除外条件を優先する。",
+          "action": "RESOLVE_EXISTING_EVIDENCE_GAP"
+        }
+      ],
+      "collection_blockers": [
+        {
+          "status": "IR_INDEX_UNVERIFIED",
+          "reason": "IR_HTTP_403"
+        },
+        {
+          "status": "IR_COLLECTION_ATTEMPTED"
+        }
+      ],
+      "requires_revalidation_of_known_items": false,
+      "assessment_status": "EXISTING_ATTESTATION_PRESERVED"
+    }
+  ],
+  "completed_at": "2026-11-30T08:47:40.545544+09:00",
+  "financial_pass_count": 2,
+  "financial_collection_gaps": [
+    {
+      "symbol": "XP",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "INTR",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "VERA",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "B",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "AVBP",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "EMBJ",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    },
+    {
+      "symbol": "TGS",
+      "status": "UNVERIFIED",
+      "reason": "ValueError"
+    }
+  ],
+  "human_review_required": true,
+  "next_checkpoint_jst": "2026-11-30T23:45:00+09:00"
+}
