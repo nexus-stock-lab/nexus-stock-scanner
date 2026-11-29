@@ -307,8 +307,18 @@ def verify_concept_overlap(aggregate, alternate, result):
                 raise ValueError('conflicting reported quarter values; review restatement')
 
 
+def public_statement_html(url):
+    request = Request(url, headers={'User-Agent': sec_user_agent(), 'Accept': 'text/html'})
+    time.sleep(0.2)
+    with sec_open(request, timeout=10) as response:
+        raw = response.read(MAX_SEC_DOCUMENT_BYTES + 1)
+        if response.url != url or len(raw) > MAX_SEC_DOCUMENT_BYTES:
+            raise ValueError('invalid SEC financial statement response')
+        return raw
+
+
 def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, ticker_map=None,
-                       *, include_documents=True):
+                       *, include_documents=True, fetch_html=public_statement_html):
     if ticker_map is None:
         ticker_map=load_ticker_map(fetch)
     matches=[r for r in ticker_map.values() if r['ticker'].replace('-','.')==symbol]
@@ -321,6 +331,7 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
     if int(submissions['cik']) != int(cik):
         raise ValueError('SEC entity mismatch')
     sources = {}
+    statement = None
     try:
         facts = fetch(fact_url)
     except HTTPError as exc:
@@ -335,7 +346,15 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
         result = extract_financials(symbol, facts or {}, submissions, at, now.isoformat(), 'pending')
     except ValueError as exc:
         if str(exc) == NO_DOMESTIC_REPORT:
-            result = foreign_financials(symbol, facts or {}, submissions, at, now)
+            try:
+                result = foreign_financials(symbol, facts or {}, submissions, at, now)
+            except ValueError as foreign_exc:
+                if str(foreign_exc) != NO_FOREIGN_COMPARISON:
+                    raise
+                from sec_financial_statements import archived_statement
+                statement = archived_statement(cik, submissions, accepted_filings(submissions, min(at, now)), fetch_html)
+                if statement is None:
+                    raise
         elif str(exc) == NO_COMPARISON:
             alternate, sources = fetch_company_concepts(cik, fetch)
             result = extract_financials(symbol, alternate, submissions, at, now.isoformat(), 'pending')
@@ -343,6 +362,29 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
             facts = alternate
         else:
             raise
+    accepted = accepted_filings(submissions, at)
+    if statement is not None:
+        accession = statement['accession']
+        published_at = accepted[accession]['accepted_at']
+        figures = financial_quality(*statement['amounts'])
+        current, prior, operating, prior_operating = map(float, statement['amounts'])
+        source = statement['source']
+        fsha = store_json(root, source, statement, now.isoformat())
+        related = [accession, *(x['accession'] for x in statement['newer_governance_filings'])]
+        ssha = store_json(root, sub_url, {'accepted_filings': {key: accepted[key] for key in related},
+                                        'raw_response_sha256': digest(submissions)}, now.isoformat())
+        result = {'symbol': symbol, 'period_end': statement['period_end'],
+                  'prior_period_end': statement['prior_period_end'], 'revenue': current,
+                  'prior_revenue': prior, 'operating_income': operating, 'prior_operating_income': prior_operating,
+                  'quality': figures, 'reporting_currency': statement['currency'], 'checked_at': now.isoformat(),
+                  'published_at': published_at, 'comparison_basis': 'SAME_FILED_CONSOLIDATED_STATEMENT',
+                  'comparison_accessions': [accession], 'financial_acquisition': 'SEC_FILED_STATEMENT',
+                  'evidence_sha256': fsha, 'submissions_sha256': ssha, 'source': source, 'cik': cik,
+                  'rules_version': VERSION}
+        if include_documents:
+            result['official_documents'] = collect_documents(submissions, cik, at, now, root, symbol=symbol,
+                                                              include_foreign=True)
+        return result
     taxonomy = result.get('accounting_taxonomy', 'us-gaap')
     currency = result.get('reporting_currency', 'USD')
     operating_tag = result.get('operating_income_tag', 'OperatingIncomeLoss')
@@ -364,13 +406,13 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
     else:
         proof = {'selected_us_gaap_usd': selected, 'raw_response_sha256': digest(facts)}
     fsha = store_json(root, fact_url, proof, now.isoformat())
-    accepted=accepted_filings(submissions,at)
     selected_accns={r['accn'] for rows in selected.values() for r in rows}
     ssha=store_json(root,sub_url,{'accepted_filings':{k:v for k,v in accepted.items() if k in selected_accns},
                                 'raw_response_sha256':digest(submissions)},now.isoformat())
     result.update(evidence_sha256=fsha,submissions_sha256=ssha,source=fact_url,cik=cik)
     if include_documents:
-        result['official_documents']=collect_documents(submissions,cik,at,now,root,symbol=symbol)
+        result['official_documents']=collect_documents(submissions,cik,at,now,root,symbol=symbol,
+                                                        include_foreign='reporting_currency' in result)
     return result
 
 
@@ -390,7 +432,7 @@ def collect_company_documents(symbol,at,now,root=Path('input'),fetch=public_json
             'official_documents':collect_documents(submissions,cik,at,now,root,symbol=symbol)}
 
 
-def collect_documents(submissions, cik, at, now, root, symbol=None, clock=None):
+def collect_documents(submissions, cik, at, now, root, symbol=None, clock=None, *, include_foreign=False):
     """Archive latest official filings and 99.1 earnings exhibits for review.
 
     Source collection is automatic. It does not itself assert guidance, explain
@@ -426,9 +468,12 @@ def collect_documents(submissions, cik, at, now, root, symbol=None, clock=None):
                 self.anchor[1]+=data
             for row in self.rows:row[0].append(data)
     recent=submissions['filings']['recent'];items=[]
+    forms = ('8-K', '10-Q', '10-K', '10-Q/A', '10-K/A')
+    if include_foreign:
+        forms += (*FOREIGN_FORMS, '6-K/A', '20-F/A', '40-F/A')
     for i,acc in enumerate(recent['accessionNumber']):
         accepted=recent['acceptanceDateTime'][i]
-        if timestamp_ns(accepted)>timestamp_ns(at.isoformat()) or recent['form'][i] not in ('8-K','10-Q','10-K','10-Q/A','10-K/A'):
+        if timestamp_ns(accepted)>timestamp_ns(at.isoformat()) or recent['form'][i] not in forms:
             continue
         fields=recent.get('items',[])
         earnings=recent['form'][i]=='8-K' and i<len(fields) and '2.02' in fields[i]
