@@ -6,7 +6,7 @@ on:
       phase:
         description: 'prepare=広域調査 / cycle=時間別判定・照合 / track=保有追跡（finalize/reconcileは旧方式の診断）'
         type: choice
-        options: [prepare, cycle, finalize, reconcile, track, gemini_probe, ir_probe, gemini_ir_probe]
+        options: [prepare, cycle, finalize, reconcile, track, gemini_probe, ir_probe, gemini_ir_probe, financial_probe]
         default: prepare
   schedule:
     - cron: '0 9 * * 1-5'
@@ -64,8 +64,17 @@ jobs:
         if: env.PHASE == 'ir_probe'
         timeout-minutes: 10
         run: python issuer_ir.py
+      - name: Verify SEC quarterly data through independent endpoints without ledger writes
+        if: env.PHASE == 'financial_probe'
+        timeout-minutes: 10
+        env:
+          NEXUS_SEC_USER_AGENT: ${{ secrets.NEXUS_SEC_USER_AGENT || vars.NEXUS_SEC_USER_AGENT }}
+        run: |
+          python financial_probe.py --symbols MSFT --pending-from-latest --allow-holds \
+            --verify-alternate MSFT --evidence-root output/financial_probe_evidence
+          test -z "$(git status --porcelain -- input)"
       - name: Run approved paper-validation phase
-        if: env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe' && env.PHASE != 'ir_probe'
+        if: env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe' && env.PHASE != 'ir_probe' && env.PHASE != 'financial_probe'
         env:
           ALPACA_DATA_KEY: ${{ secrets.ALPACA_DATA_KEY }}
           ALPACA_DATA_SECRET: ${{ secrets.ALPACA_DATA_SECRET }}
@@ -107,7 +116,7 @@ jobs:
             python git_persistence.py
           fi
       - name: Persist Gemini request budget even on failure
-        if: always() && (env.PHASE == 'gemini_probe' || env.PHASE == 'gemini_ir_probe' || vars.NEXUS_GEMINI_SHADOW_ENABLED == 'true' || env.NEXUS_AUTOMATED_REVIEW_ENABLED == 'true')
+        if: always() && env.PHASE != 'financial_probe' && (env.PHASE == 'gemini_probe' || env.PHASE == 'gemini_ir_probe' || vars.NEXUS_GEMINI_SHADOW_ENABLED == 'true' || env.NEXUS_AUTOMATED_REVIEW_ENABLED == 'true')
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
@@ -127,7 +136,7 @@ jobs:
             python git_persistence.py
           fi
       - name: Persist research, raw evidence and paper ledger on current branch
-        if: success() && env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe'
+        if: success() && env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe' && env.PHASE != 'financial_probe'
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
@@ -158,6 +167,8 @@ jobs:
             output/gemini_probe.json
             output/issuer_ir_probe.json
             output/issuer_ir_status.json
+            output/financial_probe.json
+            output/financial_probe_evidence/
             output/trade_report.json
             output/dividend_report.json
             output/trade_log.csv

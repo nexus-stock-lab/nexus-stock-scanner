@@ -1,12 +1,16 @@
 import copy
 import io
+import json
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 from urllib.error import HTTPError
 from historical_probe import decision
-from official_data import (EXCHANGE_MAP_URL, TICKER_MAP_URL, accepted_filings, extract_financials,
-                           load_ticker_map, public_json, quarter_values, sec_user_agent)
+from official_data import (EXCHANGE_MAP_URL, TICKER_MAP_URL, accepted_filings, collect_financials,
+                           extract_financials, foreign_financials, load_ticker_map, public_json,
+                           quarter_values, sec_user_agent)
 
 AT=decision('2026-10-23T23:45:00+09:00')
 
@@ -24,6 +28,53 @@ def facts():
                               'OperatingIncomeLoss':{'units':{'USD':factrows(-5,-10)}}}}}
 
 class OfficialDataTests(unittest.TestCase):
+    def test_companyconcept_falls_back_and_archives_matching_comparisons(self):
+        mapping = {'0': {'ticker': 'TEST', 'cik_str': 1}}
+        submission = {**filings(), 'cik': 1}
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            if '/submissions/' in url:
+                return submission
+            if '/companyfacts/' in url:
+                raise HTTPError(url, 503, 'unavailable', None, None)
+            tag = url.rsplit('/', 1)[-1].removesuffix('.json')
+            if tag not in facts()['facts']['us-gaap']:
+                raise HTTPError(url, 404, 'tag unavailable', None, None)
+            return {'cik': 1, 'taxonomy': 'us-gaap', 'tag': tag,
+                    **facts()['facts']['us-gaap'][tag]}
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = collect_financials('TEST', AT, AT, root, fetch, mapping, include_documents=False)
+            evidence = json.loads((root/'official_evidence'/(output['evidence_sha256']+'.json')).read_text())
+        self.assertEqual(output['financial_acquisition'], 'SEC_COMPANY_CONCEPT')
+        self.assertEqual((output['revenue'], output['prior_revenue']), (110, 100))
+        self.assertEqual(output['comparison_accessions'], ['a', 'b'])
+        self.assertEqual(set(evidence['payload']['concept_sources']), {'Revenues', 'OperatingIncomeLoss'})
+        self.assertEqual(len(calls), 7)
+
+    def test_foreign_latest_filing_requires_same_accession_and_currency(self):
+        submission = {'filings': {'recent': {'accessionNumber': ['a', 'future'],
+                                              'acceptanceDateTime': ['2026-08-01T00:00:00Z', '2026-10-24T00:00:00Z'],
+                                              'reportDate': ['', ''], 'form': ['6-K', '6-K']}}}
+        def rows(current, prior):
+            return [{**row, 'form': '6-K', 'accn': 'a'} for row in factrows(current, prior)]
+        gaap = {'Revenue': {'units': {'EUR': rows(110, 100)}},
+                'ProfitLossFromOperatingActivities': {'units': {'EUR': rows(-5, -10)}}}
+        alternate = {'facts': {'ifrs-full': gaap}}
+        result = foreign_financials('TEST', alternate, submission, AT, AT)
+        self.assertEqual((result['reporting_currency'], result['comparison_accessions']), ('EUR', ['a']))
+        self.assertTrue(result['quality']['pass'])
+        conflict = copy.deepcopy(alternate)
+        conflict['facts']['ifrs-full']['Revenue']['units']['EUR'][1]['accn'] = 'future'
+        with self.assertRaisesRegex(ValueError, 'latest foreign SEC filing lacks'):
+            foreign_financials('TEST', conflict, submission, AT, AT)
+        submission['filings']['recent']['acceptanceDateTime'][1] = '2026-10-21T00:00:00Z'
+        with self.assertRaisesRegex(ValueError, 'latest foreign SEC filing lacks'):
+            foreign_financials('TEST', alternate, submission, AT, AT)
+
     def test_sec_json_retries_transient_failure_after_provider_delay(self):
         response = io.BytesIO(b'{"cik": 1}')
         response.url = TICKER_MAP_URL
