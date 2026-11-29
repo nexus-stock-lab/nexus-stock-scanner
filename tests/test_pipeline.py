@@ -291,6 +291,27 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(json.loads(archived.read_text())['trades']),2)
         self.assertEqual(Path('input/trades.csv').read_bytes(),before)
 
+    def test_finra_id_collision_advances_only_without_ambiguous_exit(self):
+        self.enter()
+        now = AT + timedelta(minutes=19)
+        def interval(price):
+            def fetch(symbol,start,end,*args):
+                common={'i':7,'x':'D','z':'C','c':['@']}
+                return {'symbol':symbol,'start':start.isoformat(),'end':end.isoformat(),
+                        'complete':True,'feed':'sip','retrieved_at':now.isoformat(),
+                        'trades':[{**common,'t':(start+timedelta(seconds=1)).isoformat(),'p':100},
+                                  {**common,'t':(start+timedelta(seconds=2)).isoformat(),'p':price}]}
+            return fetch
+        corporate=lambda *a:{'clear':True,'pages':[]}
+        blocked=track_positions(now,fetch_interval=interval(200),fetch_corporate=corporate)
+        self.assertIn('ambiguous FINRA trade at exit',blocked['positions'][0]['reason'])
+        ready=track_positions(now,fetch_interval=interval(101),fetch_corporate=corporate)
+        self.assertEqual(ready['positions'][0]['status'],'HISTORY_READY')
+        with contextlib.redirect_stdout(io.StringIO()):run(now)
+        row=list(csv.DictReader(Path('input/trades.csv').read_text().splitlines()))[0]
+        self.assertEqual(row['status'],'OPEN')
+        self.assertEqual(row['tracked_through_jst'],(now-timedelta(minutes=16)).isoformat())
+
     def test_bounded_replay_resumes_without_restarting_again(self):
         self.late_impairment();now=AT+timedelta(hours=1)
         def empty(symbol,start,end,*args):

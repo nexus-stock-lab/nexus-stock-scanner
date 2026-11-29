@@ -213,6 +213,8 @@ def settle(ledger, streams, now):
                                    'MAX_90_DAYS' if at>=deadline else
                                    'SCENARIO_DETERIORATION' if scenario_at is not None and at>=scenario_at else '')
                 if any(reasons):
+                    if any(record[0].get('ambiguous_trade_identity') for record in group):
+                        raise ValueError('ambiguous FINRA trade at exit; cursor unchanged')
                     if len({r[3] for r in group})!=1:
                         raise ValueError('ambiguous simultaneous exit price; cursor unchanged')
                     selected_exit=(*group[0],reasons[0]);break
