@@ -74,6 +74,32 @@ def require_current_disclosures(symbol, reviewed_at, root, day):
                 raise ValueError('New official disclosure after review: explicit re-review required')
 
 
+REVIEW_FOCUS_LIMIT = 3
+
+
+def prior_unresolved(root, day):
+    """Carry forward work order only. Decisions remain bound to current evidence."""
+    earlier = sorted(path for path in (Path(root)/'review_reports').glob('????-??-??.json')
+                     if path.stem < str(day))
+    if not earlier:
+        return {}
+    try:
+        prior = read(earlier[-1])
+        focused = set(prior.get('direct_review_focus', []))
+        return {row['symbol']: int(row['symbol'] in focused) for row in prior.get('results', [])
+                if row.get('status') == 'INSUFFICIENT_EVIDENCE'}
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}
+
+
+def review_priority(research, carry, symbol):
+    rows = research.get('rows', [])
+    for index, row in enumerate(rows):
+        if row['symbol'] == symbol:
+            return (row.get('secondary_status') != '二次調査候補', carry.get(symbol, 2), index)
+    return (True, carry.get(symbol, 2), len(rows))
+
+
 def inventory(research, now, root=Path('input'), promote=False):
     """Review every financial PASS, independent of row order, R:R or AI budget.
 
@@ -230,6 +256,11 @@ def inventory(research, now, root=Path('input'), promote=False):
     report['counts'] = {status:sum(r['status']==status for r in report['results'])
                         for status in ('PASS','FAIL','INSUFFICIENT_EVIDENCE')}
     report['financial_pass_count'] = len(report['results'])
+    carry = prior_unresolved(root, day)
+    pending = sorted((row['symbol'] for row in report['results']
+                      if row['status'] == 'INSUFFICIENT_EVIDENCE'),
+                     key=lambda symbol: review_priority(research, carry, symbol))
+    report['direct_review_focus'] = pending[:REVIEW_FOCUS_LIMIT]
     return report
 
 

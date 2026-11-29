@@ -53,6 +53,22 @@ class WorkflowTests(unittest.TestCase):
         self.seal();r=self.run_report()
         self.assertEqual(r['financial_pass_count'],3)
         self.assertEqual(r['counts']['INSUFFICIENT_EVIDENCE'],3)
+
+    def test_focus_caps_work_and_prior_unselected_candidates_get_first_turn(self):
+        self.research['rows'] = [{'symbol': s, 'secondary_status': '二次調査候補'}
+                                 for s in ('AAA', 'BBB', 'CCC', 'DDD')]
+        for symbol in ('AAA', 'BBB', 'CCC', 'DDD'):
+            self.research['financials'][symbol] = {**self.financials, 'symbol': symbol}
+        yesterday = (AT - timedelta(days=1)).date().isoformat()
+        write_verified(self.root/'review_reports'/(yesterday+'.json'), {
+            'direct_review_focus': ['AAA', 'BBB', 'CCC'],
+            'results': [{'symbol': s, 'status': 'INSUFFICIENT_EVIDENCE'}
+                        for s in ('AAA', 'BBB', 'CCC', 'DDD', 'TEST')],
+        })
+        self.seal()
+        report = self.run_report()
+        self.assertEqual(report['financial_pass_count'], 5)
+        self.assertEqual(report['direct_review_focus'], ['DDD', 'AAA', 'BBB'])
     def test_unknown_never_creates_an_approval(self):
         self.assessment(None);r=self.run_report(True)
         self.assertEqual(r['counts']['INSUFFICIENT_EVIDENCE'],1)

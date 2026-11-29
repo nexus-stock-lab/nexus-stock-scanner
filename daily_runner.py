@@ -14,7 +14,7 @@ from market_calendar import JST, latest_due_decision, next_decision, session_at
 from paper_engine import digest, run, settle, instant, validate_ledger, scenario_replay_request
 from price_policy import history_candidate
 from strategy_rules import VERSION, build_plan, technical_levels
-from official_data import collect_financials, public_json, verify_review_documents
+from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
 from market_provider import verified_reference, corporate_state, collect_interval, normalized_stream
 from review_intake import load_confirmed_review
 from disclosure_guard import fetch_disclosures
@@ -87,7 +87,7 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
                 monitored.append({'symbol':trade['symbol']});known.add(trade['symbol'])
     if collect_official and monitored:
         try:
-            mapping=public_json('https://www.sec.gov/files/company_tickers.json')
+            mapping=load_ticker_map(public_json)
         except Exception:
             mapping=None
             value['financial_audit'].append({'status':'SEC_MAPPING_UNAVAILABLE'})
@@ -99,7 +99,10 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
                         raise ValueError('official data collection missed decision')
                     value['financials'][row['symbol']]=collect_financials(row['symbol'],at,collected,root,ticker_map=mapping)
                 except Exception as exc:
-                    value['financial_audit'].append({'symbol':row['symbol'],'status':'UNVERIFIED','reason':type(exc).__name__})
+                    audit = {'symbol':row['symbol'],'status':'UNVERIFIED','reason':type(exc).__name__}
+                    if type(exc) is ValueError:
+                        audit['detail'] = str(exc)[:200]
+                    value['financial_audit'].append(audit)
                 from issuer_ir import collect_issuer_ir
                 value['issuer_ir'][row['symbol']]=collect_issuer_ir(row['symbol'],at,datetime.now(JST),root)
     if collect_official:
@@ -388,7 +391,7 @@ def refresh_scenarios(now, root=Path('input'), out=Path('output')):
         return
     financials={};audit=[]
     try:
-        mapping=public_json('https://www.sec.gov/files/company_tickers.json')
+        mapping=load_ticker_map(public_json)
     except Exception:
         mapping=None
     for row in rows:
