@@ -481,6 +481,9 @@ def track_positions(now, root=Path('input'), out=Path('output'), fetch_interval=
                     raise ValueError(str(exc)+'; rejected interval evidence: '+str(failed_path)) from exc
                 # Store exact selected exit evidence; source data for non-exit
                 # prints are attested by a hash/range rather than bloating git.
+                if any(event.get('ambiguous_trade_identity') for event in stream['trades']):
+                    raw_path = root/'market_evidence'/f'{digest(raw)}.json'
+                    write_json(raw_path,raw)
                 write_json(proof_path,proof)
                 events.extend(stream['trades']);chunks.append(str(proof_path));cursor=end;limit-=1;used+=1
                 trial={**stream,'coverage_start':start.isoformat(),'trades':events}

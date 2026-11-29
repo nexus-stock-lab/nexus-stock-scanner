@@ -158,15 +158,23 @@ def normalized_stream(raw, corporate, evidence_uri):
         if not timestamp_ns(session['open'].isoformat()) <= stamp < timestamp_ns(session['close'].isoformat()):
             continue
         identity=(day,str(row['i']),row['x'],row['z'])
-        if identity in seen:
-            if seen[identity] != (stamp,float(row['p'])):
-                raise ValueError('conflicting trade identity')
+        siblings = seen.setdefault(identity, {})
+        observation = (stamp, float(row['p']))
+        if observation in siblings:
             continue
-        seen[identity]=(stamp,float(row['p']))
+        # UTP FINRA IDs are scoped by sub-market center, a field absent
+        # from Alpaca's historical trades. Preserve the competing prints.
+        if siblings and (row['x'], row['z']) != ('D', 'C'):
+            raise ValueError('conflicting trade identity')
         q={'symbol':raw['symbol'],'kind':'trade','market_time':row['t'],
                         'retrieved_at':raw['retrieved_at'],'price':float(row['p']),
                         'source':'Alpaca historical SIP','evidence_uri':evidence_uri,
                         'trade_id':row['i'],'exchange':row['x'],'tape':row['z'],'update_state':row.get('u')}
+        if siblings:
+            for previous in siblings.values():
+                previous['ambiguous_trade_identity'] = True
+            q['ambiguous_trade_identity'] = True
+        siblings[observation] = q
         # Preserve every distinct actual print. Settlement decides whether a
         # same-time group is harmless or makes the exit price unknowable.
         by_time.setdefault(stamp,[]).append(q)
