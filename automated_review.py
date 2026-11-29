@@ -129,8 +129,6 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
     candidates=sorted(s for s,f in research['financials'].items() if f.get('quality',{}).get('pass') is True)
     state_path=root/'automated_review_state.json'
     state=strict_json(state_path.read_text()) if state_path.exists() else {}
-    after=state.get('last_symbol','')
-    candidates=[s for s in candidates if s>after]+[s for s in candidates if s<=after]
     collected={x['symbol']:x for x in (queue or {}).get('results',[])}
     def review_input(symbol, financials, observed):
         # The collection receipts supplement, never mutate, frozen financials.
@@ -161,6 +159,14 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
 
     # Preserve the round-robin order within each group, but spend the next
     # available request on completing an already validated first pass.
+    from review_workflow import REVIEW_FOCUS_LIMIT, prior_unresolved, review_priority
+    carry = prior_unresolved(root, day)
+    touched = set()
+    candidates.sort(key=lambda symbol: review_priority(research, carry, symbol))
+    after = state.get('last_symbol')
+    if state.get('last_session', day) == day and after in candidates:
+        index = candidates.index(after) + 1
+        candidates = candidates[index:] + candidates[:index]
     candidates.sort(key=lambda symbol: not has_pending_verifier(symbol))
     retry_at = state.get("provider_retry_at")
     requests_blocked = (
@@ -193,7 +199,10 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                     else:
                         if requests_blocked:
                             raise ReviewBlocked(requests_blocked)
+                        if symbol not in touched and len(touched) >= REVIEW_FOCUS_LIMIT:
+                            raise ReviewBlocked('REVIEW_FOCUS_DEFERRED')
                         reserve_request(root,clock(),digest({'request':key,'role':role}))
+                        touched.add(symbol)
                         try:
                             attempted_roles.append(role)
                             api_key = os.environ['GEMINI_API_KEY']
@@ -267,7 +276,8 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                     provider_held_here = True
         # Advance through attempted issuers, even during transient failures.
         # A new run starts with untouched work before circling back to retries.
-        if not requests_blocked or provider_held_here:
-            state['last_symbol']=symbol;write_json(state_path,state)
+        if attempted_roles and (not requests_blocked or provider_held_here):
+            state.update(last_symbol=symbol, last_session=day)
+            write_json(state_path,state)
     status['status']='COMPLETED_WITH_EXPLICIT_HOLDS'
     return status

@@ -1,9 +1,12 @@
 import copy
+import io
 import os
 from unittest.mock import patch
 import unittest
+from urllib.error import HTTPError
 from historical_probe import decision
-from official_data import extract_financials, quarter_values, accepted_filings, sec_user_agent
+from official_data import (EXCHANGE_MAP_URL, TICKER_MAP_URL, accepted_filings, extract_financials,
+                           load_ticker_map, public_json, quarter_values, sec_user_agent)
 
 AT=decision('2026-10-23T23:45:00+09:00')
 
@@ -21,6 +24,30 @@ def facts():
                               'OperatingIncomeLoss':{'units':{'USD':factrows(-5,-10)}}}}}
 
 class OfficialDataTests(unittest.TestCase):
+    def test_sec_json_retries_transient_failure_after_provider_delay(self):
+        response = io.BytesIO(b'{"cik": 1}')
+        response.url = TICKER_MAP_URL
+        unavailable = HTTPError(TICKER_MAP_URL, 503, 'unavailable', {'Retry-After': '3'}, None)
+        with patch('official_data.sec_user_agent', return_value='Nexus contact@example.com'), \
+             patch('official_data.sec_open', side_effect=[unavailable, response]) as open_sec, \
+             patch('official_data.time.sleep') as sleep:
+            self.assertEqual(public_json(TICKER_MAP_URL), {'cik': 1})
+        self.assertEqual(open_sec.call_count, 2)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [0.2, 3])
+
+    def test_sec_ticker_map_falls_back_to_exchange_mapping(self):
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            if url == TICKER_MAP_URL:
+                return {}
+            return {'fields': ['ticker', 'exchange', 'cik'],
+                    'data': [['TEST', 'NYSE', 1], ['TEST', 'Nasdaq', 1]]}
+
+        self.assertEqual(load_ticker_map(fetch), {'0': {'ticker': 'TEST', 'cik_str': 1}})
+        self.assertEqual(calls, [TICKER_MAP_URL, EXCHANGE_MAP_URL])
+
     def test_asof_accepted_filing_no_future_report(self):
         self.assertNotIn('future',accepted_filings(filings(),AT))
         result=extract_financials('TEST',facts(),filings(),AT,AT.isoformat(),'a'*64)

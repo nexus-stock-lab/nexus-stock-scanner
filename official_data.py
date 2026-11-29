@@ -9,6 +9,7 @@ import re
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 from urllib.parse import urlparse
 
@@ -19,6 +20,9 @@ from strategy_rules import VERSION, financial_quality
 REVENUE_TAGS = ('RevenueFromContractWithCustomerExcludingAssessedTax',
                 'RevenueFromContractWithCustomerIncludingAssessedTax', 'Revenues', 'SalesRevenueNet')
 MAX_SEC_DOCUMENT_BYTES = 8_000_000
+TICKER_MAP_URL = 'https://www.sec.gov/files/company_tickers.json'
+EXCHANGE_MAP_URL = 'https://www.sec.gov/files/company_tickers_exchange.json'
+TRANSIENT_SEC_STATUS = {408, 429, 500, 502, 503, 504}
 
 
 class NoSecRedirect(HTTPRedirectHandler):
@@ -52,10 +56,48 @@ def public_json(url):
     time.sleep(0.2)  # Below SEC's 10 requests/second ceiling, sequential only.
     request = Request(url, headers={'User-Agent':sec_user_agent(),
                       'Accept':'application/json'})
-    with sec_open(request, timeout=15) as response:
-        if urlparse(response.url).hostname != host:
-            raise ValueError('unexpected SEC redirect')
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with sec_open(request, timeout=15) as response:
+                if urlparse(response.url).hostname != host:
+                    raise ValueError('unexpected SEC redirect')
+                return json.load(response)
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_SEC_STATUS or attempt == 2:
+                raise
+            retry_after = exc.headers.get('Retry-After', '') if exc.headers else ''
+            if retry_after and (not retry_after.isdecimal() or len(retry_after) > 2):
+                raise
+            delay = max(2 ** attempt, int(retry_after or '0'))
+            if delay > 15:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            delay = 2 ** attempt
+        time.sleep(delay)
+
+
+def exchange_ticker_map(fetch):
+    payload = fetch(EXCHANGE_MAP_URL)
+    fields = payload['fields']
+    cik, ticker = fields.index('cik'), fields.index('ticker')
+    pairs = dict.fromkeys((row[ticker], int(row[cik])) for row in payload['data'])
+    if not pairs:
+        raise ValueError('SEC exchange ticker map is empty')
+    return {str(i): {'ticker': symbol, 'cik_str': company}
+            for i, (symbol, company) in enumerate(pairs)}
+
+
+def load_ticker_map(fetch=public_json):
+    try:
+        mapping = fetch(TICKER_MAP_URL)
+        if not mapping or not all(isinstance(row, dict) and {'ticker','cik_str'} <= row.keys()
+                                  for row in mapping.values()):
+            raise ValueError('invalid SEC ticker map')
+        return mapping
+    except (OSError, ValueError, AttributeError):
+        return exchange_ticker_map(fetch)
 
 
 def store_json(root, url, payload, at):
@@ -168,7 +210,7 @@ def extract_financials(symbol, facts, submissions, at, checked_at, evidence_sha2
 
 def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, ticker_map=None):
     if ticker_map is None:
-        ticker_map=fetch('https://www.sec.gov/files/company_tickers.json')
+        ticker_map=load_ticker_map(fetch)
     matches=[r for r in ticker_map.values() if r['ticker'].replace('-','.')==symbol]
     if len(matches)!=1:
         raise ValueError('SEC ticker mapping unavailable or ambiguous')
@@ -199,7 +241,7 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
 
 def collect_company_documents(symbol,at,now,root=Path('input'),fetch=public_json):
     """Qualitative source acquisition only: NEVER a substitute financial PASS."""
-    mapping=fetch('https://www.sec.gov/files/company_tickers.json')
+    mapping=load_ticker_map(fetch)
     matches=[r for r in mapping.values() if r['ticker'].replace('-','.')==symbol]
     if len(matches)!=1:raise ValueError('SEC ticker mapping unavailable or ambiguous')
     cik=f"{int(matches[0]['cik_str']):010d}"
