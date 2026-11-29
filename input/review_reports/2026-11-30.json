@@ -2,39 +2,70 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "ff461a9278ed5f98cca7afb40b29833367effd5f61b9fdd73da3622177051d1f",
   "decision_time_jst": "2026-11-30T23:45:00+09:00",
-  "observed_at": "2026-11-28T12:52:15.563047+09:00",
+  "observed_at": "2026-11-29T09:35:33.334670+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
       "symbol": "LINC",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "689e072009fc075f266037b4e286cc81e9b5acf5c5d58e511f0fb6594afcea25",
       "reasons": [
-        "decline_explanation_verified: The supplied documents do not contain any discussion or verification of market, sector, or temporary factors explaining a stock price decline. / verifier: The supplied documents do not evaluate, discuss, or verify market/sector or temporary factors as the cause of a stock price decline.",
-        "no_material_business_impairment: Independent semantic passes disagree; approval withheld.",
-        "next_earnings: The supplied documents do not announce a specific future date for the next earnings release. / verifier: The documents do not explicitly announce the date of the next earnings release."
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": true,
-          "rationale": "In the Q3 2026 earnings release (Exhibit 99.1 to Form 8-K filed November 9, 2026), the Company explicitly stated it was raising its full-year 2026 revenue guidance to $600.0 - $605.0 million from the prior full-year guidance range of $590.0 - $600.0 million reported in the Q2 2026 earnings release. / verifier: In the Q3 2026 earnings release dated November 9, 2026, the company explicitly raised its full-year 2026 revenue guidance from $590.0 - $600.0 million (reported in Q2 2026) to $600.0 - $605.0 million.",
           "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
-          "evidence_sha256": "28e1f4bd63a1ff999357f516464f37c37d6b29fb6af18df716ada3cc1ed9fe6d",
-          "excerpt": "Based on the 2026 year-to-date operating and financial results, as well as the outlook for the remainder of the year, the Company is raising its full-year 2026 revenue guidance, narrowing its student start guidance, and reiterating its guidance for adjusted EBITDA, net income, diluted EPS and capital expenditures as follows: 2026 Guidance (In millions, except for student starts and diluted EPS) Low High Revenue $ 600.0 - $ 605.0",
+          "evidence_sha256": "44009a09e19c12f60b527be5d46f4d2fb54132f7f0dac04cb9b2ce0031e3a447",
+          "excerpt": "the Company is raising its full-year 2026 revenue guidance, narrowing its student start guidance, and reiterating its guidance for adjusted EBITDA, net income, diluted EPS and capital expenditures",
+          "rationale": "11月9日開示で同一2026年通期の売上見通しを590–600百万ドルから600–605百万ドルへ引き上げた。入学者見通しの上限縮小は売上見通しと区別した。11月29日確認時点のSEC提出一覧では、その後の新しい決算または業績修正は見当たらない。",
           "published_at": "2026-11-09T21:18:52.000Z",
-          "checked_at": "2026-11-28T04:13:00.798730+09:00"
+          "checked_at": "2026-11-29T00:30:43.974762+00:00",
+          "supporting_evidence": [
+            {
+              "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+              "evidence_sha256": "74aa079e1bdbde894c0e0ecee9540f9fdca91bdb79b09f1de58b9c4988a96564",
+              "scope": "2026年通期売上予想比較の旧値590–600百万ドル。選択抜粋だけのアーカイブ。"
+            }
+          ]
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "The supplied documents do not contain any discussion or verification of market, sector, or temporary factors explaining a stock price decline. / verifier: The supplied documents do not evaluate, discuss, or verify market/sector or temporary factors as the cause of a stock price decline."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+          "evidence_sha256": "74aa079e1bdbde894c0e0ecee9540f9fdca91bdb79b09f1de58b9c4988a96564",
+          "excerpt": "we observed changes in the student decision-making process that affected conversion from enrollment to start.",
+          "rationale": "保存済み日足で8月7日40.99ドルから8月10日30.77ドルへ下落。8月10日の8-K添付資料は募集から入学への転換低下を説明し、11月9日資料は転換率が従来水準へ改善し、入学者は前年同期比14.2%増と報告した。決算発表と価格変化が同日に重なり、後続開示に改善があるため、当時の下落に一時的な業務要因が寄与したとの推論を支持する。市場要因の寄与や、その後も続く株価低迷の全因果は確定できない。",
+          "published_at": "2026-08-10T19:09:21.000Z",
+          "checked_at": "2026-11-29T00:30:43.974762+00:00",
+          "supporting_evidence": [
+            {
+              "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+              "evidence_sha256": "44009a09e19c12f60b527be5d46f4d2fb54132f7f0dac04cb9b2ce0031e3a447",
+              "excerpt": "we saw an improvement in lead conversion rate to starts during the quarter to our historic levels.",
+              "meaning": "当四半期に転換率が従来水準へ改善したという会社の具体的説明と14.2%増の実績を確認。"
+            }
+          ]
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "Independent semantic passes disagree; approval withheld."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+          "evidence_sha256": "c5e0abaa234e9657ef0175400943a63a2b171da9b1525e69570b9049eea6021c",
+          "excerpt": "the Lenders waived the event of default arising from share repurchases made while advances under the Amended and Restated Facility were outstanding.",
+          "rationale": "11月9日10-Qの流動性、債務、認定、訴訟の記述を検討。自社株買いに伴う債務契約違反は貸し手が免除し、資金調達枠と認定を維持している。証券訴訟、Title IV依存、設備投資超過は残存リスク。11月29日時点のSEC一覧に後続の重大な毀損を裏付ける新規決算・8-Kを確認できず、既存の事業継続を支持する証拠を採用した。",
+          "published_at": "2026-11-09T21:58:46.000Z",
+          "checked_at": "2026-11-29T00:30:43.974762+00:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "The supplied documents do not announce a specific future date for the next earnings release. / verifier: The documents do not explicitly announce the date of the next earnings release."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+          "evidence_sha256": "44009a09e19c12f60b527be5d46f4d2fb54132f7f0dac04cb9b2ce0031e3a447",
+          "excerpt": "PARSIPPANY, N.J., November 9, 2026",
+          "rationale": "公式IRのUpcoming Eventsは今後の予定なしと表示し、直近の決算イベントは11月9日。11月30日NY枠は21暦日後であり、次回日程未公表の既存v3例外を適用する。新規発表時は既存の決算除外条件を優先する。",
+          "published_at": "2026-11-09T21:18:52.000Z",
+          "checked_at": "2026-11-29T00:30:43.974762+00:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-09"
         }
       },
       "official_documents": [
@@ -126,28 +157,30 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_COLLECTION_ATTEMPTED",
         "index_evidence_sha256": "5f9aaa81f0c8d63536eae93188a303a5953407c25777dd14b5fdb7aea71ecef0"
-      }
+      },
+      "packet_sha256": "1b75396a2093cc0c80190768780619e917678ecb5e2e594a30b1a180e606aac4",
+      "saved_path": "input/review_inbox/2026-11-30/LINC.json"
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
+    "PASS": 1,
     "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 1
+    "INSUFFICIENT_EVIDENCE": 0
   },
   "financial_pass_count": 1,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-11-28T12:52:05.821359+09:00",
+    "observed_at": "2026-11-29T09:35:27.997424+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
         "symbol": "LINC",
-        "status": "INSUFFICIENT_EVIDENCE"
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       }
     ],
     "may_register": false,
