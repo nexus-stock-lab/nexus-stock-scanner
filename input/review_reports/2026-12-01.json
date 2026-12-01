@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-02T00:16:11.304751+09:00",
+  "observed_at": "2026-12-02T00:19:37.174398+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -6879,7 +6879,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "be4976f719e31dec6f12a3bd6f113e2949267334fb0c693d2b0024454bf523a8",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -6989,8 +6989,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "packet_sha256": "3b1c00d4224cfd7d07b96b02c1267a75c6148704d09477a28a6df4cd3c849bf9",
-      "saved_path": "input/review_inbox/2026-12-01/WSC.json"
+      "packet_sha256": "3b1c00d4224cfd7d07b96b02c1267a75c6148704d09477a28a6df4cd3c849bf9"
     },
     {
       "symbol": "WYFI",
@@ -7174,8 +7173,8 @@
       }
     }
   ],
-  "saved_count": 1,
-  "local_readback_count": 1,
+  "saved_count": 0,
+  "local_readback_count": 0,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
@@ -7191,26 +7190,24 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-01T19:32:41.007685+09:00",
+    "observed_at": "2026-12-02T00:17:26.926007+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
         "symbol": "NN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "verifier"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
-        "symbol": "AMSC",
+        "symbol": "WSC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "HYLN",
         "status": "HELD",
         "reason": "GEMINI_HTTP_503",
         "attempted_roles": [
+          "primary",
           "primary"
         ],
         "provider_diagnostics": {
@@ -7218,22 +7215,16 @@
         }
       },
       {
-        "symbol": "WSC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HYLN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
         "symbol": "RIVN",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
       },
       {
         "symbol": "GOOGL",
@@ -7651,9 +7642,7 @@
       },
       {
         "symbol": "FN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "AIOT",
@@ -7661,13 +7650,15 @@
       },
       {
         "symbol": "ADTN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "RXRX",
-        "status": "INSUFFICIENT_EVIDENCE"
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "AMSC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       }
     ],
     "may_register": false,
