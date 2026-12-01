@@ -1,28 +1,51 @@
 {
   "kind": "SOURCE_ASSESSMENT",
-  "symbol": "CAT",
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
+  "reviewed_at": "2026-12-02T00:50:30+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "symbol": "CAT",
   "financial_evidence_sha256": "511454289e11d516413e402561711978be92905a2908c6431187d674d2a73a85",
-  "reviewed_at": null,
-  "generated_at": "2026-12-01T07:34:54.215389+09:00",
-  "reviewer_id": "unassigned",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "evidence_sha256": "acb8eaaa8ca496565cc6cc5d99203edcec9191f2495f1e57625fddc15f67238e",
+      "published_at": "2026-10-29T10:33:40.000Z",
+      "value": true,
+      "excerpt": "Third-quarter 2026 sales and revenues increased 17% to $20.7 billion",
+      "rationale": "最新Q3は売上17%増、調整EPS7.20ドル、強い受注と過去最高の受注残を開示。最新10-QもPower & Energyの2026年需要を強いとし、公式開示に既存見通しの下方修正は確認されない。",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "evidence_sha256": "acb8eaaa8ca496565cc6cc5d99203edcec9191f2495f1e57625fddc15f67238e",
+      "published_at": "2026-10-29T10:33:40.000Z",
+      "value": true,
+      "excerpt": "strong order rates and a record backlog",
+      "rationale": "CATは11月20日に5.01%安、同日S&P 500は3.70%安。直前公式開示は売上17%増、強い受注、過去最高の受注残で、当日の急落には市場全面安が寄与したとの合理的推論。企業固有要因やそれ以前の下落をすべて否定するものではない。市場比較 https://www.trefis.com/articles/627850/why-is-caterpillar-stock-falling/2026-11-23",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "evidence_sha256": "717e3fd94291f61d9028ca8f70c8b8f84cf8b74efd4dcfb934aa2310d61112d8",
+      "published_at": "2026-11-04T15:49:09.000Z",
+      "value": true,
+      "excerpt": "the company’s disclosure controls and procedures were effective",
+      "rationale": "最新10-Qで開示統制有効、財務報告内部統制に重大な変更なし、リスク要因にも重大な変更なし。Q3売上・利益の増加と強い受注残を合わせ、現時点で重大な事業毀損は確認されない。",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm",
+      "evidence_sha256": "acb8eaaa8ca496565cc6cc5d99203edcec9191f2495f1e57625fddc15f67238e",
+      "published_at": "2026-10-29T10:33:40.000Z",
+      "value": false,
+      "excerpt": "Oct. 29, 2026",
+      "rationale": "企業IRイベント一覧に次回決算の正式日程はなく、直近決算2026-10-29から対象NYセッションまで30暦日を超過。未公表時の30日例外を適用できないため保留。https://investors.caterpillar.com/events-presentations/default.aspx",
+      "checked_at": "2026-12-02T00:50:30+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
   }
 }

@@ -1,28 +1,51 @@
 {
   "kind": "SOURCE_ASSESSMENT",
-  "symbol": "WYFI",
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
+  "reviewed_at": "2026-12-02T00:50:30+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "symbol": "WYFI",
   "financial_evidence_sha256": "0fb08061711bdc53a405d14c118cf53d74c6d69fbe8ca8dd6069923277ce1bec",
-  "reviewed_at": null,
-  "generated_at": "2026-12-01T07:39:03.862847+09:00",
-  "reviewer_id": "unassigned",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026115575/ea031063901ex99-1.htm",
+      "evidence_sha256": "b83aafa42b666b516651ecd59dc9a1fd30c2c8a60379a9b84ea265bfbfdcc361",
+      "published_at": "2026-11-03T21:31:02.000Z",
+      "value": false,
+      "excerpt": "delayed NC-1’s ramp to full contracted run-rate billing beyond the previously anticipated August timeframe",
+      "rationale": "会社がNC-1のフル契約ランレート請求開始を従来想定の8月より後へ延期したと明示。設備予算は当初範囲内でも、稼働・請求見通しの遅延は既存の『見通しを下げていない』条件を満たさない。",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026115575/ea031063901ex99-1.htm",
+      "evidence_sha256": "b83aafa42b666b516651ecd59dc9a1fd30c2c8a60379a9b84ea265bfbfdcc361",
+      "published_at": "2026-11-03T21:31:02.000Z",
+      "value": true,
+      "excerpt": "Switchgear-related commissioning issues interrupted service and billing",
+      "rationale": "会社自身がスイッチギア試運転問題によるサービス・請求中断とNC-1立上げ遅延を開示。市場全体要因とは別に、企業固有の下落理由として公式資料で確認できる。",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm",
+      "evidence_sha256": "e0ab24de587feb57eeccd6eeb0cdcca6e529001a0548a3454db3cf35fd3169e8",
+      "published_at": "2026-11-10T11:50:56.000Z",
+      "value": true,
+      "excerpt": "our disclosure controls and procedures were effective",
+      "rationale": "最新10-Qで開示統制は有効。会社は40MW中約35MWが稼働し初期契約設備投資は概ね完了、費用も当初予算内と開示。ただし残り5MW、融資未確定、請求遅延は重要リスクとして残る。",
+      "checked_at": "2026-12-02T00:50:30+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm",
+      "evidence_sha256": "e0ab24de587feb57eeccd6eeb0cdcca6e529001a0548a3454db3cf35fd3169e8",
+      "published_at": "2026-11-10T11:50:56.000Z",
+      "value": true,
+      "excerpt": "2026-09-30",
+      "rationale": "直近Q3提出は2026-11-10で対象NYセッションまで30暦日以内。次回正式日程は保存済み公式資料に見当たらず、既存の未公表時例外のみ適用。",
+      "checked_at": "2026-12-02T00:50:30+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-10"
     }
   }
 }
