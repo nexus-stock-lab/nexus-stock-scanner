@@ -3,8 +3,9 @@ import copy
 import json
 import os
 import unittest
-from datetime import timedelta
+from datetime import datetime, timedelta
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from automated_review import run, verify_proof, REVIEWER
 from paper_engine import digest
@@ -53,7 +54,7 @@ class AutomatedReviewTests(unittest.TestCase):
             role = 'primary' if not self.calls else 'verifier'
             if role == 'verifier' and self.calls.count('verifier') == 0:
                 self.calls.append(role)
-                diagnostics['retry_after_seconds'] = 51
+                diagnostics['retry_after_seconds'] = 75
                 raise ReviewBlocked('GEMINI_HTTP_429')
             reply = self.request(payload, key, role)
             return reply['assessment'], reply['provider_response_sha256']
@@ -68,6 +69,48 @@ class AutomatedReviewTests(unittest.TestCase):
             self.now += timedelta(minutes=2)
             self.assertEqual(attempt()['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
             self.assertEqual(self.calls, ['primary', 'verifier', 'verifier'])
+
+    def test_short_provider_rate_limit_recovers_in_same_run(self):
+        from gemini_review import ReviewBlocked
+        waits = []
+        calls = []
+
+        def provider(payload, key, *, timeout, diagnostics):
+            role = 'primary' if len(calls) < 2 else 'verifier'
+            calls.append((role, payload['model']))
+            if len(calls) == 1:
+                diagnostics.update(retry_after_seconds=56, quota_ids=['GenerateRequestsPerMinute'])
+                raise ReviewBlocked('GEMINI_HTTP_429')
+            reply = self.request(payload, key, role)
+            return reply['assessment'], reply['provider_response_sha256']
+
+        with patch('automated_review.post_json', side_effect=provider):
+            result = run(self.fixture.research, self.now, self.root,
+                         clock=self.clock, sleeper=waits.append)
+        self.assertEqual(result['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
+        self.assertEqual(waits, [56, 7, 7])
+        self.assertEqual([role for role, _ in calls], ['primary', 'primary', 'verifier'])
+        self.assertEqual(len({model for _, model in calls}), 1)
+
+    def test_daily_provider_rate_limit_defers_even_with_short_retry_hint(self):
+        from gemini_review import ReviewBlocked
+        waits = []
+
+        def provider(payload, key, *, timeout, diagnostics):
+            diagnostics.update(retry_after_seconds=30, quota_ids=['GenerateRequestsPerDay'])
+            raise ReviewBlocked('GEMINI_HTTP_429')
+
+        with patch('automated_review.post_json', side_effect=provider) as post:
+            result = run(self.fixture.research, self.now, self.root,
+                         clock=self.clock, sleeper=waits.append)
+        self.assertEqual(result['results'][0]['reason'], 'GEMINI_HTTP_429')
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(waits, [7])
+        retry = datetime.fromisoformat(json.loads(
+            (self.root/'automated_review_state.json').read_text())['provider_retry_at'])
+        pacific = self.now.astimezone(ZoneInfo('America/Los_Angeles'))
+        self.assertEqual(retry.date(), pacific.date() + timedelta(days=1))
+        self.assertEqual((retry.hour, retry.minute, retry.second), (0, 0, 0))
 
     def test_two_actual_responses_use_existing_linc_intake_and_preserve_ledger(self):
         result=self.execute()

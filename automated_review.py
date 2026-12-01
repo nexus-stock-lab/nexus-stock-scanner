@@ -9,6 +9,7 @@ import os
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from gemini_review import (MODEL, INSTRUCTIONS, SCHEMA, NAMES, ReviewBlocked,
                            public_bundle, post_json, reserve_request, validate_assessment,
@@ -30,6 +31,20 @@ TRANSIENT_PROVIDER_ERRORS = {
 }
 CONSECUTIVE_PROVIDER_FAILURE_LIMIT = 2
 FALLBACK_MODEL = 'gemini-3.6-flash'
+
+
+def provider_retry_delay(diagnostics):
+    return max(diagnostics.get('retry_after_seconds', 0),
+               float(diagnostics.get('google_retry_delay', '0s')[:-1]))
+
+
+def rate_limit_kind(diagnostics):
+    quota_ids = [quota.lower() for quota in diagnostics.get('quota_ids', [])]
+    if any('perday' in quota or 'per_day' in quota or 'daily' in quota for quota in quota_ids):
+        return 'daily'
+    if any('perminute' in quota or 'per_minute' in quota for quota in quota_ids):
+        return 'per_minute'
+    return 'unknown'
 
 
 def interpret(bundle, key, role, *, model=MODEL, diagnostics=None):
@@ -175,6 +190,7 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
     )
     transient_failures = 0
     active_model = MODEL
+    rate_retry_used = False
     for symbol in candidates:
         path=root/'source_assessments'/day/(symbol+'.json')
         existing=strict_json(path.read_text()) if path.exists() else {}
@@ -214,18 +230,27 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                                     response = interpret(bundle, api_key, role, model=active_model,
                                                          diagnostics=diagnostics)
                                 except ReviewBlocked as exc:
-                                    if str(exc) != 'GEMINI_HTTP_503' or active_model != MODEL:
+                                    reason = str(exc)
+                                    next_model = active_model
+                                    delay = provider_retry_delay(diagnostics)
+                                    if reason == 'GEMINI_HTTP_503' and active_model == MODEL:
+                                        next_model = FALLBACK_MODEL
+                                        delay = max(30, delay)
+                                    elif (reason == 'GEMINI_HTTP_429' and not rate_retry_used
+                                          and rate_limit_kind(diagnostics) != 'daily' and delay > 0):
+                                        rate_retry_used = True
+                                        delay = max(7, delay)
+                                    else:
                                         raise
-                                    delay = max(30, diagnostics.get('retry_after_seconds', 0),
-                                                float(diagnostics.get('google_retry_delay', '0s')[:-1]))
-                                    if delay > 60:
+                                    if delay > 60 or clock() + timedelta(seconds=delay) >= at:
                                         raise
                                     sleeper(delay)
                                     if clock() >= at:
                                         raise
                                     reserve_request(root, clock(), digest({
-                                        'request': key, 'role': role, 'model': FALLBACK_MODEL}))
-                                    active_model = FALLBACK_MODEL
+                                        'request': key, 'role': role, 'model': next_model,
+                                        'retry_reason': reason}))
+                                    active_model = next_model
                                     attempted_roles.append(role)
                                     diagnostics.clear()
                                     response = interpret(bundle, api_key, role, model=active_model,
@@ -264,10 +289,15 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                 # Resume network work from the first deferred issuer next time.
                 requests_blocked = reason
                 if reason == 'GEMINI_HTTP_429' and attempted_roles:
-                    retry_seconds = max(diagnostics.get('retry_after_seconds', 0),
-                                        float(diagnostics.get('google_retry_delay', '0s')[:-1]))
-                    if retry_seconds:
-                        state['provider_retry_at'] = (clock() + timedelta(seconds=retry_seconds)).isoformat()
+                    retry_seconds = provider_retry_delay(diagnostics)
+                    current = clock()
+                    retry_at = current + timedelta(seconds=retry_seconds)
+                    if rate_limit_kind(diagnostics) == 'daily':
+                        pacific = current.astimezone(ZoneInfo('America/Los_Angeles'))
+                        tomorrow = (pacific + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+                        retry_at = max(retry_at, tomorrow)
+                    if retry_at > current:
+                        state['provider_retry_at'] = retry_at.isoformat()
                         write_json(state_path, state)
             elif reason in TRANSIENT_PROVIDER_ERRORS:
                 transient_failures += 1
