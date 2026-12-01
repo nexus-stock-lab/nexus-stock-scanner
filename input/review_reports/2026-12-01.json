@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-02T00:19:37.174398+09:00",
+  "observed_at": "2026-12-02T00:29:46.413987+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -2699,27 +2699,27 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "80d051f857e2759907ae67af14f29c2c247851d6e5ddbe42047441010405a8fb",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 9月期決算は増収。最新報告と比較可能な同期間の連結売上ガイダンスは未確認。",
+        "decline_explanation_verified: 11月20日の市場安は確認できたが、銘柄固有の材料との比較は未確定。",
+        "no_material_business_impairment: 決算と10-Q所収の訴訟・規制リスクがあり、個別の影響を追加確認する。",
+        "next_earnings: 10月の直近決算から30暦日を超過。会社IRのニュース欄で次回決算日を確定できず。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "9月期決算は増収。最新報告と比較可能な同期間の連結売上ガイダンスは未確認。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月20日の市場安は確認できたが、銘柄固有の材料との比較は未確定。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "決算と10-Q所収の訴訟・規制リスクがあり、個別の影響を追加確認する。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "10月の直近決算から30暦日を超過。会社IRのニュース欄で次回決算日を確定できず。"
         }
       },
       "official_documents": [
@@ -3153,27 +3153,39 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "158eea8a61a81f47fd40b71982b3d0886cb93a1cc057295c76b5d2350a720b59",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "next_earnings: 11月10日の決算は公式確認済みで30日以内。IRイベントが動的表示で、次回の正式日程または未公表を確定する追加の公式情報が必要。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1759631/000162828026072808/exhibit991093026.htm",
+          "published_at": "2026-11-10T21:46:18.000Z",
+          "evidence_sha256": "a1648461af162db3a3b7d622468c1b3d5d145ff4bdc07292014065603f1c2453",
+          "excerpt": "Further increased full-year 2026 revenue guidance to approximately $18 million from $15 million",
+          "checked_at": "2026-12-02T00:15:11+09:00",
+          "rationale": "11月10日開示は前四半期の同一FY2026売上予想約1,500万ドルを約1,800万ドルに上方修正。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1759631/000162828026072808/exhibit991093026.htm",
+          "published_at": "2026-11-10T21:46:18.000Z",
+          "evidence_sha256": "a1648461af162db3a3b7d622468c1b3d5d145ff4bdc07292014065603f1c2453",
+          "excerpt": "Further increased full-year 2026 revenue guidance to approximately $18 million from $15 million",
+          "checked_at": "2026-12-02T00:15:11+09:00",
+          "rationale": "11月20日のHYLNは1.83ドルで8.96%安、同日、分散型電源のBEは15.30%安、FCELは11.86%安、NASDAQ総合は5.3%安。11月10日開示は通期売上予想を上方修正、年末の現金・投資予想を維持。市場・同業の売りが11月20日のHYLN下落に寄与したと判断。月間の下落全体や個別材料の寄与は未確定。比較 https://investor.bloomenergy.com/stock-information/stock-quote-and-chart/default.aspx https://stockanalysis.com/stocks/fcel/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1759631/000162828026072811/hyln-20260930.htm",
+          "published_at": "2026-11-10T21:47:13.000Z",
+          "evidence_sha256": "d6758e6dcab00f10848b22830b8c18d297b255aa117f1030508581d1bf00c1c6",
+          "excerpt": "disclosure controls and procedures were effective",
+          "checked_at": "2026-12-02T00:15:11+09:00",
+          "rationale": "四半期開示は開示統制が有効、9月末の現金・投資1.214億ドル、年末の会社予測1.15億～1.20億ドル維持を確認。営業損失と商用化リスクは継続するが、入手した開示に重大な事業継続・会計毀損を示す事実は確認できない。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月10日の決算は公式確認済みで30日以内。IRイベントが動的表示で、次回の正式日程または未公表を確定する追加の公式情報が必要。"
         }
       },
       "official_documents": [
@@ -5521,27 +5533,27 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "7939055040a71cbc470b261365670435d0422963939ccd7d7e86d1c85d395c62",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 10月29日資料の2026年見通し改善は納車・調整EBITDA・設備投資。比較可能な通期連結売上予想は未確認。",
+        "decline_explanation_verified: 株価下落との対応が取れた一時的な会社・市場要因は未確定。",
+        "no_material_business_impairment: 9月末10-Qは開示統制有効。営業赤字と量産開始後の流動性リスクは追加確認が必要。",
+        "next_earnings: 直近公式決算10月29日は当NY日から33暦日前で既存の30日例外の対象外。次回の正式な会社発表日付を確認できず。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "10月29日資料の2026年見通し改善は納車・調整EBITDA・設備投資。比較可能な通期連結売上予想は未確認。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "株価下落との対応が取れた一時的な会社・市場要因は未確定。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "9月末10-Qは開示統制有効。営業赤字と量産開始後の流動性リスクは追加確認が必要。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近公式決算10月29日は当NY日から33暦日前で既存の30日例外の対象外。次回の正式な会社発表日付を確認できず。"
         }
       },
       "official_documents": [
