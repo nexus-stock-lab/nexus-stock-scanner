@@ -6,6 +6,10 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      diagnostic_slot:
+        description: 'Optional past checkpoint ISO timestamp for a read-only SIP diagnostic'
+        type: string
 
 permissions:
   contents: read
@@ -46,7 +50,54 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Check saved plan against live SIP in memory
+        if: inputs.diagnostic_slot != ''
+        env:
+          DIAGNOSTIC_SLOT: ${{ inputs.diagnostic_slot }}
+          ALPACA_DATA_KEY: ${{ secrets.ALPACA_DATA_KEY }}
+          ALPACA_DATA_SECRET: ${{ secrets.ALPACA_DATA_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from entry_schedule import JST, NY, SIP_DELAY, plan_path, session_slots
+          from historical_probe import probe
+          from paper_engine import digest
+          from price_policy import verified_reference
+          at = datetime.fromisoformat(os.environ['DIAGNOSTIC_SLOT'])
+          if at.tzinfo is None:
+              raise SystemExit('Timezone required')
+          at = at.astimezone(JST)
+          now = datetime.now(JST)
+          if at not in session_slots(at.astimezone(NY).date()) or now < at + SIP_DELAY:
+              raise SystemExit('Checkpoint unavailable for SIP diagnostic')
+          saved = json.loads(plan_path(Path('input'), at).read_text())
+          if (saved['decision_time_jst'] != at.isoformat()
+              or datetime.fromisoformat(saved['prepared_at']) > at
+              or saved['sha256'] != digest({k:v for k,v in saved.items() if k != 'sha256'})):
+              raise SystemExit('Invalid predecision plan')
+          verified = 0
+          for plan in saved['plans']:
+              symbol = plan['symbol']
+              raw = probe(symbol, at, now, os.environ['ALPACA_DATA_KEY'], os.environ['ALPACA_DATA_SECRET'])
+              result = {'symbol':symbol,'status':raw['status'],'diagnostic_only':True}
+              if raw['status'] == 'HISTORY_RECEIVED':
+                  try:
+                      quote = verified_reference(raw, datetime.now(JST).isoformat(), 'in-memory-diagnostic')
+                      price = quote['price']
+                      stop, target = plan['stop_price'], plan['target_price']
+                      result.update(status='REFERENCE_VERIFIED', price=price, market_time=quote['market_time'],
+                                    rr=(target-price)/(price-stop) if stop < price < target else None)
+                      verified += 1
+                  except ValueError as exc:
+                      result.update(status='REFERENCE_REJECTED', reason=str(exc))
+              print(json.dumps(result), flush=True)
+          if verified != len(saved['plans']):
+              raise SystemExit('One or more SIP references could not be verified')
+          PY
       - name: Probe live WillScot IR with no repository writes
+        if: '!cancelled()'
         run: |
           python - <<'PY'
           import json
