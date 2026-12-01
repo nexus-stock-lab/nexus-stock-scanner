@@ -4,25 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "financial_evidence_sha256": "1880e22f5175b706d2ab5b6241536701e091c5ba3c22367553973f8e73b48319",
-  "reviewed_at": null,
-  "generated_at": "2026-12-01T07:34:38.128293+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-02T00:08:46+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11月4日資料の12月末四半期予想は売上8,000万ドル超。8月資料は9月末四半期向けで、同一期間の売上予想との比較は未確認。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11月20日の下落は株価−12.72%、同日NASDAQ総合−5.3%。広域売りの寄与は合理的だが、11月予想と個別の寄与も残るため、適格な下落理由の判定を保留。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/880807/000143774926034936/amsc20260930_10q.htm",
+      "evidence_sha256": "a18b3a5656f936ea7bc5de4a643b3dc380737463935fd450033962d596d6751b",
+      "published_at": "2026-11-04T21:07:45.000Z",
+      "value": true,
+      "excerpt": "the material weakness has been remediated as of September 30, 2026",
+      "rationale": "10-Qで過去の重大な内部統制の弱点が是正され、開示統制は有効と会社が結論。直近開示に事業継続を脅かす事実は確認できない。",
+      "checked_at": "2026-12-02T00:08:46+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/880807/000143774926034935/ex_1006437.htm",
+      "evidence_sha256": "1959b8ee54a7e888d2f2528b5fc740a7ecf18494e94247994269865d07e273da",
+      "published_at": "2026-11-04T21:06:46.000Z",
+      "value": true,
+      "excerpt": "November 4, 2026",
+      "rationale": "企業IRのイベント一覧を確認。次回決算の正式日程は見当たらず、直近発表2026-11-04から当NYセッションまで30暦日以内。既存の未公表時例外のみ適用。https://ir.amsc.com/events-presentations/",
+      "checked_at": "2026-12-02T00:08:46+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
   }
 }
