@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-01T19:38:03.671982+09:00",
+  "observed_at": "2026-12-01T23:58:11.292500+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -188,30 +188,35 @@
     },
     {
       "symbol": "ADTN",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "dc0ca4448fc21b3effc22d7bf441d2976c2888072bceb2f0485814abfd660775",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。",
+        "guidance_not_lowered: Q4売上見通し2.72億～2.92億ドルを確認。Q3向け見通しとの比較ではQ4売上予想の下方修正有無は確定しない。",
+        "decline_explanation_verified: 会社は供給制約とコスト圧力、報道は11月19日のアナリスト格下げを示す。競争圧力も報じられており、下落を適格な一時要因として扱える根拠は確認できない。",
+        "next_earnings: 会社IRのイベント本文が動的で次回決算予定の非掲載を確定できず、例外は未適用。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q4売上見通し2.72億～2.92億ドルを確認。Q3向け見通しとの比較ではQ4売上予想の下方修正有無は確定しない。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "会社は供給制約とコスト圧力、報道は11月19日のアナリスト格下げを示す。競争圧力も報じられており、下落を適格な一時要因として扱える根拠は確認できない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526449723/adtn-20260930.htm",
+          "published_at": "2026-11-05T21:02:11.000Z",
+          "evidence_sha256": "c318b4761b5f54ed89fb3623a32a842657b1e7983a8b327e63146596cde4c651",
+          "excerpt": "our disclosure controls and procedures were not effective as of September 30, 2026",
+          "rationale": "10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。",
+          "checked_at": "2026-12-01T23:49:34+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "会社IRのイベント本文が動的で次回決算予定の非掲載を確定できず、例外は未適用。"
         }
       },
       "official_documents": [
@@ -283,9 +288,7 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "5ef32396d8f174bd049a5179dc1185b644d2bf94ff76b3d20229fb02aaa9164a",
       "reasons": [
-        "decline_explanation_verified: 直前20日リターン約-26.6%。8月の南アフリカでの短期案件の見送りは会社が認めたが、11月の下落期間にこの要因を帰属する十分な市場・同業比較は確認できない。",
-        "no_material_business_impairment: Q2は営業黒字で会社は通期見通しを維持。大型案件を支える機器金融契約の条件合意は確認したが、実行条件と資金面の影響の追加照合が必要。",
-        "next_earnings: 会社IRイベント欄に予定掲載なし。次回決算の正式日程および既存の日程未公表例外を適用できる証拠の組合せは未確認。"
+        "decline_explanation_verified: 11月9日決算日の終値は2.79ドルで前日比+3.72%、翌日は2.64ドル、25日安値は1.72ドル。決算後の下落の一部を南アフリカ案件の入れ替えに結び付けられるか調べたが、8月に公表された要因で、11月の売りを説明する十分な同時期の会社・市場材料を確認できていない。11月30日の借り換え発表は低値の後。"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -294,20 +297,33 @@
           "published_at": "2026-11-09T12:13:56.000Z",
           "evidence_sha256": "7025a0db9dc006bd007b52df09b21e70c20e2beddfe3b56e981bf84c83130eca",
           "excerpt": "Powerfleet is affirming its revenue and adjusted EBITDA guidance for fiscal 2027",
-          "checked_at": "2026-12-01T09:09:08+09:00",
-          "rationale": "11月9日SEC提出のQ2決算は、8月10日のFY2027売上見通し4.68億～4.73億ドルを明示的に据え置いた。8月の改定前の予想との比較ではなく、直前の公表予想との比較。"
+          "rationale": "11月9日Q2のFY2027売上見通し4.68億～4.73億ドルは8月10日の改定後と同一。",
+          "checked_at": "2026-12-01T23:49:34+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "直前20日リターン約-26.6%。8月の南アフリカでの短期案件の見送りは会社が認めたが、11月の下落期間にこの要因を帰属する十分な市場・同業比較は確認できない。"
+          "rationale": "11月9日決算日の終値は2.79ドルで前日比+3.72%、翌日は2.64ドル、25日安値は1.72ドル。決算後の下落の一部を南アフリカ案件の入れ替えに結び付けられるか調べたが、8月に公表された要因で、11月の売りを説明する十分な同時期の会社・市場材料を確認できていない。11月30日の借り換え発表は低値の後。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "Q2は営業黒字で会社は通期見通しを維持。大型案件を支える機器金融契約の条件合意は確認したが、実行条件と資金面の影響の追加照合が必要。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1774170/000162828026072142/aiot-20260930.htm",
+          "published_at": "2026-11-09T21:07:27.000Z",
+          "evidence_sha256": "e6222203fe856121d98934b50c2ecfc72c4b0f620eba783920faecf52736e25d",
+          "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+          "rationale": "10-Qでは開示統制は有効。Q2営業黒字と通期見通し維持に加え、11月30日8-Kで3.3億ドルの借り換え完了、2031年への満期延長、4,000万ドルの未使用信用枠を確認。レバレッジ等の財務条項と変動金利リスクは残るが、調査した開示に事業の重大な毀損を示す事実は確認できない。借り換えの提出原本: https://www.sec.gov/Archives/edgar/data/1774170/000149315226054572/form8-k.htm",
+          "checked_at": "2026-12-01T23:49:34+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "会社IRイベント欄に予定掲載なし。次回決算の正式日程および既存の日程未公表例外を適用できる証拠の組合せは未確認。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1774170/000149315226050619/ex99-1.htm",
+          "published_at": "2026-11-09T12:13:56.000Z",
+          "evidence_sha256": "7025a0db9dc006bd007b52df09b21e70c20e2beddfe3b56e981bf84c83130eca",
+          "excerpt": "November 9, 2026",
+          "rationale": "12月1日NY時点、直近公式決算は2026-11-09。企業IRの次回日程掲載と公式発表を照合した範囲で未公表。既存の直近30暦日ルールで当日分を審査。次営業日は再確認する。IR https://ir.powerfleet.com/events-presentations/events",
+          "checked_at": "2026-12-01T23:49:34+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-09"
         }
       },
       "official_documents": [
@@ -2032,27 +2048,38 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "01d4ed0b72ef2f231d01cb6c1710717ef2e5064ded00a94a59b7237611f3324a",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11月2日発表のFY2027 Q2売上予想は16.0億～16.5億ドル。8月公表はFY2027 Q1向けであり、同一期間の比較値を確認できない。",
+        "decline_explanation_verified: 11月20日に終値285.04ドル、前日比8.56%安を確認。11月2日の増収、需要の広がり、業績見通しと照合したが、この下落に対応する市場・同業または一時的会社要因を十分に裏付けられない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月2日発表のFY2027 Q2売上予想は16.0億～16.5億ドル。8月公表はFY2027 Q1向けであり、同一期間の比較値を確認できない。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月20日に終値285.04ドル、前日比8.56%安を確認。11月2日の増収、需要の広がり、業績見通しと照合したが、この下落に対応する市場・同業または一時的会社要因を十分に裏付けられない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm",
+          "published_at": "2026-11-02T21:30:28.000Z",
+          "evidence_sha256": "4a8136e169ba01217d5e82b295297d1e91ca5a090944f23a5a457d002305cd57",
+          "excerpt": "Operating income 146,005 94,193",
+          "rationale": "営業利益は1.46億ドル、営業CFは2,129万ドル。現金・短期投資は計7.56億ドル、長期借入の流動・非流動分は計7,474万ドル。設備投資膨張と顧客集中は残る。10-Qの開示統制の有効性も照合し、現時点の重大な事業毀損を示す事実は確認できない。",
+          "checked_at": "2026-12-01T23:49:34+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm",
+          "published_at": "2026-11-02T21:30:28.000Z",
+          "evidence_sha256": "4a8136e169ba01217d5e82b295297d1e91ca5a090944f23a5a457d002305cd57",
+          "excerpt": "November 2, 2026",
+          "rationale": "12月1日NY時点、直近公式決算は2026-11-02。企業IRの次回日程掲載と公式発表を照合した範囲で未公表。既存の直近30暦日ルールで当日分を審査。次営業日は再確認する。IR https://investor.fabrinet.com/events-and-presentations/events",
+          "checked_at": "2026-12-01T23:49:34+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-02"
         }
       },
       "official_documents": [
@@ -7105,14 +7132,14 @@
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
     "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 78
+    "FAIL": 1,
+    "INSUFFICIENT_EVIDENCE": 77
   },
   "financial_pass_count": 78,
   "direct_review_focus": [
     "FN",
     "AIOT",
-    "ADTN"
+    "RXRX"
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
