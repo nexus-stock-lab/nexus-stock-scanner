@@ -98,17 +98,31 @@ jobs:
           PY
       - name: Probe live WillScot IR with no repository writes
         if: '!cancelled()'
+        env:
+          NEXUS_SEC_USER_AGENT: ${{ secrets.NEXUS_SEC_USER_AGENT || vars.NEXUS_SEC_USER_AGENT }}
         run: |
           python - <<'PY'
           import json
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
           from tempfile import TemporaryDirectory
-          from issuer_ir import collect_issuer_ir
+          from issuer_ir import recheck_issuer_sources
           now = datetime.now(timezone.utc)
           with TemporaryDirectory() as folder:
-              report = collect_issuer_ir('WSC', now + timedelta(minutes=3), now, Path(folder))
+              report = recheck_issuer_sources('WSC', now + timedelta(minutes=3), now, Path(folder), cik='1647088')
           print(json.dumps(report, indent=2))
-          if not report['documents']:
-              raise SystemExit('No official WillScot release body verified')
+          if not report['documents'] and not report.get('sec_fallback', {}).get('documents'):
+              raise SystemExit('No official WillScot materials verified')
           PY
+
+  verify_dispatch:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.diagnostic_slot != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Verify token can wake Market Scan without market or ledger operations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run scan.yml --ref main -f phase=cycle -f dispatch_probe=true

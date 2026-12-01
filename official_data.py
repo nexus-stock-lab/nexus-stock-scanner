@@ -416,12 +416,14 @@ def collect_financials(symbol, at, now, root=Path('input'), fetch=public_json, t
     return result
 
 
-def collect_company_documents(symbol,at,now,root=Path('input'),fetch=public_json):
+def collect_company_documents(symbol,at,now,root=Path('input'),fetch=public_json,*,cik=None):
     """Qualitative source acquisition only: NEVER a substitute financial PASS."""
-    mapping=load_ticker_map(fetch)
-    matches=[r for r in mapping.values() if r['ticker'].replace('-','.')==symbol]
-    if len(matches)!=1:raise ValueError('SEC ticker mapping unavailable or ambiguous')
-    cik=f"{int(matches[0]['cik_str']):010d}"
+    if cik is None:
+        mapping=load_ticker_map(fetch)
+        matches=[r for r in mapping.values() if r['ticker'].replace('-','.')==symbol]
+        if len(matches)!=1:raise ValueError('SEC ticker mapping unavailable or ambiguous')
+        cik=matches[0]['cik_str']
+    cik=f'{int(cik):010d}'
     url=f'https://data.sec.gov/submissions/CIK{cik}.json'
     submissions=fetch(url)
     if int(submissions['cik'])!=int(cik):raise ValueError('SEC entity mismatch')

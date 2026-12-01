@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch, Mock
 
 from historical_probe import decision
 from issuer_ir import REGISTRY,LIMIT,IRBlocked,allowed,fetch,Page,publication,collect_issuer_ir,verify_document
@@ -71,6 +72,19 @@ class IRTests(unittest.TestCase):
                 self.assertEqual(len(r['documents']),1)
                 self.assertFalse(r['coverage_complete'])
                 self.assertFalse(r['may_register'])
+
+    def test_sec_fallback_does_not_claim_complete_issuer_coverage(self):
+        from issuer_ir import recheck_issuer_sources
+        direct={'documents':[],'coverage_complete':False,'may_register':False}
+        sec=Mock(return_value={'submissions_sha256':'snapshot','official_documents':[
+            {'status':'ARCHIVED_NOT_REVIEWED','source':'https://www.sec.gov/Archives/edgar/fixture'},
+            {'status':'UNVERIFIED'}]})
+        with patch('issuer_ir.collect_issuer_ir',return_value=direct):
+            result=recheck_issuer_sources('WSC',AT,NOW,self.root,cik='1647088',sec_collector=sec)
+        sec.assert_called_once_with('WSC',AT,NOW,self.root,cik='1647088')
+        self.assertEqual(len(result['sec_fallback']['documents']),1)
+        self.assertFalse(result['coverage_complete'])
+        self.assertFalse(result['may_register'])
     def test_foreign_hosts_credentials_ports_queries_and_traversal_rejected(self):
         for url in ('https://evil.example/news','http://ir.applieddigital.com/news-events/press-releases/a',
                     ARTICLE+'?key=private',ARTICLE+'#a',REGISTRY['APLD']['prefix']+'../secret',

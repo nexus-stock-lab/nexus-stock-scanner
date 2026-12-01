@@ -639,7 +639,7 @@ def main():
                 print(json.dumps({'status':'AUTOMATED_REVIEW_RETRY_REQUIRED','reason':type(exc).__name__}))
         from rolling_runner import cycle
         result=cycle(now,clock=lambda:datetime.now(JST))
-        from issuer_ir import collect_issuer_ir, REGISTRY
+        from issuer_ir import recheck_issuer_sources
         next_plan=result['next_preparation']
         if next_plan.get('plans'):
             at=datetime.fromisoformat(next_plan['decision_time_jst'])
@@ -648,8 +648,8 @@ def main():
                 observed=datetime.now(JST)
                 if at-observed<timedelta(minutes=3):
                     break
-                if plan['symbol'] in REGISTRY:
-                    reports.append(collect_issuer_ir(plan['symbol'],at,observed,Path('input')))
+                reports.append(recheck_issuer_sources(plan['symbol'],at,observed,Path('input'),
+                                                     cik=plan['financials']['cik']))
             write_json(Path('output/issuer_ir_status.json'),{'mode':'IR_RESEARCH_ONLY',
                        'may_register':False,'results':reports})
     elif args.phase == 'finalize':

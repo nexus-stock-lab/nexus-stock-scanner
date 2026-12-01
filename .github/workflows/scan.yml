@@ -8,6 +8,10 @@ on:
         type: choice
         options: [prepare, cycle, finalize, reconcile, track, gemini_probe, ir_probe, gemini_ir_probe, financial_probe]
         default: prepare
+      dispatch_probe:
+        description: 'Check Actions event delivery without running any market steps'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 9 * * 1-5'
     - cron: '5 13-22 * * 1-5'
@@ -16,11 +20,19 @@ permissions:
   contents: write
 
 concurrency:
-  group: nexus-trade-ledger-${{ github.ref }}
+  group: ${{ inputs.dispatch_probe && 'nexus-dispatch-probe' || 'nexus-trade-ledger' }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  dispatch_probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.dispatch_probe
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Checkpoint recovery dispatch received; no market steps run'
+
   scan:
+    if: github.event_name != 'workflow_dispatch' || !inputs.dispatch_probe
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:

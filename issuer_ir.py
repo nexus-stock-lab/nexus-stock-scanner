@@ -250,6 +250,24 @@ def collect_issuer_ir(symbol,at,now,root,transport=None,clock=None):
     return report
 
 
+def recheck_issuer_sources(symbol, at, now, root, *, cik=None, sec_collector=None):
+    """Fall back to issuer filings, with the IR coverage gap still explicit."""
+    from official_data import collect_company_documents
+
+    report=collect_issuer_ir(symbol,at,now,root)
+    if report['documents']:
+        return report
+    try:
+        sec=(sec_collector or collect_company_documents)(symbol,at,now,root,cik=cik)
+        documents=[doc for doc in sec['official_documents']
+                   if doc['status']=='ARCHIVED_NOT_REVIEWED']
+        report['sec_fallback']={'status':'SEC_DOCUMENTS_ARCHIVED' if documents else 'SEC_DOCUMENTS_UNVERIFIED',
+                                'documents':documents,'submissions_sha256':sec['submissions_sha256']}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        report['sec_fallback']={'status':'SEC_FALLBACK_RETRY_REQUIRED','reason':type(exc).__name__}
+    return report
+
+
 def main():
     from market_calendar import JST,next_decision
     now=datetime.now(JST);root=Path('input');out=Path('output');out.mkdir(exist_ok=True)
