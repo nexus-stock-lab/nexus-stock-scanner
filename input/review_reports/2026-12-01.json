@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-02T00:57:42.561822+09:00",
+  "observed_at": "2026-12-02T01:09:20.424133+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -7270,7 +7270,7 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-02T00:17:26.926007+09:00",
+    "observed_at": "2026-12-02T01:07:13.961358+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
@@ -7279,68 +7279,44 @@
         "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
-        "symbol": "WSC",
+        "symbol": "GOOGL",
         "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
-        "symbol": "HYLN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "RIVN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "GOOGL",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
         "symbol": "CAT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "IPGP",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "WYFI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "HL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
       },
       {
         "symbol": "GOOG",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
       },
       {
         "symbol": "NAMS",
@@ -7738,6 +7714,18 @@
       },
       {
         "symbol": "AMSC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "WSC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "HYLN",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "RIVN",
         "status": "EXPLICIT_REVIEW_PRESERVED"
       }
     ],
