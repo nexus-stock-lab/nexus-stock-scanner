@@ -1,8 +1,7 @@
 """Prospective hourly paper entry; no broker orders or retrospective plans."""
 import json
-from datetime import datetime,timedelta
 from pathlib import Path
-from entry_schedule import NY,JST,next_slot,session_date,session_slots,plan_path
+from entry_schedule import NY,SIP_DELAY,next_slot,session_date,session_slots,plan_path,receipt_path
 from daily_runner import prepare_plans,reconcile,write_json
 from paper_engine import run,digest
 
@@ -11,11 +10,10 @@ def prepare_next(now,root=Path('input'),out=Path('output'),clock=None):
     at=next_slot(now)
     if session_date(at)!=session_date(now):
         return {'status':'WAIT_NEXT_US_SESSION','next_checkpoint_jst':at.isoformat()}
-    report=prepare_plans(now,root,out,at=at,rolling=True)
+    report=prepare_plans(now,root,out,at=at,rolling=True,publish=False)
     completed=clock() if clock else now
     if completed>at:
         # Never publish a plan whose actual preparation completed after cutoff.
-        plan_path(root,at).unlink(missing_ok=True)
         raise ValueError('plan preparation completed after checkpoint; no retrospective plan')
     report['prepared_at']=completed.isoformat()
     report['sha256']=digest({k:v for k,v in report.items() if k!='sha256'})
@@ -33,13 +31,13 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
     """
     results=[];missing=[]
     for at in session_slots(now.astimezone(NY).date()):
-        if now<at+timedelta(minutes=16):continue
+        if now<at+SIP_DELAY:continue
         if not plan_path(root,at).exists():
             missing.append(at.isoformat());continue
         frozen=json.loads(plan_path(root,at).read_text())
-        receipt_path=Path(root)/'cycle_receipts'/session_date(at)/(at.astimezone(NY).strftime('%H%M')+'.json')
-        if receipt_path.exists():
-            receipt=json.loads(receipt_path.read_text())
+        saved_receipt=receipt_path(root,at)
+        if saved_receipt.exists():
+            receipt=json.loads(saved_receipt.read_text())
             if (receipt.get('sha256')!=digest({k:v for k,v in receipt.items() if k!='sha256'})
                     or receipt.get('plan_sha256')!=digest(frozen)):
                 raise ValueError('checkpoint receipt or reconciled plan changed')
@@ -47,16 +45,26 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
         report=reconcile_fn(now,root,out,at=at,rolling=True,clock=clock)
         results.append(report)
         if report.get('status')=='VERIFIED_INPUT_READY':
-            run_fn(clock() if clock else now,root=root,out=out)
-        complete=(report.get('status')=='NO_VERIFIED_PLANS' or
+            outcome=run_fn(clock() if clock else now,root=root,out=out)
+            if outcome is not None:
+                priced={item['symbol'] for item in report['prices']}
+                report['entry_audit']=[row for row in outcome['entry_audit']
+                                       if row.get('decision_time_jst')==at.isoformat() and row['symbol'] in priced]
+                report['registered']=sum(row['status']=='REGISTERED' for row in report['entry_audit'])
+        retry_disclosures=any(item.get('status')=='BLOCKED_DISCLOSURE_ACQUISITION'
+                              for item in report.get('disclosure_checks',[]))
+        complete=not retry_disclosures and (report.get('status')=='NO_VERIFIED_PLANS' or
                   (report.get('status')=='VERIFIED_INPUT_READY' and
                    all(p.get('status')=='REFERENCE_OBSERVED' for p in report.get('prices',[]))))
         if complete:
             receipt={'decision_time_jst':at.isoformat(),'plan_sha256':digest(frozen),
                      'observed_at':now.isoformat(),'report':report}
             receipt['sha256']=digest(receipt)
-            write_json(receipt_path,receipt)
-    upcoming=prepare_fn(clock() if clock else now,root,out,clock=clock)
+            write_json(saved_receipt,receipt)
+    try:
+        upcoming=prepare_fn(clock() if clock else now,root,out,clock=clock)
+    except (ValueError, OSError) as exc:
+        upcoming={'status':'PREPARATION_RETRY_REQUIRED','reason':str(exc)}
     result={'mode':'HOURLY_REGULAR_SESSION','paper_only':True,
             'observed_at':now.isoformat(),'reconciliations':results,
             'missing_predecision_plans':missing,'next_preparation':upcoming}

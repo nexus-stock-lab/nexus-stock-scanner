@@ -1,0 +1,80 @@
+"""Wake the existing cycle after a saved plan, independently of cron delivery."""
+import json
+import subprocess
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from entry_schedule import JST, NY, SIP_DELAY, plan_path, receipt_path, session_date, session_slots
+from paper_engine import digest
+
+RETRY_DELAY = timedelta(minutes=8)
+EARLY_WAKE = timedelta(minutes=25)
+
+
+def recovery_slot(now, upstream_started, root=Path('input')):
+    day = now.astimezone(NY).date()
+    slots = session_slots(day)
+    if not slots or not (root/'research'/f'{day}.json').is_file():
+        return None
+    targets = [at for at in slots if upstream_started < at + SIP_DELAY + RETRY_DELAY
+               and now < at + SIP_DELAY + timedelta(hours=1)
+               and not receipt_path(root, at).exists()]
+    had_plan = False
+    for at in slots:
+        path = plan_path(root, at)
+        if not path.is_file():
+            continue
+        plan = json.loads(path.read_text())
+        if (plan.get('plans') and plan['decision_time_jst'] == at.isoformat()
+                and datetime.fromisoformat(plan['prepared_at']) <= min(now, at)
+                and plan.get('sha256') == digest({k:v for k,v in plan.items() if k != 'sha256'})):
+            had_plan = True
+            if at in targets:
+                due = at + SIP_DELAY
+                if due - now > timedelta(hours=5, minutes=30):
+                    return at, at - EARLY_WAKE
+                return at, due if upstream_started < due else due + RETRY_DELAY
+    if had_plan:
+        # A failed cycle can leave the next slot without a prepared plan. Wake
+        # before that cutoff once, even if the cron event never arrives.
+        for at in slots:
+            wake = at - EARLY_WAKE
+            if upstream_started < wake and now < at:
+                return at, wake
+    return None
+
+
+def main(started):
+    upstream_started = datetime.fromisoformat(started.replace('Z', '+00:00'))
+    now = datetime.now(JST)
+    target = recovery_slot(now, upstream_started)
+    if target is None:
+        print('NO_PENDING_PLAN_IN_CURRENT_SESSION')
+        return
+    at, wake = target
+    due = at + SIP_DELAY
+    if wake - now > timedelta(hours=5, minutes=40):
+        print('CHECKPOINT_OUTSIDE_RECOVERY_RUNNER_WINDOW')
+        return
+    print(f'Waiting for existing checkpoint {at.isoformat()} until {wake.isoformat()}', flush=True)
+    while (remaining := (wake - datetime.now(JST)).total_seconds()) > 0:
+        time.sleep(min(remaining, 60))
+    # Read the latest main after waiting: cron or another cycle may have finished.
+    subprocess.run(['git', 'fetch', 'origin', 'main'], check=True)
+    saved = str(receipt_path(Path('input'), at))
+    if subprocess.run(['git', 'cat-file', '-e', f'FETCH_HEAD:{saved}'],
+                      stderr=subprocess.DEVNULL).returncode == 0:
+        print('CHECKPOINT_ALREADY_RECONCILED')
+        return
+    now = datetime.now(JST)
+    expires = at if wake < at else due + timedelta(hours=1)
+    if session_date(now) != session_date(at) or now >= expires:
+        print('CHECKPOINT_WAKE_EXPIRED')
+        return
+    subprocess.run(['gh', 'workflow', 'run', 'scan.yml', '--ref', 'main', '-f', 'phase=cycle'], check=True)
+
+
+if __name__ == '__main__':
+    import sys
+    main(sys.argv[1])

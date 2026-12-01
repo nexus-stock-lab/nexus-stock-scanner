@@ -1,0 +1,63 @@
+name: NEXUS Checkpoint Recovery
+
+on:
+  workflow_run:
+    workflows: [NEXUS Market Scan, NEXUS Official Source Review]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: nexus-checkpoint-wake-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Wake existing cycle after SIP data becomes available
+        env:
+          UPSTREAM_STARTED: ${{ github.event.workflow_run.created_at }}
+          GH_TOKEN: ${{ github.token }}
+        run: python cycle_recovery.py "$UPSTREAM_STARTED"
+
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Probe live WillScot IR with no repository writes
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from issuer_ir import collect_issuer_ir
+          now = datetime.now(timezone.utc)
+          with TemporaryDirectory() as folder:
+              report = collect_issuer_ir('WSC', now + timedelta(minutes=3), now, Path(folder))
+          print(json.dumps(report, indent=2))
+          if not report['documents']:
+              raise SystemExit('No official WillScot release body verified')
+          PY

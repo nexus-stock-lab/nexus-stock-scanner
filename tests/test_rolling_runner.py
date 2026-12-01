@@ -10,6 +10,8 @@ from pathlib import Path
 
 from entry_schedule import session_slots,next_slot,session_date,plan_path
 from rolling_runner import cycle,prepare_next
+from cycle_recovery import recovery_slot
+from entry_schedule import SIP_DELAY, receipt_path
 from daily_runner import prepare_plans,reconcile
 from approve_review import approve
 from review_intake import load_confirmed_review
@@ -136,3 +138,39 @@ class RollingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'completed after checkpoint'):
             prepare_next(self.f.now,self.root,self.out,clock=lambda:AT+timedelta(seconds=1))
         self.assertFalse(plan_path(self.root,AT).exists())
+
+    def test_missing_cron_and_failed_wake_recover_without_reopening_old_sessions(self):
+        self.approve()
+        self.plan(AT)
+        due=AT+SIP_DELAY
+        self.assertEqual(recovery_slot(due+timedelta(minutes=4),self.f.now,self.root),(AT,due))
+        self.assertEqual(recovery_slot(due+timedelta(minutes=4),due,self.root),
+                         (AT,due+timedelta(minutes=8)))
+        later=AT+timedelta(hours=1)
+        retry=due+timedelta(minutes=8)
+        self.assertEqual(recovery_slot(retry,retry,self.root),(later,later-timedelta(minutes=25)))
+        path=receipt_path(self.root,AT)
+        path.parent.mkdir(parents=True)
+        path.touch()
+        self.assertNotEqual(recovery_slot(due,self.f.now,self.root),(AT,due))
+        self.assertIsNone(recovery_slot(AT+timedelta(days=1),self.f.now,self.root))
+
+    def test_temporary_sec_failure_does_not_close_slot_and_next_plan_is_prepared(self):
+        self.approve();self.plan(AT)
+        now=AT+SIP_DELAY
+        reconcile_mock=Mock(return_value={'status':'NO_VERIFIED_PLANS','disclosure_checks':[
+            {'status':'BLOCKED_DISCLOSURE_ACQUISITION'}]})
+        cycle(now,self.root,self.out,reconcile_fn=reconcile_mock)
+        self.assertFalse(receipt_path(self.root,AT).exists())
+        self.assertTrue(plan_path(self.root,AT+timedelta(hours=1)).exists())
+        reconcile_mock.return_value={'status':'NO_VERIFIED_PLANS','disclosure_checks':[
+            {'status':'BLOCKED_NEW_DISCLOSURES'}]}
+        cycle(now+timedelta(minutes=8),self.root,self.out,reconcile_fn=reconcile_mock)
+        self.assertTrue(receipt_path(self.root,AT).exists())
+
+    def test_late_refresh_preserves_preexisting_plan(self):
+        self.approve();self.plan(AT)
+        saved=plan_path(self.root,AT).read_bytes()
+        with self.assertRaises(ValueError):
+            prepare_next(self.f.now,self.root,self.out,clock=lambda:AT+timedelta(seconds=1))
+        self.assertEqual(plan_path(self.root,AT).read_bytes(),saved)

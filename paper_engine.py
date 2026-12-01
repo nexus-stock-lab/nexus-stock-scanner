@@ -57,6 +57,7 @@ def register(ledger, plans, quotes, now):
     audit = []
     for plan in plans:
         symbol = plan.get('symbol', '')
+        rr = None
         try:
             if not isinstance(symbol, str) or not symbol.strip() or symbol != symbol.strip().upper():
                 raise ValueError('nonempty canonical symbol required')
@@ -111,9 +112,14 @@ def register(ledger, plans, quotes, now):
                                status='OPEN', exit_time_jst='', exit_price='', exit_reason='',
                                return_pct='', r_multiple='', plan_sha256=digest(plan),
                                entry_evidence_sha256=digest(q), tracked_through_jst=at.isoformat()))
-            audit.append({'symbol': symbol, 'status': 'REGISTERED', 'trade_id': trade_id})
+            audit.append({'symbol': symbol, 'status': 'REGISTERED', 'trade_id': trade_id,
+                          'decision_time_jst':at.isoformat(),'rr':rr})
         except (ValueError, KeyError, TypeError, OverflowError) as exc:
-            audit.append({'symbol': symbol, 'status': 'BLOCKED', 'reason': str(exc)})
+            row={'symbol':symbol,'status':'BLOCKED','reason':str(exc),
+                 'decision_time_jst':plan.get('decision_time_jst')}
+            if rr is not None:
+                row['rr']=rr
+            audit.append(row)
     return result, audit
 
 
@@ -403,6 +409,7 @@ def run(now=None,root=Path('input'),out=Path('output')):
     overdue=len(report['overdue_open_trades'])
     (out/'summary.md').write_text(f"# NEXUS 仮想検証\n\n登録 {s['registered']}/30・保有 {s['open']}・決済 {s['closed']}・90日期限超過 {overdue}\n\n通常取引中の毎時45分を判定時刻とし、直前60秒以内の最終有効取引を16分以降に照合。SIP履歴の認証付き取得は確認済みです。\n\n業績・ニュースの根拠付き承認が必要です。\n",encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
+    return report
 
 if __name__=='__main__':
     run()

@@ -136,7 +136,7 @@ def digest_symbol(symbol):
     return hashlib.sha256(symbol.encode()).hexdigest()
 
 
-def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=False):
+def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=False,publish=True):
     from entry_schedule import session_date,plan_path
     at=at or next_decision(now)
     if now>at:raise ValueError('cannot prepare a past checkpoint')
@@ -176,8 +176,9 @@ def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=Fa
                 report['audit'].append({'symbol':symbol,'status':'BLOCKED','reason':str(exc)})
     report['sha256']=digest({k:v for k,v in report.items() if k!='sha256'})
     # Candidate plans may be refreshed before the decision; never after it.
-    write_json(plan_path(root,at) if rolling else root/'plans'/f'{at.date().isoformat()}.json',report)
-    write_json(out/'plan_status.json',report)
+    if publish:
+        write_json(plan_path(root,at) if rolling else root/'plans'/f'{at.date().isoformat()}.json',report)
+        write_json(out/'plan_status.json',report)
     return report
 
 
@@ -258,7 +259,12 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe, ca
         requested=([r for r in ordered if r['symbol'] in approved] if rolling else ordered[:max(budget,len(approved))])
         for row in requested:
             symbol = row['symbol']
-            result = fetch_probe(symbol, at, now, os.getenv('ALPACA_DATA_KEY',''), os.getenv('ALPACA_DATA_SECRET',''))
+            try:
+                result = fetch_probe(symbol, at, now, os.getenv('ALPACA_DATA_KEY',''), os.getenv('ALPACA_DATA_SECRET',''))
+            except (OSError, ValueError) as exc:
+                report['prices'].append({'symbol':symbol,'status':'SIP_ACQUISITION_RETRY',
+                                         'reason':type(exc).__name__})
+                continue
             result['retrieved_at'] = (clock() if clock else datetime.now(JST)).isoformat()
             raw = root/'market_evidence'/f'{digest(result)}.json'
             write_json(raw, result)
@@ -627,9 +633,25 @@ def main():
         from review_workflow import connected_run, current_research_path
         current=current_research_path(now)
         if current.exists() and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
-            connected_run(current,now,collect=False,promote=True)
+            try:
+                connected_run(current,now,collect=False,promote=True)
+            except (ValueError, OSError) as exc:
+                print(json.dumps({'status':'AUTOMATED_REVIEW_RETRY_REQUIRED','reason':type(exc).__name__}))
         from rolling_runner import cycle
-        cycle(now,clock=lambda:datetime.now(JST))
+        result=cycle(now,clock=lambda:datetime.now(JST))
+        from issuer_ir import collect_issuer_ir, REGISTRY
+        next_plan=result['next_preparation']
+        if next_plan.get('plans'):
+            at=datetime.fromisoformat(next_plan['decision_time_jst'])
+            reports=[]
+            for plan in next_plan['plans']:
+                observed=datetime.now(JST)
+                if at-observed<timedelta(minutes=3):
+                    break
+                if plan['symbol'] in REGISTRY:
+                    reports.append(collect_issuer_ir(plan['symbol'],at,observed,Path('input')))
+            write_json(Path('output/issuer_ir_status.json'),{'mode':'IR_RESEARCH_ONLY',
+                       'may_register':False,'results':reports})
     elif args.phase == 'finalize':
         if os.getenv('NEXUS_EVENT_SCHEDULE')=='35 14 * * 1-5':
             scheduled_finalize(now)

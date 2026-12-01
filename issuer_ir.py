@@ -49,6 +49,9 @@ REGISTRY.update({
 })
 # Restrict discovery to release articles on each issuer's own site.
 REGISTRY.update({
+    'WSC': {'index':'https://investors.willscot.com/news-releases/',
+            'prefix':'https://investors.willscot.com/news-releases/news-release-details/',
+            'feed_url':'https://investors.willscot.com/rss/news-releases.xml'},
     'DPZ': {'index': 'https://ir.dominos.com/', 'prefix': 'https://ir.dominos.com/news-releases/news-release-details/'},
     'MCFT': {'index': 'https://investors.mcbh.com/overview/default.aspx', 'prefix': 'https://investors.mcbh.com/news/news-details/'},
     'MCHP': {'index': 'https://ir.microchip.com/news-events/press-releases', 'feed_prefix': 'https://ir.microchip.com/news-events/press-releases/rss', 'prefix': 'https://ir.microchip.com/news-events/press-releases/detail/'},
@@ -174,7 +177,6 @@ def collect_issuer_ir(symbol,at,now,root,transport=None,clock=None):
         report['status']='IR_SOURCE_NOT_CONFIGURED';return report
     report['status']='IR_COLLECTION_ATTEMPTED'
     try:
-        raw=fetch(config['index'],config,transport,index=True)
         def save_source(url,body):
             value={'source':url,'retrieved_at':(clock() if clock else datetime.now(now.tzinfo)).isoformat(),
                    'issuer_symbol':symbol,'raw_sha256':hashlib.sha256(body).hexdigest(),
@@ -182,9 +184,14 @@ def collect_issuer_ir(symbol,at,now,root,transport=None,clock=None):
             sha=digest(value);folder=root/'issuer_ir_sources';folder.mkdir(parents=True,exist_ok=True)
             (folder/f'{sha}.json').write_text(json.dumps(value,ensure_ascii=False),encoding='utf-8')
             return sha
-        report['index_evidence_sha256']=save_source(config['index'],raw)
-        page=Page();page.feed(raw.decode('utf-8',errors='strict'))
         candidates=[];feed_candidates=[config['feed_url']] if config.get('feed_url') else []
+        page=Page()
+        try:
+            raw=fetch(config['index'],config,transport,index=True)
+            report['index_evidence_sha256']=save_source(config['index'],raw)
+            page.feed(raw.decode('utf-8',errors='strict'))
+        except (IRBlocked, UnicodeError) as exc:
+            report['audit'].append({'status':'IR_INDEX_UNVERIFIED','reason':str(exc)})
         for href,kind in page.links:
             url=urljoin(config['index'],href)
             is_feed=kind=='feed' or url.endswith(('/rss','.xml'))
@@ -195,17 +202,21 @@ def collect_issuer_ir(symbol,at,now,root,transport=None,clock=None):
         seen=set();published_by_url={};budget=4
         # A same-host feed supplies explicit publication times, never estimates.
         if feed_candidates:
-            feed=feed_candidates[0];feedraw=fetch(feed,config,transport,feed=True);budget-=1
-            if b'<!DOCTYPE' in feedraw.upper() or b'<!ENTITY' in feedraw.upper():raise IRBlocked('IR_XML_ENTITIES_REJECTED')
-            report['feed_evidence_sha256']=save_source(feed,feedraw)
-            tree=ET.fromstring(feedraw)
-            items=[]
-            for item in tree.findall('.//item'):
-                url=item.findtext('link');date=item.findtext('pubDate')
-                if url and date and allowed(url,config):
-                    try:published_by_url[url]=publication(date);items.append(url)
-                    except IRBlocked:continue
-            candidates=items+candidates
+            feed=feed_candidates[0];budget-=1
+            try:
+                feedraw=fetch(feed,config,transport,feed=True)
+                if b'<!DOCTYPE' in feedraw.upper() or b'<!ENTITY' in feedraw.upper():raise IRBlocked('IR_XML_ENTITIES_REJECTED')
+                tree=ET.fromstring(feedraw)
+                report['feed_evidence_sha256']=save_source(feed,feedraw)
+                items=[]
+                for item in tree.findall('.//item'):
+                    url=item.findtext('link');date=item.findtext('pubDate')
+                    if url and date and allowed(url,config):
+                        try:published_by_url[url]=publication(date);items.append(url)
+                        except IRBlocked:continue
+                candidates=items+candidates
+            except (IRBlocked, UnicodeError, ET.ParseError) as exc:
+                report['audit'].append({'status':'IR_FEED_UNVERIFIED','reason':str(exc)})
         for url in candidates:
             if url in seen:continue
             seen.add(url)

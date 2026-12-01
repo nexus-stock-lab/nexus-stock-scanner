@@ -136,10 +136,14 @@ jobs:
             python git_persistence.py
           fi
       - name: Persist research, raw evidence and paper ledger on current branch
-        if: success() && env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe' && env.PHASE != 'financial_probe'
+        if: '!cancelled() && (success() || env.PHASE == ''cycle'') && env.PHASE != ''gemini_probe'' && env.PHASE != ''gemini_ir_probe'' && env.PHASE != ''financial_probe'''
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
+          if [ "$PHASE" = 'cycle' ] && [ ! -s output/cycle_status.json ]; then
+            echo 'No completed checkpoint cycle to persist'
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add input/

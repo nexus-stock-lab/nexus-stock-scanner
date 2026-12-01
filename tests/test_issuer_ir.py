@@ -54,6 +54,23 @@ class IRTests(unittest.TestCase):
     def test_unknown_symbols_do_not_make_a_network_request(self):
         r=collect_issuer_ir('OTHER',AT,NOW,self.root,lambda *a,**kw:self.fail('no request'))
         self.assertEqual(r['status'],'IR_SOURCE_NOT_CONFIGURED')
+
+    def test_official_index_and_feed_each_survive_the_other_timing_out(self):
+        config=REGISTRY['WSC']
+        article=config['prefix']+'fixture'
+        pages={config['index']:f'<a href="{article}">Release</a>'.encode(),
+               config['feed_url']:f'<rss><channel><item><link>{article}</link><pubDate>Wed, 28 Oct 2026 20:00:00 GMT</pubDate></item></channel></rss>'.encode(),
+               article:HTML}
+        for unavailable in (config['index'],config['feed_url']):
+            with self.subTest(unavailable=unavailable):
+                def transport(req,timeout):
+                    if req.full_url==unavailable:
+                        raise TimeoutError()
+                    return Reply(req.full_url,pages[req.full_url])
+                r=collect_issuer_ir('WSC',AT,NOW,self.root,transport,clock=lambda:NOW)
+                self.assertEqual(len(r['documents']),1)
+                self.assertFalse(r['coverage_complete'])
+                self.assertFalse(r['may_register'])
     def test_foreign_hosts_credentials_ports_queries_and_traversal_rejected(self):
         for url in ('https://evil.example/news','http://ir.applieddigital.com/news-events/press-releases/a',
                     ARTICLE+'?key=private',ARTICLE+'#a',REGISTRY['APLD']['prefix']+'../secret',

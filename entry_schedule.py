@@ -5,6 +5,7 @@ from pathlib import Path
 
 NY=ZoneInfo('America/New_York')
 JST=ZoneInfo('Asia/Tokyo')
+SIP_DELAY=timedelta(minutes=16)
 
 
 def session_date(at):
@@ -37,6 +38,10 @@ def next_slot(now):
 
 def plan_path(root,at):
     return Path(root)/'plans'/session_date(at)/(at.astimezone(NY).strftime('%H%M')+'.json')
+
+
+def receipt_path(root, at):
+    return Path(root)/'cycle_receipts'/session_date(at)/plan_path(root, at).name
 
 
 def session_review_covers(packet,at):
