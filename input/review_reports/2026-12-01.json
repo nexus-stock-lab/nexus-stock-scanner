@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-01T23:58:11.292500+09:00",
+  "observed_at": "2026-12-02T00:16:11.304751+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -487,27 +487,38 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "1880e22f5175b706d2ab5b6241536701e091c5ba3c22367553973f8e73b48319",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11月4日資料の12月末四半期予想は売上8,000万ドル超。8月資料は9月末四半期向けで、同一期間の売上予想との比較は未確認。",
+        "decline_explanation_verified: 11月20日の下落は株価−12.72%、同日NASDAQ総合−5.3%。広域売りの寄与は合理的だが、11月予想と個別の寄与も残るため、適格な下落理由の判定を保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月4日資料の12月末四半期予想は売上8,000万ドル超。8月資料は9月末四半期向けで、同一期間の売上予想との比較は未確認。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月20日の下落は株価−12.72%、同日NASDAQ総合−5.3%。広域売りの寄与は合理的だが、11月予想と個別の寄与も残るため、適格な下落理由の判定を保留。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/880807/000143774926034936/amsc20260930_10q.htm",
+          "evidence_sha256": "a18b3a5656f936ea7bc5de4a643b3dc380737463935fd450033962d596d6751b",
+          "published_at": "2026-11-04T21:07:45.000Z",
+          "value": true,
+          "excerpt": "the material weakness has been remediated as of September 30, 2026",
+          "rationale": "10-Qで過去の重大な内部統制の弱点が是正され、開示統制は有効と会社が結論。直近開示に事業継続を脅かす事実は確認できない。",
+          "checked_at": "2026-12-02T00:08:46+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/880807/000143774926034935/ex_1006437.htm",
+          "evidence_sha256": "1959b8ee54a7e888d2f2528b5fc740a7ecf18494e94247994269865d07e273da",
+          "published_at": "2026-11-04T21:06:46.000Z",
+          "value": true,
+          "excerpt": "November 4, 2026",
+          "rationale": "企業IRのイベント一覧を確認。次回決算の正式日程は見当たらず、直近発表2026-11-04から当NYセッションまで30暦日以内。既存の未公表時例外のみ適用。https://ir.amsc.com/events-presentations/",
+          "checked_at": "2026-12-02T00:08:46+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -4847,27 +4858,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "f310031493e2fbf8ba4a012a221e3774bbeaf2fe4bfefae6793414cdeaed7710",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11月10日決算資料は実績と事業進捗を報告。同一期間の公式売上見通し比較を確認できない。",
+        "decline_explanation_verified: FCC承認の進捗・時期や外部反対が業績リスク。株価下落を十分に説明できる一時要因は確認できない。",
+        "no_material_business_impairment: 10-Qでは開示統制有効。営業赤字とFCCの未確定手続きの重要性があり、事業継続判断は保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11月10日決算資料は実績と事業進捗を報告。同一期間の公式売上見通し比較を確認できない。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "FCC承認の進捗・時期や外部反対が業績リスク。株価下落を十分に説明できる一時要因は確認できない。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "10-Qでは開示統制有効。営業赤字とFCCの未確定手続きの重要性があり、事業継続判断は保留。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1865631/000155485526002330/ex991_1.htm",
+          "evidence_sha256": "1486ca98bb385e85207ebe6d233ea180083c95807f24ef8dc4b75f7b3bbb7b00",
+          "published_at": "2026-11-10T21:09:05.000Z",
+          "value": true,
+          "excerpt": "November 10, 2026",
+          "rationale": "企業IRのイベント一覧を確認。次回決算の正式日程は見当たらず、直近発表2026-11-10から当NYセッションまで30暦日以内。既存の未公表時例外のみ適用。https://ir.nextnav.com/events-and-presentations/default.aspx",
+          "checked_at": "2026-12-02T00:08:46+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-10"
         }
       },
       "official_documents": [
@@ -5681,34 +5699,35 @@
     },
     {
       "symbol": "RXRX",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "b14094d06bd47d1424a94cfca3959aad9756006329cecf5bb52bc0ea3e0c886c",
       "reasons": [
-        "decline_explanation_verified: The supplied documents do not contain any reference to or explanation of a market/sector or temporary factor causing a stock price decline. / verifier: The provided documents do not mention or provide market/sector or temporary causes for a stock price decline.",
-        "no_material_business_impairment: The supplied documents do not contain adequate information or disclosures to evaluate going-concern, bankruptcy risk, or accounting problems to rule out material business impairment. / verifier: The supplied documents provide financial results and operational updates, but the scope of information is inadequate to definitively rule out material business impairments or going-concern issues.",
-        "next_earnings: The provided documents do not state an explicitly announced future earnings release date. / verifier: There is no explicit announcement of a future earnings release date in the provided documents."
+        "no_material_business_impairment: 9月30日現在、財務報告の重大な内部統制の弱点により開示統制が非有効。会社は当四半期末までに是正されたと結論付けられないと明示。",
+        "guidance_not_lowered: Q3で資金繰り見通しの延長を確認。比較可能な同一期間の売上見通しは未確定。",
+        "decline_explanation_verified: 下落理由の確定前に、重大な内部統制上の弱点を確認。",
+        "next_earnings: 他の必須条件が不通過。正式次回日程は未確認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": true,
-          "rationale": "The company's 2026 cash operating expense guidance was explicitly reiterated at less than $375 million in Exhibit 99.1 of the 8-K dated November 2, 2026. / verifier: The official Q3 2026 press release (Exhibit 99.1 to Form 8-K) explicitly stated: '2026 cash operating expense guidance reiterated at less than $375 million, with 2027 guidance of less than $360 million.'",
-          "source": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000144/exhibit991-q0326.htm",
-          "evidence_sha256": "fc5aa05be1577f0022c2ec3c634cceb9027b10d05d0d5350bc490d5209a8a4d7",
-          "excerpt": "2026 cash operating expense guidance reiterated at less than $375 million, with 2027 guidance of less than $360 million.",
-          "published_at": "2026-11-02T21:32:56.000Z",
-          "checked_at": "2026-12-01T12:48:36.112807+09:00"
+          "value": null,
+          "rationale": "Q3で資金繰り見通しの延長を確認。比較可能な同一期間の売上見通しは未確定。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "The supplied documents do not contain any reference to or explanation of a market/sector or temporary factor causing a stock price decline. / verifier: The provided documents do not mention or provide market/sector or temporary causes for a stock price decline."
+          "rationale": "下落理由の確定前に、重大な内部統制上の弱点を確認。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "The supplied documents do not contain adequate information or disclosures to evaluate going-concern, bankruptcy risk, or accounting problems to rule out material business impairment. / verifier: The supplied documents provide financial results and operational updates, but the scope of information is inadequate to definitively rule out material business impairments or going-concern issues."
+          "source": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm",
+          "evidence_sha256": "33ee5db8dc12baa9695519bcc5acbf8e3fd84f90dcf87effcc5b01d43eff46a7",
+          "published_at": "2026-11-02T21:34:11.000Z",
+          "value": false,
+          "excerpt": "our disclosure controls and procedures were ineffective due to the material weaknesses",
+          "rationale": "9月30日現在、財務報告の重大な内部統制の弱点により開示統制が非有効。会社は当四半期末までに是正されたと結論付けられないと明示。",
+          "checked_at": "2026-12-02T00:08:46+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "The provided documents do not state an explicitly announced future earnings release date. / verifier: There is no explicit announcement of a future earnings release date in the provided documents."
+          "rationale": "他の必須条件が不通過。正式次回日程は未確認。"
         }
       },
       "official_documents": [
@@ -6857,30 +6876,57 @@
     },
     {
       "symbol": "WSC",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "be4976f719e31dec6f12a3bd6f113e2949267334fb0c693d2b0024454bf523a8",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000069/ex991-pressreleasexq32026.htm",
+          "evidence_sha256": "dba3d6c3c48a2809ef247056e04e822dae968361b2bd13ab1541bd77cadc22cd",
+          "published_at": "2026-11-05T21:14:39.000Z",
+          "value": true,
+          "excerpt": "Revenue $2,340 Adjusted EBITDA $920 Net CAPEX $400",
+          "rationale": "同一2026通期売上見通しを8月6日の23.00億ドルから11月5日の23.40億ドルへ引き上げ。調整EBITDA予想9.20億ドルは維持、設備投資見通しは3.75億ドルから4億ドルに増加。",
+          "checked_at": "2026-12-02T00:08:46+09:00",
+          "supporting_evidence": [
+            {
+              "source": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000054/ex991-pressreleasexq22026.htm",
+              "evidence_sha256": "010478afe1a3008bff5ba09c473ae899d91ca77de144ae46462be39b4372c571",
+              "excerpt": "Revenue $2,300 Adjusted EBITDA $920 Net CAPEX $375"
+            }
+          ]
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000069/ex991-pressreleasexq32026.htm",
+          "evidence_sha256": "dba3d6c3c48a2809ef247056e04e822dae968361b2bd13ab1541bd77cadc22cd",
+          "published_at": "2026-11-05T21:14:39.000Z",
+          "value": true,
+          "excerpt": "earlier-than-expected inflection to year-over-year modular units-on-rent growth",
+          "rationale": "11月20日のWSCは終値16.14ドルへ急落。同日S&P 500は3.7%安、Russell 2000は2.8%安で、類似するレンタル業のURIも8.13%安、MGRCも6.38%安。会社は11月5日に第3四半期のモジュラー稼働台数の前年比改善と通期売上見通し引上げを開示し、11月10日提出8-Kは金利ヘッジだった。市場・同業の同時安が11月20日の下落に寄与したと判断。WSC独自要因やそれ以前の下落をすべて説明する判断ではない。市場比較 https://apnews.com/article/c10b797a17c2acf37924d834efebe135 https://www.investing.com/equities/united-rentals-historical-data https://chartexchange.com/symbol/nasdaq-mgrc/historical/",
+          "checked_at": "2026-12-02T00:08:46+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000071/wsc-20260930.htm",
+          "evidence_sha256": "319ac8d87af30ca804e69085ef6fd197d5ce1f8adffa8e2131d0159ccdbf2ac1",
+          "published_at": "2026-11-05T22:04:54.000Z",
+          "value": true,
+          "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+          "rationale": "10-Qで開示統制有効、債務契約上の遵守を確認。純債務約34.34億ドルとレバレッジは主要リスク。Q3開示で調整EBITDA9.20億ドルの通期予想維持、モジュラー稼働の改善、11月の8-Kで変動金利を対象とした先渡しスワップを確認。現時点の開示から継続企業・会計に関する重大な毀損は確認できない。",
+          "checked_at": "2026-12-02T00:08:46+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1647088/000164708826000069/ex991-pressreleasexq32026.htm",
+          "evidence_sha256": "dba3d6c3c48a2809ef247056e04e822dae968361b2bd13ab1541bd77cadc22cd",
+          "published_at": "2026-11-05T21:14:39.000Z",
+          "value": true,
+          "excerpt": "November 5, 2026",
+          "rationale": "企業IRのイベント一覧を確認。次回決算の正式日程は見当たらず、直近発表2026-11-05から当NYセッションまで30暦日以内。既存の未公表時例外のみ適用。https://investors.willscot.com/events-and-presentations/events",
+          "checked_at": "2026-12-02T00:08:46+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -6942,7 +6988,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "3b1c00d4224cfd7d07b96b02c1267a75c6148704d09477a28a6df4cd3c849bf9",
+      "saved_path": "input/review_inbox/2026-12-01/WSC.json"
     },
     {
       "symbol": "WYFI",
@@ -7126,20 +7174,20 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
-    "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 77
+    "PASS": 1,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 75
   },
   "financial_pass_count": 78,
   "direct_review_focus": [
     "FN",
     "AIOT",
-    "RXRX"
+    "NN"
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
