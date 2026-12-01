@@ -4,25 +4,30 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "financial_evidence_sha256": "dc0ca4448fc21b3effc22d7bf441d2976c2888072bceb2f0485814abfd660775",
-  "reviewed_at": null,
-  "generated_at": "2026-12-01T07:34:25.792198+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-01T23:49:34+09:00",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q4売上見通し2.72億～2.92億ドルを確認。Q3向け見通しとの比較ではQ4売上予想の下方修正有無は確定しない。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "会社は供給制約とコスト圧力、報道は11月19日のアナリスト格下げを示す。競争圧力も報じられており、下落を適格な一時要因として扱える根拠は確認できない。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526449723/adtn-20260930.htm",
+      "published_at": "2026-11-05T21:02:11.000Z",
+      "evidence_sha256": "c318b4761b5f54ed89fb3623a32a842657b1e7983a8b327e63146596cde4c651",
+      "excerpt": "our disclosure controls and procedures were not effective as of September 30, 2026",
+      "rationale": "10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。",
+      "checked_at": "2026-12-01T23:49:34+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "会社IRのイベント本文が動的で次回決算予定の非掲載を確定できず、例外は未適用。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

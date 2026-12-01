@@ -152,13 +152,18 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(set(pending['assertions']),set(NAMES))
 
     def test_connected_explicit_review_is_preserved_and_promoted(self):
+        from unittest.mock import patch
         from review_workflow import connected_run
         self.assessment();original=self.path.read_bytes()
         path=self.root/'research.json';write_verified(path,self.research)
-        result=connected_run(path,self.now,self.root,self.root/'output',collect=True,
-                             clock=lambda:self.now,
-                             sec_collector=lambda *a:{'cik':'1','official_documents':[]},
-                             ir_collector=lambda *a:{'documents':[]})
+        with patch.dict('os.environ', {'GITHUB_EVENT_NAME':'push',
+                                        'GITHUB_WORKFLOW':'NEXUS Official Source Review',
+                                        'NEXUS_AUTOMATED_REVIEW_ENABLED':'true'}), \
+             patch('automated_review.run', side_effect=AssertionError('direct intake called Gemini')):
+            result=connected_run(path,self.now,self.root,self.root/'output',collect=True,
+                                 clock=lambda:self.now,
+                                 sec_collector=lambda *a:{'cik':'1','official_documents':[]},
+                                 ir_collector=lambda *a:{'documents':[]})
         self.assertEqual(result['review']['saved_count'],1)
         self.assertEqual(self.path.read_bytes(),original)
         from review_intake import load_confirmed_review

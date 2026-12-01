@@ -4,7 +4,7 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "financial_evidence_sha256": "5ef32396d8f174bd049a5179dc1185b644d2bf94ff76b3d20229fb02aaa9164a",
-  "reviewed_at": "2026-12-01T09:09:08+09:00",
+  "reviewed_at": "2026-12-01T23:49:34+09:00",
   "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
@@ -13,20 +13,33 @@
       "published_at": "2026-11-09T12:13:56.000Z",
       "evidence_sha256": "7025a0db9dc006bd007b52df09b21e70c20e2beddfe3b56e981bf84c83130eca",
       "excerpt": "Powerfleet is affirming its revenue and adjusted EBITDA guidance for fiscal 2027",
-      "checked_at": "2026-12-01T09:09:08+09:00",
-      "rationale": "11月9日SEC提出のQ2決算は、8月10日のFY2027売上見通し4.68億～4.73億ドルを明示的に据え置いた。8月の改定前の予想との比較ではなく、直前の公表予想との比較。"
+      "rationale": "11月9日Q2のFY2027売上見通し4.68億～4.73億ドルは8月10日の改定後と同一。",
+      "checked_at": "2026-12-01T23:49:34+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "直前20日リターン約-26.6%。8月の南アフリカでの短期案件の見送りは会社が認めたが、11月の下落期間にこの要因を帰属する十分な市場・同業比較は確認できない。"
+      "rationale": "11月9日決算日の終値は2.79ドルで前日比+3.72%、翌日は2.64ドル、25日安値は1.72ドル。決算後の下落の一部を南アフリカ案件の入れ替えに結び付けられるか調べたが、8月に公表された要因で、11月の売りを説明する十分な同時期の会社・市場材料を確認できていない。11月30日の借り換え発表は低値の後。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "Q2は営業黒字で会社は通期見通しを維持。大型案件を支える機器金融契約の条件合意は確認したが、実行条件と資金面の影響の追加照合が必要。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1774170/000162828026072142/aiot-20260930.htm",
+      "published_at": "2026-11-09T21:07:27.000Z",
+      "evidence_sha256": "e6222203fe856121d98934b50c2ecfc72c4b0f620eba783920faecf52736e25d",
+      "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+      "rationale": "10-Qでは開示統制は有効。Q2営業黒字と通期見通し維持に加え、11月30日8-Kで3.3億ドルの借り換え完了、2031年への満期延長、4,000万ドルの未使用信用枠を確認。レバレッジ等の財務条項と変動金利リスクは残るが、調査した開示に事業の重大な毀損を示す事実は確認できない。借り換えの提出原本: https://www.sec.gov/Archives/edgar/data/1774170/000149315226054572/form8-k.htm",
+      "checked_at": "2026-12-01T23:49:34+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "会社IRイベント欄に予定掲載なし。次回決算の正式日程および既存の日程未公表例外を適用できる証拠の組合せは未確認。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1774170/000149315226050619/ex99-1.htm",
+      "published_at": "2026-11-09T12:13:56.000Z",
+      "evidence_sha256": "7025a0db9dc006bd007b52df09b21e70c20e2beddfe3b56e981bf84c83130eca",
+      "excerpt": "November 9, 2026",
+      "rationale": "12月1日NY時点、直近公式決算は2026-11-09。企業IRの次回日程掲載と公式発表を照合した範囲で未公表。既存の直近30暦日ルールで当日分を審査。次営業日は再確認する。IR https://ir.powerfleet.com/events-presentations/events",
+      "checked_at": "2026-12-01T23:49:34+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09"
     }
   },
   "delegation_id": "owner_20261107_paper_only"

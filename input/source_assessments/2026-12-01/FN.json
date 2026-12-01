@@ -4,25 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "financial_evidence_sha256": "01d4ed0b72ef2f231d01cb6c1710717ef2e5064ded00a94a59b7237611f3324a",
-  "reviewed_at": null,
-  "generated_at": "2026-12-01T07:35:43.547801+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-01T23:49:34+09:00",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11月2日発表のFY2027 Q2売上予想は16.0億～16.5億ドル。8月公表はFY2027 Q1向けであり、同一期間の比較値を確認できない。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11月20日に終値285.04ドル、前日比8.56%安を確認。11月2日の増収、需要の広がり、業績見通しと照合したが、この下落に対応する市場・同業または一時的会社要因を十分に裏付けられない。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm",
+      "published_at": "2026-11-02T21:30:28.000Z",
+      "evidence_sha256": "4a8136e169ba01217d5e82b295297d1e91ca5a090944f23a5a457d002305cd57",
+      "excerpt": "Operating income 146,005 94,193",
+      "rationale": "営業利益は1.46億ドル、営業CFは2,129万ドル。現金・短期投資は計7.56億ドル、長期借入の流動・非流動分は計7,474万ドル。設備投資膨張と顧客集中は残る。10-Qの開示統制の有効性も照合し、現時点の重大な事業毀損を示す事実は確認できない。",
+      "checked_at": "2026-12-01T23:49:34+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm",
+      "published_at": "2026-11-02T21:30:28.000Z",
+      "evidence_sha256": "4a8136e169ba01217d5e82b295297d1e91ca5a090944f23a5a457d002305cd57",
+      "excerpt": "November 2, 2026",
+      "rationale": "12月1日NY時点、直近公式決算は2026-11-02。企業IRの次回日程掲載と公式発表を照合した範囲で未公表。既存の直近30暦日ルールで当日分を審査。次営業日は再確認する。IR https://investor.fabrinet.com/events-and-presentations/events",
+      "checked_at": "2026-12-01T23:49:34+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-02"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }
