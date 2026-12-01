@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "6fa3b3325b843bcc41c96e4bc81453190869b71b0ef4b3adbd7babd87d1640d3",
   "decision_time_jst": "2026-12-01T23:45:00+09:00",
-  "observed_at": "2026-12-01T07:40:23.395601+09:00",
+  "observed_at": "2026-12-01T09:19:07.753942+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -283,27 +283,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "5ef32396d8f174bd049a5179dc1185b644d2bf94ff76b3d20229fb02aaa9164a",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: 直前20日リターン約-26.6%。8月の南アフリカでの短期案件の見送りは会社が認めたが、11月の下落期間にこの要因を帰属する十分な市場・同業比較は確認できない。",
+        "no_material_business_impairment: Q2は営業黒字で会社は通期見通しを維持。大型案件を支える機器金融契約の条件合意は確認したが、実行条件と資金面の影響の追加照合が必要。",
+        "next_earnings: 会社IRイベント欄に予定掲載なし。次回決算の正式日程および既存の日程未公表例外を適用できる証拠の組合せは未確認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1774170/000149315226050619/ex99-1.htm",
+          "published_at": "2026-11-09T12:13:56.000Z",
+          "evidence_sha256": "7025a0db9dc006bd007b52df09b21e70c20e2beddfe3b56e981bf84c83130eca",
+          "excerpt": "Powerfleet is affirming its revenue and adjusted EBITDA guidance for fiscal 2027",
+          "checked_at": "2026-12-01T09:09:08+09:00",
+          "rationale": "11月9日SEC提出のQ2決算は、8月10日のFY2027売上見通し4.68億～4.73億ドルを明示的に据え置いた。8月の改定前の予想との比較ではなく、直前の公表予想との比較。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直前20日リターン約-26.6%。8月の南アフリカでの短期案件の見送りは会社が認めたが、11月の下落期間にこの要因を帰属する十分な市場・同業比較は確認できない。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q2は営業黒字で会社は通期見通しを維持。大型案件を支える機器金融契約の条件合意は確認したが、実行条件と資金面の影響の追加照合が必要。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "会社IRイベント欄に予定掲載なし。次回決算の正式日程および既存の日程未公表例外を適用できる証拠の組合せは未確認。"
         }
       },
       "official_documents": [
@@ -7108,12 +7112,16 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-01T07:34:12.805758+09:00",
+    "observed_at": "2026-12-01T09:10:13.953574+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
-        "symbol": "FN",
+        "symbol": "AIOT",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "ADTN",
         "status": "HELD",
         "reason": "GEMINI_HTTP_503",
         "attempted_roles": [
@@ -7125,27 +7133,17 @@
         }
       },
       {
-        "symbol": "AIOT",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 56
-        }
-      },
-      {
-        "symbol": "ADTN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
         "symbol": "RXRX",
         "status": "HELD",
         "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "attempted_roles": [
+          "primary",
+          "verifier",
+          "verifier"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
       },
       {
         "symbol": "NN",
@@ -7587,6 +7585,12 @@
       },
       {
         "symbol": "LINC",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FN",
         "status": "HELD",
         "reason": "GEMINI_HTTP_429",
         "attempted_roles": []
