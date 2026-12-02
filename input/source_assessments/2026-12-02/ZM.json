@@ -4,25 +4,44 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "9570762fe7b7475fa30777336fee8569ac534d918c93fb5b3ada94a2bb3843d4",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:14:20.103287+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:15:22+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "FY2027の通期売上予想はQ2の50.85–50.95億ドルからQ3の51.00–51.05億ドルへ上方修正。SECの両決算発表を確認。",
+      "checked_at": "2026-12-03T00:15:22+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000170/zm-20261031ex991.htm",
+      "evidence_sha256": "6e54c707a28da71db514182b1fa29511d286bc18d947e8e9f3be5a135a911559",
+      "published_at": "2026-11-23T21:05:46.000Z",
+      "excerpt": "Total revenue is expected to be between $5.100 billion and $5.105 billion"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/19 ZM −9.56%、NASDAQ総合 −2.25%・XLK −1.9%・TEAM −1.51%。11/20 ZM −3.05%、MSFT −2.77%・TEAM +1.23%。市場・同業は一部寄与し、上方修正発表後に反発。ただし11/19の過大な下げと平時の約2倍の出来高に対応する要因の裏付けが不足。https://www.marketwatch.com/data-news/zoom-communications-inc-stock-falls-thursday-underperforms-market-4367aaab-49bc3d2d0934 https://stockanalysis.com/stocks/team/history/",
+      "checked_at": "2026-12-03T00:15:22+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "10-Qで統制は有効。Q3発表と照合し通期上方修正を確認し、競争リスクは継続監視。",
+      "checked_at": "2026-12-03T00:15:22+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/zm-20261031.htm",
+      "evidence_sha256": "eeefec0724369af338de4514ecb65b26929fd1c45a1814096e1a5021ba45b796",
+      "published_at": "2026-11-24T21:03:34.000Z",
+      "excerpt": "our disclosure controls and procedures were effective at a reasonable assurance level"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "11/23から9暦日。12/8はNasdaq London Investor Conferenceで決算ではない。次の決算日は公式イベントページ・ニュースで未公表。https://zoom.gcs-web.com/news-events/events",
+      "checked_at": "2026-12-03T00:15:22+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-23",
+      "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000170/zm-20261031ex991.htm",
+      "evidence_sha256": "6e54c707a28da71db514182b1fa29511d286bc18d947e8e9f3be5a135a911559",
+      "published_at": "2026-11-23T21:05:46.000Z",
+      "excerpt": "November 23, 2026"
     }
   }
 }

@@ -4,25 +4,33 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "5ec9efcc1014bf4415adbc69e4711659ef774c4f70ce6867694b699f057aff56",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:13:37.817013+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:16:25+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "必須条件の不通過を確認したため保留。",
+      "checked_at": "2026-12-03T00:16:25+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "必須条件の不通過を確認したため保留。",
+      "checked_at": "2026-12-03T00:16:25+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "直近の公表済み10-Qでは財務報告の内部統制に重大な弱点。11月公式開示と照合し是正完了を確認できず不通過。",
+      "checked_at": "2026-12-03T00:16:25+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/914122/000143774926029988/ppih20260731_10q.htm",
+      "evidence_sha256": "221dc734ee7cf8bfcffc7330ffd8f488d548775c81677de7713daa580f4eb8ec",
+      "published_at": "2026-09-09T20:39:02.000Z",
+      "excerpt": "not effective because of the material weaknesses in internal control over financial reporting"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "必須条件の不通過を確認したため保留。",
+      "checked_at": "2026-12-03T00:16:25+09:00"
     }
   }
 }
