@@ -4,33 +4,35 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "875e2eb8aafd3c707028cad3b0224e3213c17eacd678957428b4951020751f6e",
-  "reviewer_id": "gemini-delegated",
-  "delegation_id": "owner_20261120_official_paper_automation",
-  "reviewed_at": "2026-12-02T20:52:24.389154+09:00",
-  "approval_scope": "US_REGULAR_SESSION",
-  "decision_time_jst": "2026-12-03T05:45:00+09:00",
-  "automated_evidence_sha256": "e9e171620d8bd3d344e86e061435e421461d977d12a5b8839d14b0ff51df9096",
+  "reviewed_at": "2026-12-02T23:58:21+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": true,
-      "rationale": "In its third quarter 2026 earnings release, the company explicitly stated that its 2026 revenue guidance remained unchanged. / verifier: In the updated 2026 financial outlook included in the third quarter 2026 earnings press release, the company explicitly stated that its revenue guidance remains unchanged.",
       "source": "https://www.sec.gov/Archives/edgar/data/354963/000117184326006883/exh_991.htm",
       "evidence_sha256": "bfb6c81b40760baa5f24afe480eceef095696b19c0d2edc4d89940bcc58407e3",
-      "excerpt": "Updated 2026 Financial Outlook Revenue and Adjusted EBITDA guidance remain unchanged.",
       "published_at": "2026-10-28T11:00:20.000Z",
-      "checked_at": "2026-12-02T20:52:24.389154+09:00"
+      "excerpt": "Revenue and Adjusted EBITDA guidance remain unchanged.",
+      "rationale": "Q3発表で2026年売上見通し据え置き。前回Q2開示と最新の12/1 8-K（COO任命）も確認。",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors."
+      "rationale": "市場全体は11/20に下落したが、通信同業との下落期間照合を完了していない。12/1の新COO任命の8-Kは業績下方修正を示さない。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "Independent semantic passes disagree; approval withheld."
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/354963/000035496326000266/shen-20260930.htm",
+      "evidence_sha256": "860b213688cf4d6208adc3b44c45a1f5c8bbe33738476460c08b381c3da215b6",
+      "published_at": "2026-10-28T12:04:21.000Z",
+      "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+      "rationale": "Q3 10-Qで統制有効。12/1 8-Kは新COO任命。ファイバー設備投資・借換後の負債は留意項目。",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
+      "rationale": "直近決算は10/28、12/2まで35暦日。次回決算の公式日程を確認できておらず、30日例外は適用不可。"
     }
   }
 }

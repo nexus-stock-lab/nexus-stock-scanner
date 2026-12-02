@@ -4,25 +4,50 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "6c8988702a8bd05c5c542bbe7c1ff2159bd3ed744074a5cdfde1829a49e033f6",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:12:40.549700+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-02T23:58:21+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%)",
+      "rationale": "11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "Total A&D market sales increased 9%",
+      "rationale": "事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm",
+      "evidence_sha256": "96c62d7e12fb9425a914702f6e06d94c3460bfa014c48394573e57d594ea636f",
+      "published_at": "2026-11-05T20:38:07.000Z",
+      "excerpt": "our disclosure controls and procedures are effective as of September 30, 2026",
+      "rationale": "10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "November 4, 2026",
+      "rationale": "前回決算発表は11/4米国時間、対象12/2まで28暦日。会社IRイベントのUpcomingとプレス一覧を別々に確認し次回正式日未公表。 https://curtisswright.com/investor-relations/events-and-presentations https://curtisswright.com/news/press-releases",
+      "checked_at": "2026-12-02T23:58:21+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-03T05:45:00+09:00"
 }

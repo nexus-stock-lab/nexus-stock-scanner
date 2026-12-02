@@ -4,28 +4,35 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "2509bbb2f520034a3b743e356829e78afb83e47522ebbac507f25b2227b12882",
-  "reviewer_id": "gemini-delegated",
-  "delegation_id": "owner_20261120_official_paper_automation",
-  "reviewed_at": "2026-12-02T20:49:31.560235+09:00",
-  "approval_scope": "US_REGULAR_SESSION",
-  "decision_time_jst": "2026-12-03T05:45:00+09:00",
-  "automated_evidence_sha256": "3333790cf304bfc4c1bc9dd7606bec70fb54abee794ca65e23c9c49ff72c66bd",
+  "reviewed_at": "2026-12-02T23:58:21+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "The available documents provide revenue guidance for Q3 fiscal 2026 ($207 million to $215 million), but there is no previous revenue guidance for the same period or explicit reaffirmation text supplied in the provided text to verify that revenue guidance has not been lowered. / verifier: The supplied documents do not contain explicit reaffirmation or previous and current official revenue guidance comparisons for the latest reporting period to confirm revenue guidance has not been lowered."
+      "rationale": "SEC Q3原本をフラグメントなしで取得。Q4の売上ガイダンス$207–227mは確認。Q2時点の$207–215mはQ3予想で別対象。Q4の下方修正なしの判定を支える同期間比較または再確認文と、Q3原本の既存リポジトリアーカイブは未確認。https://www.sec.gov/Archives/edgar/data/810136/000081013626000006/plabQ32026EarningsEx99-1PR.htm"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "The supplied documents discuss operating environment dynamics, fab utilization rates, and design release delays, but do not mention or explain any market price decline of the stock. / verifier: The documents describe industry conditions, temporary delays, and operating results, but do not explicitly link these factors as the cause of a specific stock price decline."
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036126036138/plab-20260802.htm",
+      "evidence_sha256": "4ba271437ea419a48647c93035a19604ae5bbe02bb0a3503933c3fde2036f4a4",
+      "published_at": "2026-09-10T15:29:42.000Z",
+      "excerpt": "delayed semiconductor design releases",
+      "rationale": "Q2資料とQ3原本で半導体設計案件の一時遅延と一部回復を照合。11/20 PLABは-8.80%、S&P500 -3.7%、Nasdaq -5.3%。半導体を中心とする同時下落は合理的な寄与要因だが、個社固有の下落をすべて説明しない。https://stockanalysis.com/stocks/plab/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "The available document set is incomplete (e.g., Q3 2026 earnings press release exhibit 99.1 is referenced in 8-K but omitted from the text, and full audited annual reports for the latest period are not provided), so there is inadequate scope to conclusively confirm the absence of material business impairment or accounting problems. / verifier: The provided scope of filings and disclosures is incomplete to fully confirm the absence of material business impairment, going concern issues, or major accounting problems."
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036126036138/plab-20260802.htm",
+      "evidence_sha256": "4ba271437ea419a48647c93035a19604ae5bbe02bb0a3503933c3fde2036f4a4",
+      "published_at": "2026-09-10T15:29:42.000Z",
+      "excerpt": "our disclosure controls and procedures were effective at a reasonable assurance level",
+      "rationale": "Q3の10-QとSEC発表原本を照合。開示統制有効、営業CFは76.3百万ドル、Q3の売上が前年比2.7%成長。一時遅延・合弁に集中する現金等のリスクを残す。",
+      "checked_at": "2026-12-02T23:58:21+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "No specific future earnings release date (in YYYY-MM-DD format) for subsequent periods after the decision time is explicitly announced in the supplied documents. / verifier: No specific future earnings release date (in YYYY-MM-DD format) is explicitly announced within the supplied documents."
+      "rationale": "次回決算は会社正式発表の12/9開場前。対象12/2は3米営業日前の除外期間外。公式発表本文は外部確認済みだが委任審査に必要な対応する登録済み根拠が未発見。https://photronicsinc.gcs-web.com/news-releases/news-release-details/photronics-report-fiscal-fourth-quarter-2026-results-december-9"
     }
   }
 }
