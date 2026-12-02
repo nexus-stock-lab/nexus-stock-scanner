@@ -4,25 +4,33 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "875e2eb8aafd3c707028cad3b0224e3213c17eacd678957428b4951020751f6e",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:13:57.277135+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-02T20:52:24.389154+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-03T05:45:00+09:00",
+  "automated_evidence_sha256": "e9e171620d8bd3d344e86e061435e421461d977d12a5b8839d14b0ff51df9096",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "In its third quarter 2026 earnings release, the company explicitly stated that its 2026 revenue guidance remained unchanged. / verifier: In the updated 2026 financial outlook included in the third quarter 2026 earnings press release, the company explicitly stated that its revenue guidance remains unchanged.",
+      "source": "https://www.sec.gov/Archives/edgar/data/354963/000117184326006883/exh_991.htm",
+      "evidence_sha256": "bfb6c81b40760baa5f24afe480eceef095696b19c0d2edc4d89940bcc58407e3",
+      "excerpt": "Updated 2026 Financial Outlook Revenue and Adjusted EBITDA guidance remain unchanged.",
+      "published_at": "2026-10-28T11:00:20.000Z",
+      "checked_at": "2026-12-02T20:52:24.389154+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors."
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Independent semantic passes disagree; approval withheld."
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
     }
   }
 }

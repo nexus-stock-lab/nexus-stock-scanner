@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-02T16:14:39.887286+09:00",
+  "observed_at": "2026-12-02T20:52:31.980655+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -2002,27 +2002,27 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "2509bbb2f520034a3b743e356829e78afb83e47522ebbac507f25b2227b12882",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: The available documents provide revenue guidance for Q3 fiscal 2026 ($207 million to $215 million), but there is no previous revenue guidance for the same period or explicit reaffirmation text supplied in the provided text to verify that revenue guidance has not been lowered. / verifier: The supplied documents do not contain explicit reaffirmation or previous and current official revenue guidance comparisons for the latest reporting period to confirm revenue guidance has not been lowered.",
+        "decline_explanation_verified: The supplied documents discuss operating environment dynamics, fab utilization rates, and design release delays, but do not mention or explain any market price decline of the stock. / verifier: The documents describe industry conditions, temporary delays, and operating results, but do not explicitly link these factors as the cause of a specific stock price decline.",
+        "no_material_business_impairment: The available document set is incomplete (e.g., Q3 2026 earnings press release exhibit 99.1 is referenced in 8-K but omitted from the text, and full audited annual reports for the latest period are not provided), so there is inadequate scope to conclusively confirm the absence of material business impairment or accounting problems. / verifier: The provided scope of filings and disclosures is incomplete to fully confirm the absence of material business impairment, going concern issues, or major accounting problems.",
+        "next_earnings: No specific future earnings release date (in YYYY-MM-DD format) for subsequent periods after the decision time is explicitly announced in the supplied documents. / verifier: No specific future earnings release date (in YYYY-MM-DD format) is explicitly announced within the supplied documents."
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The available documents provide revenue guidance for Q3 fiscal 2026 ($207 million to $215 million), but there is no previous revenue guidance for the same period or explicit reaffirmation text supplied in the provided text to verify that revenue guidance has not been lowered. / verifier: The supplied documents do not contain explicit reaffirmation or previous and current official revenue guidance comparisons for the latest reporting period to confirm revenue guidance has not been lowered."
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The supplied documents discuss operating environment dynamics, fab utilization rates, and design release delays, but do not mention or explain any market price decline of the stock. / verifier: The documents describe industry conditions, temporary delays, and operating results, but do not explicitly link these factors as the cause of a specific stock price decline."
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The available document set is incomplete (e.g., Q3 2026 earnings press release exhibit 99.1 is referenced in 8-K but omitted from the text, and full audited annual reports for the latest period are not provided), so there is inadequate scope to conclusively confirm the absence of material business impairment or accounting problems. / verifier: The provided scope of filings and disclosures is incomplete to fully confirm the absence of material business impairment, going concern issues, or major accounting problems."
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "No specific future earnings release date (in YYYY-MM-DD format) for subsequent periods after the decision time is explicitly announced in the supplied documents. / verifier: No specific future earnings release date (in YYYY-MM-DD format) is explicitly announced within the supplied documents."
         }
       },
       "official_documents": [
@@ -2544,27 +2544,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "875e2eb8aafd3c707028cad3b0224e3213c17eacd678957428b4951020751f6e",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors.",
+        "no_material_business_impairment: Independent semantic passes disagree; approval withheld.",
+        "next_earnings: No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "In its third quarter 2026 earnings release, the company explicitly stated that its 2026 revenue guidance remained unchanged. / verifier: In the updated 2026 financial outlook included in the third quarter 2026 earnings press release, the company explicitly stated that its revenue guidance remains unchanged.",
+          "source": "https://www.sec.gov/Archives/edgar/data/354963/000117184326006883/exh_991.htm",
+          "evidence_sha256": "bfb6c81b40760baa5f24afe480eceef095696b19c0d2edc4d89940bcc58407e3",
+          "excerpt": "Updated 2026 Financial Outlook Revenue and Adjusted EBITDA guidance remain unchanged.",
+          "published_at": "2026-10-28T11:00:20.000Z",
+          "checked_at": "2026-12-02T20:52:24.389154+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors."
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Independent semantic passes disagree; approval withheld."
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
         }
       },
       "official_documents": [
@@ -3195,218 +3199,219 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-02T16:12:05.922301+09:00",
+    "observed_at": "2026-12-02T20:45:59.951448+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
         "symbol": "PLAB",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "status": "INSUFFICIENT_EVIDENCE"
       },
       {
         "symbol": "GLUE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
       },
       {
         "symbol": "SHEN",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "status": "INSUFFICIENT_EVIDENCE"
       },
       {
         "symbol": "CW",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "OEC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AIOT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "COLL",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RXRX",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DCH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "IPGP",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CELH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ALGM",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "INR",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NCLH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "SAFE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MBUU",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "STUB",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BLBD",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ARDX",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "SCCO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XPER",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MTX",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PPIH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ZM",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AIT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DCI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PATH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CTRI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "SNPS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ONTO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LMB",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XFOR",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TSCO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RJET",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LINC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "REVIEW_FOCUS_DEFERRED",
         "attempted_roles": []
       }
     ],
