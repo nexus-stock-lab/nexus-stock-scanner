@@ -168,6 +168,21 @@ class RollingTests(unittest.TestCase):
         cycle(now+timedelta(minutes=8),self.root,self.out,reconcile_fn=reconcile_mock)
         self.assertTrue(receipt_path(self.root,AT).exists())
 
+    def test_complete_history_without_eligible_trade_closes_only_that_slot(self):
+        self.approve();self.plan(AT)
+        now=AT+SIP_DELAY
+        def observed(*args,**kwargs):
+            row=dict(t=(AT-timedelta(seconds=1)).astimezone(timezone.utc).isoformat(),p=100,
+                     c=['I'],z='C',i=1,x='V')
+            return reconcile(*args,**kwargs, fetch_probe=lambda *a:history([row]),
+                             disclosure_fetcher=lambda *a:{'status':'NO_NEW_SEC_FILINGS_OBSERVED'})
+        with contextlib.redirect_stdout(io.StringIO()):
+            cycle(now,self.root,self.out,clock=lambda:now,reconcile_fn=observed)
+        receipt=json.loads(receipt_path(self.root,AT).read_text())
+        self.assertEqual(receipt['report']['prices'][0]['status'],'NO_ELIGIBLE_SIP_TRADE')
+        self.assertEqual(receipt['report']['registered'],0)
+        self.assertTrue(plan_path(self.root,AT+timedelta(hours=1)).exists())
+
     def test_late_refresh_preserves_preexisting_plan(self):
         self.approve();self.plan(AT)
         saved=plan_path(self.root,AT).read_bytes()

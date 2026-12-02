@@ -65,6 +65,7 @@ jobs:
           from historical_probe import probe
           from paper_engine import digest
           from market_provider import verified_reference
+          from price_policy import NoEligibleTrade
           at = datetime.fromisoformat(os.environ['DIAGNOSTIC_SLOT'])
           if at.tzinfo is None:
               raise SystemExit('Timezone required')
@@ -90,8 +91,14 @@ jobs:
                       result.update(status='REFERENCE_VERIFIED', price=price, market_time=quote['market_time'],
                                     rr=(target-price)/(price-stop) if stop < price < target else None)
                       verified += 1
+                  except NoEligibleTrade as exc:
+                      result.update(status='NO_ELIGIBLE_SIP_TRADE', reason=str(exc))
+                      verified += 1
                   except ValueError as exc:
                       result.update(status='REFERENCE_REJECTED', reason=str(exc))
+              elif raw['status'] == 'NO_TRADES' and raw.get('complete_pagination') is True:
+                  result.update(status='NO_ELIGIBLE_SIP_TRADE')
+                  verified += 1
               print(json.dumps(result), flush=True)
           if verified != len(saved['plans']):
               raise SystemExit('One or more SIP references could not be verified')

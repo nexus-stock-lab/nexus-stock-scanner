@@ -16,6 +16,7 @@ from price_policy import history_candidate
 from strategy_rules import VERSION, build_plan, technical_levels
 from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
 from market_provider import verified_reference, corporate_state, collect_interval, normalized_stream
+from price_policy import NoEligibleTrade
 from review_intake import load_confirmed_review
 from disclosure_guard import fetch_disclosures
 from corporate_actions import prepare_corporate_history, split_replay_request
@@ -287,8 +288,12 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe, ca
                     item.update(status='REFERENCE_OBSERVED', price=quote['price'], market_time=quote['market_time'],
                                 reference_age_seconds=quote['reference_age_seconds'],
                                 provider_verified=True, reason='Reference price verified; entry still requires approved evidence-bearing plan')
+                except NoEligibleTrade as exc:
+                    item.update(status='NO_ELIGIBLE_SIP_TRADE',reason=str(exc))
                 except Exception as exc:
                     item.update(status='BLOCKED', reason=str(exc) if isinstance(exc,ValueError) else type(exc).__name__)
+            elif result['status']=='NO_TRADES' and result.get('complete_pagination') is True:
+                item.update(status='NO_ELIGIBLE_SIP_TRADE',reason='complete SIP history has no trades')
             report['prices'].append(item)
         report['price_diagnostics_deferred'] = max(0, len(candidates)-len(requested))
         write_json(out/'verified_evidence.json',{'plans':plans,'quotes':quotes,'streams':{}})

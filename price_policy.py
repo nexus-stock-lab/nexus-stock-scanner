@@ -15,6 +15,10 @@ ELIGIBLE = {'A':set(' EFKLOX56'),'B':set(' EFKLOX56'),'C':set('@ABDFKLOXY56')}
 KNOWN = set(' @ABCDEFGHIKLMNOPQRTUVWXYZ45679')
 
 
+class NoEligibleTrade(ValueError):
+    """Complete SIP history had no trade eligible under the existing policy."""
+
+
 def entry_reference_price(quote, symbol, at, now):
     if quote.get('symbol') != symbol or quote.get('kind') != 'trade' or quote.get('entry_policy') != POLICY:
         raise ValueError('approved as-of trade policy required')
@@ -87,7 +91,7 @@ def history_candidate(result, retrieved_at, evidence_uri):
         seen[identity]=(stamp,price)
         valid.append((stamp,row))
     if not valid:
-        raise ValueError('no eligible trade in approved window')
+        raise NoEligibleTrade('no eligible trade in approved window')
     latest=max(stamp for stamp,row in valid)
     latest_rows=[row for stamp,row in valid if stamp==latest]
     if len({float(row['p']) for row in latest_rows})!=1:

@@ -47,7 +47,7 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
         if report.get('status')=='VERIFIED_INPUT_READY':
             outcome=run_fn(clock() if clock else now,root=root,out=out)
             if outcome is not None:
-                priced={item['symbol'] for item in report['prices']}
+                priced={item['symbol'] for item in report['prices'] if item['status']=='REFERENCE_OBSERVED'}
                 report['entry_audit']=[row for row in outcome['entry_audit']
                                        if row.get('decision_time_jst')==at.isoformat() and row['symbol'] in priced]
                 report['registered']=sum(row['status']=='REGISTERED' for row in report['entry_audit'])
@@ -55,7 +55,8 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                               for item in report.get('disclosure_checks',[]))
         complete=not retry_disclosures and (report.get('status')=='NO_VERIFIED_PLANS' or
                   (report.get('status')=='VERIFIED_INPUT_READY' and
-                   all(p.get('status')=='REFERENCE_OBSERVED' for p in report.get('prices',[]))))
+                   all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE')
+                       for p in report.get('prices',[]))))
         if complete:
             receipt={'decision_time_jst':at.isoformat(),'plan_sha256':digest(frozen),
                      'observed_at':now.isoformat(),'report':report}
