@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-02T20:52:31.980655+09:00",
+  "observed_at": "2026-12-03T00:11:10.731254+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -730,30 +730,50 @@
     },
     {
       "symbol": "CW",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "6c8988702a8bd05c5c542bbe7c1ff2159bd3ed744074a5cdfde1829a49e033f6",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%)",
+          "rationale": "11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "excerpt": "Total A&D market sales increased 9%",
+          "rationale": "事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm",
+          "evidence_sha256": "96c62d7e12fb9425a914702f6e06d94c3460bfa014c48394573e57d594ea636f",
+          "published_at": "2026-11-05T20:38:07.000Z",
+          "excerpt": "our disclosure controls and procedures are effective as of September 30, 2026",
+          "rationale": "10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "excerpt": "November 4, 2026",
+          "rationale": "前回決算発表は11/4米国時間、対象12/2まで28暦日。会社IRイベントのUpcomingとプレス一覧を別々に確認し次回正式日未公表。 https://curtisswright.com/investor-relations/events-and-presentations https://curtisswright.com/news/press-releases",
+          "checked_at": "2026-12-02T23:58:21+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -818,7 +838,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "4e0d72f8d8182b4c48ac7dab003914f9d045cf9a20476ed652f5f75d0131d679",
+      "saved_path": "input/review_inbox/2026-12-02/CW.json"
     },
     {
       "symbol": "DCH",
@@ -1003,27 +1025,27 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "c93c1ae51634f65c977cf4c6223417bc6d07b592b3aae5c0b02e97af2e23b92f",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 8/6・11/5決算原本を独立に突合。資金ランウェイ見通しは両方とも2029年までだが、売上ガイダンスの同期間比較または据え置きは確認できない。資金ランウェイを売上予想に代用しない。",
+        "decline_explanation_verified: 11/20の広域売りは背景だが、11/25の8-Kに新しいATM株式販売契約があるため、株式供給の影響を分離して確認する必要がある。市場下落だけでは説明しない。",
+        "no_material_business_impairment: Q3原本は現金等$582.6mと2029年までの見通し。11/25の8-KはATM株式販売。資金枯渇とは別だが希薄化等の影響は残る。",
+        "next_earnings: 直近11/5発表は対象日から27暦日。次回正式日未公表の企業IR照合を完了できた段階で30日例外を検証する。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "8/6・11/5決算原本を独立に突合。資金ランウェイ見通しは両方とも2029年までだが、売上ガイダンスの同期間比較または据え置きは確認できない。資金ランウェイを売上予想に代用しない。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/20の広域売りは背景だが、11/25の8-Kに新しいATM株式販売契約があるため、株式供給の影響を分離して確認する必要がある。市場下落だけでは説明しない。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q3原本は現金等$582.6mと2029年までの見通し。11/25の8-KはATM株式販売。資金枯渇とは別だが希薄化等の影響は残る。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近11/5発表は対象日から27暦日。次回正式日未公表の企業IR照合を完了できた段階で30日例外を検証する。"
         }
       },
       "official_documents": [
@@ -2002,27 +2024,35 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "2509bbb2f520034a3b743e356829e78afb83e47522ebbac507f25b2227b12882",
       "reasons": [
-        "guidance_not_lowered: The available documents provide revenue guidance for Q3 fiscal 2026 ($207 million to $215 million), but there is no previous revenue guidance for the same period or explicit reaffirmation text supplied in the provided text to verify that revenue guidance has not been lowered. / verifier: The supplied documents do not contain explicit reaffirmation or previous and current official revenue guidance comparisons for the latest reporting period to confirm revenue guidance has not been lowered.",
-        "decline_explanation_verified: The supplied documents discuss operating environment dynamics, fab utilization rates, and design release delays, but do not mention or explain any market price decline of the stock. / verifier: The documents describe industry conditions, temporary delays, and operating results, but do not explicitly link these factors as the cause of a specific stock price decline.",
-        "no_material_business_impairment: The available document set is incomplete (e.g., Q3 2026 earnings press release exhibit 99.1 is referenced in 8-K but omitted from the text, and full audited annual reports for the latest period are not provided), so there is inadequate scope to conclusively confirm the absence of material business impairment or accounting problems. / verifier: The provided scope of filings and disclosures is incomplete to fully confirm the absence of material business impairment, going concern issues, or major accounting problems.",
-        "next_earnings: No specific future earnings release date (in YYYY-MM-DD format) for subsequent periods after the decision time is explicitly announced in the supplied documents. / verifier: No specific future earnings release date (in YYYY-MM-DD format) is explicitly announced within the supplied documents."
+        "guidance_not_lowered: SEC Q3原本をフラグメントなしで取得。Q4の売上ガイダンス$207–227mは確認。Q2時点の$207–215mはQ3予想で別対象。Q4の下方修正なしの判定を支える同期間比較または再確認文と、Q3原本の既存リポジトリアーカイブは未確認。https://www.sec.gov/Archives/edgar/data/810136/000081013626000006/plabQ32026EarningsEx99-1PR.htm",
+        "next_earnings: 次回決算は会社正式発表の12/9開場前。対象12/2は3米営業日前の除外期間外。公式発表本文は外部確認済みだが委任審査に必要な対応する登録済み根拠が未発見。https://photronicsinc.gcs-web.com/news-releases/news-release-details/photronics-report-fiscal-fourth-quarter-2026-results-december-9"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "The available documents provide revenue guidance for Q3 fiscal 2026 ($207 million to $215 million), but there is no previous revenue guidance for the same period or explicit reaffirmation text supplied in the provided text to verify that revenue guidance has not been lowered. / verifier: The supplied documents do not contain explicit reaffirmation or previous and current official revenue guidance comparisons for the latest reporting period to confirm revenue guidance has not been lowered."
+          "rationale": "SEC Q3原本をフラグメントなしで取得。Q4の売上ガイダンス$207–227mは確認。Q2時点の$207–215mはQ3予想で別対象。Q4の下方修正なしの判定を支える同期間比較または再確認文と、Q3原本の既存リポジトリアーカイブは未確認。https://www.sec.gov/Archives/edgar/data/810136/000081013626000006/plabQ32026EarningsEx99-1PR.htm"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "The supplied documents discuss operating environment dynamics, fab utilization rates, and design release delays, but do not mention or explain any market price decline of the stock. / verifier: The documents describe industry conditions, temporary delays, and operating results, but do not explicitly link these factors as the cause of a specific stock price decline."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036126036138/plab-20260802.htm",
+          "evidence_sha256": "4ba271437ea419a48647c93035a19604ae5bbe02bb0a3503933c3fde2036f4a4",
+          "published_at": "2026-09-10T15:29:42.000Z",
+          "excerpt": "delayed semiconductor design releases",
+          "rationale": "Q2資料とQ3原本で半導体設計案件の一時遅延と一部回復を照合。11/20 PLABは-8.80%、S&P500 -3.7%、Nasdaq -5.3%。半導体を中心とする同時下落は合理的な寄与要因だが、個社固有の下落をすべて説明しない。https://stockanalysis.com/stocks/plab/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "The available document set is incomplete (e.g., Q3 2026 earnings press release exhibit 99.1 is referenced in 8-K but omitted from the text, and full audited annual reports for the latest period are not provided), so there is inadequate scope to conclusively confirm the absence of material business impairment or accounting problems. / verifier: The provided scope of filings and disclosures is incomplete to fully confirm the absence of material business impairment, going concern issues, or major accounting problems."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/810136/000114036126036138/plab-20260802.htm",
+          "evidence_sha256": "4ba271437ea419a48647c93035a19604ae5bbe02bb0a3503933c3fde2036f4a4",
+          "published_at": "2026-09-10T15:29:42.000Z",
+          "excerpt": "our disclosure controls and procedures were effective at a reasonable assurance level",
+          "rationale": "Q3の10-QとSEC発表原本を照合。開示統制有効、営業CFは76.3百万ドル、Q3の売上が前年比2.7%成長。一時遅延・合弁に集中する現金等のリスクを残す。",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "No specific future earnings release date (in YYYY-MM-DD format) for subsequent periods after the decision time is explicitly announced in the supplied documents. / verifier: No specific future earnings release date (in YYYY-MM-DD format) is explicitly announced within the supplied documents."
+          "rationale": "次回決算は会社正式発表の12/9開場前。対象12/2は3米営業日前の除外期間外。公式発表本文は外部確認済みだが委任審査に必要な対応する登録済み根拠が未発見。https://photronicsinc.gcs-web.com/news-releases/news-release-details/photronics-report-fiscal-fourth-quarter-2026-results-december-9"
         }
       },
       "official_documents": [
@@ -2544,31 +2574,35 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "875e2eb8aafd3c707028cad3b0224e3213c17eacd678957428b4951020751f6e",
       "reasons": [
-        "decline_explanation_verified: The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors.",
-        "no_material_business_impairment: Independent semantic passes disagree; approval withheld.",
-        "next_earnings: No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
+        "decline_explanation_verified: 市場全体は11/20に下落したが、通信同業との下落期間照合を完了していない。12/1の新COO任命の8-Kは業績下方修正を示さない。",
+        "next_earnings: 直近決算は10/28、12/2まで35暦日。次回決算の公式日程を確認できておらず、30日例外は適用不可。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": true,
-          "rationale": "In its third quarter 2026 earnings release, the company explicitly stated that its 2026 revenue guidance remained unchanged. / verifier: In the updated 2026 financial outlook included in the third quarter 2026 earnings press release, the company explicitly stated that its revenue guidance remains unchanged.",
           "source": "https://www.sec.gov/Archives/edgar/data/354963/000117184326006883/exh_991.htm",
           "evidence_sha256": "bfb6c81b40760baa5f24afe480eceef095696b19c0d2edc4d89940bcc58407e3",
-          "excerpt": "Updated 2026 Financial Outlook Revenue and Adjusted EBITDA guidance remain unchanged.",
           "published_at": "2026-10-28T11:00:20.000Z",
-          "checked_at": "2026-12-02T20:52:24.389154+09:00"
+          "excerpt": "Revenue and Adjusted EBITDA guidance remain unchanged.",
+          "rationale": "Q3発表で2026年売上見通し据え置き。前回Q2開示と最新の12/1 8-K（COO任命）も確認。",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "The provided documents do not contain disclosures regarding a stock price decline or market/sector causes for a decline. / verifier: The provided documents do not contain disclosures explaining or attributing a stock price decline to market, sector, or temporary factors."
+          "rationale": "市場全体は11/20に下落したが、通信同業との下落期間照合を完了していない。12/1の新COO任命の8-Kは業績下方修正を示さない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "Independent semantic passes disagree; approval withheld."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/354963/000035496326000266/shen-20260930.htm",
+          "evidence_sha256": "860b213688cf4d6208adc3b44c45a1f5c8bbe33738476460c08b381c3da215b6",
+          "published_at": "2026-10-28T12:04:21.000Z",
+          "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+          "rationale": "Q3 10-Qで統制有効。12/1 8-Kは新COO任命。ファイバー設備投資・借換後の負債は留意項目。",
+          "checked_at": "2026-12-02T23:58:21+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "No future earnings release date after the decision date of December 3, 2026 JST is explicitly announced in the provided documents. / verifier: None of the provided documents state an explicitly announced future earnings release date."
+          "rationale": "直近決算は10/28、12/2まで35暦日。次回決算の公式日程を確認できておらず、30日例外は適用不可。"
         }
       },
       "official_documents": [
@@ -3182,14 +3216,14 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
+    "PASS": 1,
     "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 35
+    "INSUFFICIENT_EVIDENCE": 34
   },
   "financial_pass_count": 35,
   "direct_review_focus": [
