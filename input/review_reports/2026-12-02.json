@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-03T02:05:47.181705+09:00",
+  "observed_at": "2026-12-03T02:24:10.888166+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1031,31 +1031,9 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "9d6882ba62e89518363ae2cdaca1ca7840cc13d5f6045e9f746ad21ead9ab42a",
       "reasons": [
-        "ValueError: official review missing source"
+        "ValueError: New official disclosure after review: explicit re-review required"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": null,
-          "rationale": "必須条件の不通過を確認したため保留。",
-          "checked_at": "2026-12-03T00:16:25+09:00"
-        },
-        "decline_explanation_verified": {
-          "value": null,
-          "rationale": "必須条件の不通過を確認したため保留。",
-          "checked_at": "2026-12-03T00:16:25+09:00"
-        },
-        "no_material_business_impairment": {
-          "value": null,
-          "rationale": "必須条件の不通過を確認したため保留。",
-          "checked_at": "2026-12-03T00:16:25+09:00"
-        },
-        "next_earnings": {
-          "value": false,
-          "rationale": "会社IRがNY 12/2の決算電話会議を公式告知し、同日決算発表も確認。当日枠は見送り。",
-          "checked_at": "2026-12-03T00:16:25+09:00",
-          "date": "2026-12-02"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/29644/000002964426000071/dci-20260826.htm",
@@ -3471,7 +3449,7 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-03T02:05:04.388777+09:00",
+    "observed_at": "2026-12-03T02:21:53.531442+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
