@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-03T00:27:49.572189+09:00",
+  "observed_at": "2026-12-03T01:04:19.672101+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -704,7 +704,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "4e456e1b943cae2c32d74652fee0536d003ab1a291e8ebfc61d388032d6dbf9d",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -807,8 +807,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "packet_sha256": "3b909268ec5f0a0256829cff938525209eacf087ea49176c6324e5b6fe8ee05d",
-      "saved_path": "input/review_inbox/2026-12-02/CTRI.json"
+      "packet_sha256": "3b909268ec5f0a0256829cff938525209eacf087ea49176c6324e5b6fe8ee05d"
     },
     {
       "symbol": "CW",
@@ -1516,7 +1515,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "0ba7b3471963957004815581e636834234cc2e092917ca4e499e5eae199026b9",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -1622,8 +1621,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "packet_sha256": "671565be58bed03587f83ad1a2746fb1bf6ca33242844007c0c247e72150d060",
-      "saved_path": "input/review_inbox/2026-12-02/LMB.json"
+      "packet_sha256": "671565be58bed03587f83ad1a2746fb1bf6ca33242844007c0c247e72150d060"
     },
     {
       "symbol": "MBUU",
@@ -3456,8 +3454,8 @@
       }
     }
   ],
-  "saved_count": 2,
-  "local_readback_count": 2,
+  "saved_count": 0,
+  "local_readback_count": 0,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
@@ -3473,10 +3471,121 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-03T00:17:18.292457+09:00",
+    "observed_at": "2026-12-03T01:02:41.344422+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
+      {
+        "symbol": "INR",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "NCLH",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "SAFE",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "MBUU",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "STUB",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "BLBD",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "ARDX",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "SCCO",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "XPER",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "MTX",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "PPIH",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "ZM",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "AIT",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "DCI",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "PATH",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "CTRI",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "SNPS",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "ONTO",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "LMB",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "XFOR",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "TSCO",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "RJET",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "LINC",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
+      },
+      {
+        "symbol": "PLAB",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "GLUE",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "SHEN",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
       {
         "symbol": "CW",
         "status": "EXPLICIT_REVIEW_PRESERVED"
@@ -3507,175 +3616,10 @@
       },
       {
         "symbol": "CELH",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "ALGM",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "INR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NCLH",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SAFE",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MBUU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "STUB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BLBD",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ARDX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SCCO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "XPER",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MTX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PPIH",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ZM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AIT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "DCI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PATH",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CTRI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SNPS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ONTO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LMB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "XFOR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TSCO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RJET",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LINC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PLAB",
-        "status": "EXPLICIT_REVIEW_PRESERVED"
-      },
-      {
-        "symbol": "GLUE",
-        "status": "EXPLICIT_REVIEW_PRESERVED"
-      },
-      {
-        "symbol": "SHEN",
         "status": "EXPLICIT_REVIEW_PRESERVED"
       }
     ],
