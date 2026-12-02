@@ -4,25 +4,30 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "6f68393273f6fa388a7a9344f57281306feb2a04d047f083f19f0dfe998c3866",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:12:10.148739+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:08:20+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "8/10と11/9の決算原本を比較。記録的な四半期実績と目標は確認、同一期間の売上の据え置き・下方修正なしは確認できず。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "市場一斉安は背景になりうる。会社の機器売上前四半期比8%減の寄与は排除できず、同業比較の追加確認が必要。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1774170/000162828026072142/aiot-20260930.htm",
+      "evidence_sha256": "f00c4679ab7b8434578f0d830252f6dfbff2489890690886d95a6d975b6bdc95",
+      "published_at": "2026-11-09T21:07:27.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+      "rationale": "内部統制は有効。Q2とQ3の10-Qを突合。営業CFの減少、機器資金調達と借入のリスクを分けて記載。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/9決算は23暦日前。企業IRの次回未公表確認は未完。"
     }
   }
 }

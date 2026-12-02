@@ -4,25 +4,50 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "46cbaf68a337099955c9a5f1d1062fba32f68d362881d8891efd5520067fac0a",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:12:32.869633+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:08:20+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+      "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+      "published_at": "2026-11-05T12:32:59.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "reaffirms its full-year 2026 guidance for Product Revenues, Net",
+      "rationale": "11/5に2026通期純製品売上8.25–8.55億ドルを明示据え置き。8/6に行った下方修正後の数値と企業IRを突合。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+      "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+      "published_at": "2026-11-05T12:32:59.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "Generated Quarterly Pain Portfolio Net Revenues of $138.0 Million",
+      "rationale": "11/18→20 COLL $25.93→24.72、SUPN $28.96→28.61、AMPHは11/19に5.39%安、11/20+0.50%。S&P500は11/20−3.7%。11/19の同業安と翌日の地合い悪化は合理的寄与要因。一方、同業は20日に反発し、COLLの疼痛部門前年比18%減は個社リスクとして残る。https://finance.yahoo.com/quote/COLL/history/ https://www.financecharts.com/stocks/SUPN/summary/price https://stockanalysis.com/stocks/amph/history/"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070589/coll-20260930.htm",
+      "evidence_sha256": "732c3cdece5f0b81cf6b0c3ab563896f13ec9e35be3ffb3fc3a76fc62c4ffb6f",
+      "published_at": "2026-11-05T12:34:15.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "disclosure controls and procedures were effective at the reasonable assurance level",
+      "rationale": "SEC10-Qで統制有効・9カ月営業CF2.15億ドル、IRで売上前年比+3%を照合。買収負債と疼痛製品の低下をリスクとして残す。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+      "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+      "published_at": "2026-11-05T12:32:59.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "November 5, 2026",
+      "rationale": "11/5実績発表から27暦日。会社IRカレンダーと業績発表のイベント欄を照合、直近の12/1は投資家会議で次回決算日未公表。https://ir.collegiumpharma.com/events-and-presentations/event-calendar",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-05"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-03T05:45:00+09:00"
 }

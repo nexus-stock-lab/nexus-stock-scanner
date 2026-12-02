@@ -4,25 +4,43 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "44234143909a17ddddc56b18b76cb85e4c58095b4801c335b83063092aa7fedd",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:12:44.334756+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:08:20+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+      "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+      "published_at": "2026-11-06T13:00:44.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "Sales in the range of $10.8 - $10.875 billion vs. $10.6 - $10.8 billion previously.",
+      "rationale": "2026年通期売上は上方修正。調整EBITDAは同時に下方修正されており、利益・統合リスクとして明示。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+      "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+      "published_at": "2026-11-06T13:00:44.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "We generated strong cash flow in the quarter",
+      "rationale": "11/20 DCH−8.35%、同業DAN−7.31%、LEA−3.90%、S&P500−3.7%。自動車部品セクター安が寄与と推論。ただしDCHの11/19の落ち込み、17日の経営説明会、EBITDA見通しの低下は別要因として残る。https://stockanalysis.com/stocks/dch/history/ https://www.financecharts.com/stocks/DAN/summary/price https://stockanalysis.com/stocks/lea/history/"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "営業CFは改善する一方、Dowlais統合後のQ3純損失$45.3m・負債と調整EBITDA見通し下方修正。11/17説明会以降の統合・返済リスク再確認を要す。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+      "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+      "published_at": "2026-11-06T13:00:44.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "November 6, 2026",
+      "rationale": "11/6公表から26暦日。IRイベントと決算発表を照合。11/17はCapital Markets Day、11/18は投資家会議。次回決算日未公表。https://www.dauch.com/investors/events-presentations",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-06"
     }
   }
 }

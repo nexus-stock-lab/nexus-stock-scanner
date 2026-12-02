@@ -4,25 +4,30 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "financial_evidence_sha256": "8c7c3cc677f3a5891d7056f7731bbeb4a161b3ff05461052590bdfcc2fc34b4e",
-  "reviewed_at": null,
-  "generated_at": "2026-12-02T16:13:45.457353+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-03T00:08:20+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/2結果は協業収益実績。売上見通しの比較は未確定。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "重大な内部統制条件が不成立。市場要因を用いて上書きしない。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm",
+      "evidence_sha256": "542a23c3920f584b882e2bead921582cfe0601157b6555d9b3c772453172f35c",
+      "published_at": "2026-11-02T21:34:11.000Z",
+      "checked_at": "2026-12-03T00:08:20+09:00",
+      "excerpt": "our disclosure controls and procedures were ineffective due to the material weaknesses",
+      "rationale": "11/2 10-Qで9/30時点も重大な内部統制の不備で開示統制が無効。前回10-Qも確認し、短期的市場の弱さと分けて不通過。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "次回決算正式日未確定。11/2の公表から30暦日だが他条件不成立。"
     }
   }
 }
