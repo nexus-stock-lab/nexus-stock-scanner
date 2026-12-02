@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-03T00:11:10.731254+09:00",
+  "observed_at": "2026-12-03T00:15:34.015909+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -10,27 +10,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "6f68393273f6fa388a7a9344f57281306feb2a04d047f083f19f0dfe998c3866",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 8/10と11/9の決算原本を比較。記録的な四半期実績と目標は確認、同一期間の売上の据え置き・下方修正なしは確認できず。",
+        "decline_explanation_verified: 市場一斉安は背景になりうる。会社の機器売上前四半期比8%減の寄与は排除できず、同業比較の追加確認が必要。",
+        "next_earnings: 11/9決算は23暦日前。企業IRの次回未公表確認は未完。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "8/10と11/9の決算原本を比較。記録的な四半期実績と目標は確認、同一期間の売上の据え置き・下方修正なしは確認できず。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "市場一斉安は背景になりうる。会社の機器売上前四半期比8%減の寄与は排除できず、同業比較の追加確認が必要。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1774170/000162828026072142/aiot-20260930.htm",
+          "evidence_sha256": "f00c4679ab7b8434578f0d830252f6dfbff2489890690886d95a6d975b6bdc95",
+          "published_at": "2026-11-09T21:07:27.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "our disclosure controls and procedures were effective as of September 30, 2026",
+          "rationale": "内部統制は有効。Q2とQ3の10-Qを突合。営業CFの減少、機器資金調達と借入のリスクを分けて記載。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/9決算は23暦日前。企業IRの次回未公表確認は未完。"
         }
       },
       "official_documents": [
@@ -547,30 +551,50 @@
     },
     {
       "symbol": "COLL",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "46cbaf68a337099955c9a5f1d1062fba32f68d362881d8891efd5520067fac0a",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+          "published_at": "2026-11-05T12:32:59.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "reaffirms its full-year 2026 guidance for Product Revenues, Net",
+          "rationale": "11/5に2026通期純製品売上8.25–8.55億ドルを明示据え置き。8/6に行った下方修正後の数値と企業IRを突合。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+          "published_at": "2026-11-05T12:32:59.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "Generated Quarterly Pain Portfolio Net Revenues of $138.0 Million",
+          "rationale": "11/18→20 COLL $25.93→24.72、SUPN $28.96→28.61、AMPHは11/19に5.39%安、11/20+0.50%。S&P500は11/20−3.7%。11/19の同業安と翌日の地合い悪化は合理的寄与要因。一方、同業は20日に反発し、COLLの疼痛部門前年比18%減は個社リスクとして残る。https://finance.yahoo.com/quote/COLL/history/ https://www.financecharts.com/stocks/SUPN/summary/price https://stockanalysis.com/stocks/amph/history/"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070589/coll-20260930.htm",
+          "evidence_sha256": "732c3cdece5f0b81cf6b0c3ab563896f13ec9e35be3ffb3fc3a76fc62c4ffb6f",
+          "published_at": "2026-11-05T12:34:15.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "disclosure controls and procedures were effective at the reasonable assurance level",
+          "rationale": "SEC10-Qで統制有効・9カ月営業CF2.15億ドル、IRで売上前年比+3%を照合。買収負債と疼痛製品の低下をリスクとして残す。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
+          "published_at": "2026-11-05T12:32:59.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "November 5, 2026",
+          "rationale": "11/5実績発表から27暦日。会社IRカレンダーと業績発表のイベント欄を照合、直近の12/1は投資家会議で次回決算日未公表。https://ir.collegiumpharma.com/events-and-presentations/event-calendar",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -637,7 +661,9 @@
         ],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_COLLECTION_ATTEMPTED"
-      }
+      },
+      "packet_sha256": "94102743536a8d59a8b274cb4f1e47b2eff0cc179caa1e1cf0f6c92f262a0b5d",
+      "saved_path": "input/review_inbox/2026-12-02/COLL.json"
     },
     {
       "symbol": "CTRI",
@@ -733,7 +759,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "6c8988702a8bd05c5c542bbe7c1ff2159bd3ed744074a5cdfde1829a49e033f6",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -839,35 +865,49 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "packet_sha256": "4e0d72f8d8182b4c48ac7dab003914f9d045cf9a20476ed652f5f75d0131d679",
-      "saved_path": "input/review_inbox/2026-12-02/CW.json"
+      "packet_sha256": "4e0d72f8d8182b4c48ac7dab003914f9d045cf9a20476ed652f5f75d0131d679"
     },
     {
       "symbol": "DCH",
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "44234143909a17ddddc56b18b76cb85e4c58095b4801c335b83063092aa7fedd",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 営業CFは改善する一方、Dowlais統合後のQ3純損失$45.3m・負債と調整EBITDA見通し下方修正。11/17説明会以降の統合・返済リスク再確認を要す。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+          "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+          "published_at": "2026-11-06T13:00:44.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "Sales in the range of $10.8 - $10.875 billion vs. $10.6 - $10.8 billion previously.",
+          "rationale": "2026年通期売上は上方修正。調整EBITDAは同時に下方修正されており、利益・統合リスクとして明示。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+          "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+          "published_at": "2026-11-06T13:00:44.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "We generated strong cash flow in the quarter",
+          "rationale": "11/20 DCH−8.35%、同業DAN−7.31%、LEA−3.90%、S&P500−3.7%。自動車部品セクター安が寄与と推論。ただしDCHの11/19の落ち込み、17日の経営説明会、EBITDA見通しの低下は別要因として残る。https://stockanalysis.com/stocks/dch/history/ https://www.financecharts.com/stocks/DAN/summary/price https://stockanalysis.com/stocks/lea/history/"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "営業CFは改善する一方、Dowlais統合後のQ3純損失$45.3m・負債と調整EBITDA見通し下方修正。11/17説明会以降の統合・返済リスク再確認を要す。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1062231/000106223126000152/dch-q3_2026xex991xir.htm",
+          "evidence_sha256": "590404033b4099d1b490eebcdf6794a9f05ccd82b2b1c6919cbf21e047064bb3",
+          "published_at": "2026-11-06T13:00:44.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "November 6, 2026",
+          "rationale": "11/6公表から26暦日。IRイベントと決算発表を照合。11/17はCapital Markets Day、11/18は投資家会議。次回決算日未公表。https://www.dauch.com/investors/events-presentations",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-06"
         }
       },
       "official_documents": [
@@ -1203,30 +1243,50 @@
     },
     {
       "symbol": "IPGP",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "f6db8d4aa73fbda6ee8954c66b9b976e27091edd627719ec5969843638316ffd",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "For the fourth quarter of 2026, IPG expects revenue of $265 million to $295 million",
+          "rationale": "12/2時点の企業IRとSECの最新版に11/3公表Q4レンジからの下方修正なし。8月の同幅はQ3の別期間。調整粗利率レンジは前四半期比0.5pt低く、企業固有リスクに残す。https://investor.ipgphotonics.com/news/"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "fourth consecutive quarter of double-digit year-over-year revenue growth",
+          "rationale": "11/20 IPGP−8.29%、S&P500−3.7%、Nasdaq−5.3%。半導体・AI関連安の寄与が合理的。Q3の産業・先端ソリューションの増収、12/2時点公表ニュースを別に照合。全下落を市場要因に帰さない。https://finance.yahoo.co.jp/quote/IPGP/history https://apnews.com/article/c10b797a17c2acf37924d834efebe135"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000182/ipgp-20260930.htm",
+          "evidence_sha256": "296efedbafd3b21c8709d932a9f2fcc77994921b969abe609b21582abbbb3c9a",
+          "published_at": "2026-11-03T21:31:26.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "our disclosure controls and procedures are effective",
+          "rationale": "10-Qで開示統制有効。企業IRでQ3営業CF$46m、ベラルーシ売却関連減損、買収統合・関税の残存リスクは明示。重大継続困難は確認されない。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "November 3, 2026",
+          "rationale": "直近正式決算11/3から対象12/2まで29暦日。IRイベントとニュース一覧を再確認、次回決算正式日未公表。https://investor.ipgphotonics.com/events-and-presentations/ https://investor.ipgphotonics.com/news/",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
         }
       },
       "official_documents": [
@@ -1288,7 +1348,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "30610ffb7a17df79552e87d968e82085d09ada47521c66a04ab7167a7f8b6480",
+      "saved_path": "input/review_inbox/2026-12-02/IPGP.json"
     },
     {
       "symbol": "LINC",
@@ -1751,27 +1813,27 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "89f305232b57133323d7683e87273be1d26b0ba1acc1b33c3f87e7d2a5b4710a",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: Q2とQ3を突合。11/4は調整EBITDAの中央値引き上げだが、売上の正式見通し据え置きは確認不可。",
+        "decline_explanation_verified: 11/20は$3.26→$3.13で市場安と同方向。一方、最大の下落は決算直後の11/4→5（$5.87→$4.17）で、同時安だけでは説明できない。タイヤ輸入の緩和が域内需要回復につながっていないとの会社説明を確認。https://investor.orioncarbons.com/stocks-information/default.aspx",
+        "no_material_business_impairment: Q3 10-Qの2025年度80.8百万ドルののれん減損は、2026Q3に計上されたものではない。最新の需要と稼ぎの持続性を別途確認。",
+        "next_earnings: 11/4決算は28暦日前。次回未公表の企業IRと照合して例外適格性を確認する余地あり。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q2とQ3を突合。11/4は調整EBITDAの中央値引き上げだが、売上の正式見通し据え置きは確認不可。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/20は$3.26→$3.13で市場安と同方向。一方、最大の下落は決算直後の11/4→5（$5.87→$4.17）で、同時安だけでは説明できない。タイヤ輸入の緩和が域内需要回復につながっていないとの会社説明を確認。https://investor.orioncarbons.com/stocks-information/default.aspx"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q3 10-Qの2025年度80.8百万ドルののれん減損は、2026Q3に計上されたものではない。最新の需要と稼ぎの持続性を別途確認。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/4決算は28暦日前。次回未公表の企業IRと照合して例外適格性を確認する余地あり。"
         }
       },
       "official_documents": [
@@ -2301,30 +2363,35 @@
     },
     {
       "symbol": "RXRX",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "8c7c3cc677f3a5891d7056f7731bbeb4a161b3ff05461052590bdfcc2fc34b4e",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 11/2 10-Qで9/30時点も重大な内部統制の不備で開示統制が無効。前回10-Qも確認し、短期的市場の弱さと分けて不通過。",
+        "guidance_not_lowered: 11/2結果は協業収益実績。売上見通しの比較は未確定。",
+        "decline_explanation_verified: 重大な内部統制条件が不成立。市場要因を用いて上書きしない。",
+        "next_earnings: 次回決算正式日未確定。11/2の公表から30暦日だが他条件不成立。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/2結果は協業収益実績。売上見通しの比較は未確定。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "重大な内部統制条件が不成立。市場要因を用いて上書きしない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/rxrx-20260930.htm",
+          "evidence_sha256": "542a23c3920f584b882e2bead921582cfe0601157b6555d9b3c772453172f35c",
+          "published_at": "2026-11-02T21:34:11.000Z",
+          "checked_at": "2026-12-03T00:08:20+09:00",
+          "excerpt": "our disclosure controls and procedures were ineffective due to the material weaknesses",
+          "rationale": "11/2 10-Qで9/30時点も重大な内部統制の不備で開示統制が無効。前回10-Qも確認し、短期的市場の弱さと分けて不通過。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "次回決算正式日未確定。11/2の公表から30暦日だが他条件不成立。"
         }
       },
       "official_documents": [
@@ -3216,14 +3283,14 @@
       }
     }
   ],
-  "saved_count": 1,
-  "local_readback_count": 1,
+  "saved_count": 2,
+  "local_readback_count": 2,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 1,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 34
+    "PASS": 3,
+    "FAIL": 1,
+    "INSUFFICIENT_EVIDENCE": 31
   },
   "financial_pass_count": 35,
   "direct_review_focus": [
