@@ -64,7 +64,7 @@ jobs:
           from entry_schedule import JST, NY, SIP_DELAY, plan_path, session_slots
           from historical_probe import probe
           from paper_engine import digest
-          from price_policy import verified_reference
+          from market_provider import verified_reference
           at = datetime.fromisoformat(os.environ['DIAGNOSTIC_SLOT'])
           if at.tzinfo is None:
               raise SystemExit('Timezone required')
