@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edbfdb1da3a8b4885be3edce6253c0fff40ff131b06d929185b4a9ea8193bdfa",
   "decision_time_jst": "2026-12-02T23:45:00+09:00",
-  "observed_at": "2026-12-03T05:05:14.400607+09:00",
+  "observed_at": "2026-12-03T06:02:51.486735+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -289,52 +289,12 @@
     },
     {
       "symbol": "ARDX",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "ac3b5309122033c38889a43813b8be034ad20e7c8655c8dcbf2368c9fa3903b7",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "rationale": "Q3とQ2の同期間の公式文書を突合。通期製品売上見通しはIBSRELA 350–370百万ドル、XPHOZAH 110–120百万ドルで両方据え置き。https://ir.ardelyx.com/news-releases/news-release-details/ardelyx-reports-third-quarter-2026-financial-results-and",
-          "checked_at": "2026-12-03T00:15:22+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20260930xexhibit991.htm",
-          "evidence_sha256": "11829487939b545ba5c0dd925041575da276df9ba21247853c8a221aff4d7a6a",
-          "published_at": "2026-11-03T21:03:50.000Z",
-          "excerpt": "Full-year 2026 revenue guidance for IBSRELA reiterated to be between $350 and $370 million."
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "rationale": "事実。11/18から20の終値は3.12→2.99ドル。11/20単日ではARDX −2.29%、XBI −2.73%、IBB 203.72→199.54ドル、S&P500 −3.7%。11/17投資家会議の後、企業のプレス一覧・SEC資料に同期間の新たな業績警告は確認できず、Q3製品売上はXPHOZAH 29.2百万ドル、ガイダンス据え置き。推論。市場・バイオ資産の一斉売りは説明力がある。反証。消化器領域のIRWDは11/20 +0.86%、全同業が下落したわけではなく個社要因は排除できない。https://stockanalysis.com/stocks/ardx/history/ https://www.morningstar.com/etfs/xnas/ibb/historical-data https://twelvedata.com/markets/376647/stock/nasdaq/irwd/historical-data",
-          "checked_at": "2026-12-03T00:15:22+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20260930xexhibit991.htm",
-          "evidence_sha256": "11829487939b545ba5c0dd925041575da276df9ba21247853c8a221aff4d7a6a",
-          "published_at": "2026-11-03T21:03:50.000Z",
-          "excerpt": "Revenue for XPHOZAH ® (tenapanor) during the third quarter of 2026 was $29.2 million"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "rationale": "10-Qで統制有効、主要製品の継続販売と流動性をQ3発表と照合。償還・単一製品依存・新薬リスクを留保。下落期に重大な新規事業毀損を示す公式開示を確認できない。",
-          "checked_at": "2026-12-03T00:15:22+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000059/ardx-20260930.htm",
-          "evidence_sha256": "4b0333b837d6e1043c2f0d072e8376a06ce37bc35ab730302f97d6c2bc91e1ba",
-          "published_at": "2026-11-03T21:05:48.000Z",
-          "excerpt": "our disclosure controls and procedures were effective at a reasonable assurance level"
-        },
-        "next_earnings": {
-          "value": true,
-          "rationale": "11/3の決算から対象日12/2まで29暦日。IRの予定・プレスの両方で次回決算日を未公表と確認、11/17は投資家会議。https://ir.ardelyx.com/news-and-events/events-and-presentations https://ir.ardelyx.com/news-and-events/press-releases",
-          "checked_at": "2026-12-03T00:15:22+09:00",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-03",
-          "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20260930xexhibit991.htm",
-          "evidence_sha256": "11829487939b545ba5c0dd925041575da276df9ba21247853c8a221aff4d7a6a",
-          "published_at": "2026-11-03T21:03:50.000Z",
-          "excerpt": "November 3, 2026"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20261103.htm",
@@ -394,8 +354,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "8b2e75859d50ab61ac73d9332e2f966fdd73d7d7fb65ee7953992a5dfdd7016e"
+      }
     },
     {
       "symbol": "BLBD",
@@ -586,52 +545,12 @@
     },
     {
       "symbol": "COLL",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "46cbaf68a337099955c9a5f1d1062fba32f68d362881d8891efd5520067fac0a",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
-          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
-          "published_at": "2026-11-05T12:32:59.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "reaffirms its full-year 2026 guidance for Product Revenues, Net",
-          "rationale": "11/5に2026通期純製品売上8.25–8.55億ドルを明示据え置き。8/6に行った下方修正後の数値と企業IRを突合。"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
-          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
-          "published_at": "2026-11-05T12:32:59.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "Generated Quarterly Pain Portfolio Net Revenues of $138.0 Million",
-          "rationale": "11/18→20 COLL $25.93→24.72、SUPN $28.96→28.61、AMPHは11/19に5.39%安、11/20+0.50%。S&P500は11/20−3.7%。11/19の同業安と翌日の地合い悪化は合理的寄与要因。一方、同業は20日に反発し、COLLの疼痛部門前年比18%減は個社リスクとして残る。https://finance.yahoo.com/quote/COLL/history/ https://www.financecharts.com/stocks/SUPN/summary/price https://stockanalysis.com/stocks/amph/history/"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070589/coll-20260930.htm",
-          "evidence_sha256": "732c3cdece5f0b81cf6b0c3ab563896f13ec9e35be3ffb3fc3a76fc62c4ffb6f",
-          "published_at": "2026-11-05T12:34:15.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "disclosure controls and procedures were effective at the reasonable assurance level",
-          "rationale": "SEC10-Qで統制有効・9カ月営業CF2.15億ドル、IRで売上前年比+3%を照合。買収負債と疼痛製品の低下をリスクとして残す。"
-        },
-        "next_earnings": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
-          "evidence_sha256": "7505b3b9f304776b1ab2f360aea8ce848c4a30e26e9688c5166789e9367f5657",
-          "published_at": "2026-11-05T12:32:59.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "November 5, 2026",
-          "rationale": "11/5実績発表から27暦日。会社IRカレンダーと業績発表のイベント欄を照合、直近の12/1は投資家会議で次回決算日未公表。https://ir.collegiumpharma.com/events-and-presentations/event-calendar",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-05"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-20261105.htm",
@@ -696,57 +615,16 @@
         ],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_COLLECTION_ATTEMPTED"
-      },
-      "packet_sha256": "94102743536a8d59a8b274cb4f1e47b2eff0cc179caa1e1cf0f6c92f262a0b5d"
+      }
     },
     {
       "symbol": "CTRI",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "4e456e1b943cae2c32d74652fee0536d003ab1a291e8ebfc61d388032d6dbf9d",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "rationale": "Q2の2026年通期売上35.9–37.9億ドルとQ3の38–39億ドルを比較し上方修正を確認。ベース売上と連結売上、荒天復旧収入の前提を区別。",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
-          "evidence_sha256": "95c853236b39f0e3bf0e8e8417b4704d5d7bfb15c869e18addacc93232055db2",
-          "published_at": "2026-11-05T13:15:35.000Z",
-          "excerpt": "Revenue of $3.8 to $3.9 billion"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "rationale": "事実。11/19から20にCTRIは21.03→19.72ドル、約−6.2%。同日のMYRG −6.64%、PWR −4.83%、S&P500 −3.70%。直前のQ3は通期売上見通し引き上げ。11/27取締役退任の通知は下落後、SEC提出は11/30。推論。同業と市場の同時安は重要な寄与要因。企業固有の高レバレッジ・業績変動を排除する結論ではない。https://stockanalysis.com/stocks/myrg/history/ https://stockanalysis.com/stocks/pwr/history/",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
-          "evidence_sha256": "95c853236b39f0e3bf0e8e8417b4704d5d7bfb15c869e18addacc93232055db2",
-          "published_at": "2026-11-05T13:15:35.000Z",
-          "excerpt": "Revenue of $3.8 to $3.9 billion"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "rationale": "10-Qで開示統制有効。会社Q3とSECの11/30提出書類も照合。統合・受注・天候に依存する営業リスクおよび取締役退任を区別して確認し、当該下落を説明する新規重大毀損を示す開示を確認できない。",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000137/ctri-20260927.htm",
-          "evidence_sha256": "ce8261742d11a51846cf7aa6b1e99dacc9214af6b774c3bae81a7c88bc7d1e34",
-          "published_at": "2026-11-05T20:06:31.000Z",
-          "excerpt": "our disclosure controls and procedures were effective"
-        },
-        "next_earnings": {
-          "value": true,
-          "rationale": "前回決算から12/2まで27暦日。企業IRのイベントとプレス一覧で次回正式日未公表を確認。",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-05",
-          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
-          "evidence_sha256": "95c853236b39f0e3bf0e8e8417b4704d5d7bfb15c869e18addacc93232055db2",
-          "published_at": "2026-11-05T13:15:35.000Z",
-          "excerpt": "November 5, 2026"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/ctri-20261105.htm",
@@ -806,57 +684,16 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "3b909268ec5f0a0256829cff938525209eacf087ea49176c6324e5b6fe8ee05d"
+      }
     },
     {
       "symbol": "CW",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "6c8988702a8bd05c5c542bbe7c1ff2159bd3ed744074a5cdfde1829a49e033f6",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
-          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
-          "published_at": "2026-11-05T12:30:18.000Z",
-          "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%)",
-          "rationale": "11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance",
-          "checked_at": "2026-12-02T23:58:21+09:00"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
-          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
-          "published_at": "2026-11-05T12:30:18.000Z",
-          "excerpt": "Total A&D market sales increased 9%",
-          "rationale": "事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
-          "checked_at": "2026-12-02T23:58:21+09:00"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm",
-          "evidence_sha256": "96c62d7e12fb9425a914702f6e06d94c3460bfa014c48394573e57d594ea636f",
-          "published_at": "2026-11-05T20:38:07.000Z",
-          "excerpt": "our disclosure controls and procedures are effective as of September 30, 2026",
-          "rationale": "10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。",
-          "checked_at": "2026-12-02T23:58:21+09:00"
-        },
-        "next_earnings": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
-          "evidence_sha256": "d564e2eaf8acac1a4f75b33f33838eacac765a7e61ae8965fc5e129102214d8f",
-          "published_at": "2026-11-05T12:30:18.000Z",
-          "excerpt": "November 4, 2026",
-          "rationale": "前回決算発表は11/4米国時間、対象12/2まで28暦日。会社IRイベントのUpcomingとプレス一覧を別々に確認し次回正式日未公表。 https://curtisswright.com/investor-relations/events-and-presentations https://curtisswright.com/news/press-releases",
-          "checked_at": "2026-12-02T23:58:21+09:00",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-04"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/cw-20261104.htm",
@@ -919,8 +756,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "4e0d72f8d8182b4c48ac7dab003914f9d045cf9a20476ed652f5f75d0131d679"
+      }
     },
     {
       "symbol": "DCH",
@@ -1286,52 +1122,12 @@
     },
     {
       "symbol": "IPGP",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "f6db8d4aa73fbda6ee8954c66b9b976e27091edd627719ec5969843638316ffd",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
-          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
-          "published_at": "2026-11-03T13:12:48.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "For the fourth quarter of 2026, IPG expects revenue of $265 million to $295 million",
-          "rationale": "12/2時点の企業IRとSECの最新版に11/3公表Q4レンジからの下方修正なし。8月の同幅はQ3の別期間。調整粗利率レンジは前四半期比0.5pt低く、企業固有リスクに残す。https://investor.ipgphotonics.com/news/"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
-          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
-          "published_at": "2026-11-03T13:12:48.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "fourth consecutive quarter of double-digit year-over-year revenue growth",
-          "rationale": "11/20 IPGP−8.29%、S&P500−3.7%、Nasdaq−5.3%。半導体・AI関連安の寄与が合理的。Q3の産業・先端ソリューションの増収、12/2時点公表ニュースを別に照合。全下落を市場要因に帰さない。https://finance.yahoo.co.jp/quote/IPGP/history https://apnews.com/article/c10b797a17c2acf37924d834efebe135"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000182/ipgp-20260930.htm",
-          "evidence_sha256": "296efedbafd3b21c8709d932a9f2fcc77994921b969abe609b21582abbbb3c9a",
-          "published_at": "2026-11-03T21:31:26.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "our disclosure controls and procedures are effective",
-          "rationale": "10-Qで開示統制有効。企業IRでQ3営業CF$46m、ベラルーシ売却関連減損、買収統合・関税の残存リスクは明示。重大継続困難は確認されない。"
-        },
-        "next_earnings": {
-          "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
-          "evidence_sha256": "7483ad4af75ade8dae76615ba3a5e74f5f476f2ded165389792263f27dabecc0",
-          "published_at": "2026-11-03T13:12:48.000Z",
-          "checked_at": "2026-12-03T00:08:20+09:00",
-          "excerpt": "November 3, 2026",
-          "rationale": "直近正式決算11/3から対象12/2まで29暦日。IRイベントとニュース一覧を再確認、次回決算正式日未公表。https://investor.ipgphotonics.com/events-and-presentations/ https://investor.ipgphotonics.com/news/",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-03"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp-20261103.htm",
@@ -1391,8 +1187,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "30610ffb7a17df79552e87d968e82085d09ada47521c66a04ab7167a7f8b6480"
+      }
     },
     {
       "symbol": "LINC",
@@ -1490,52 +1285,12 @@
     },
     {
       "symbol": "LMB",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "0ba7b3471963957004815581e636834234cc2e092917ca4e499e5eae199026b9",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "rationale": "Q2のFY2026売上760–790百万ドルに対しQ3は同レンジの上端付近を見込む。企業発表・SEC添付を照合。",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/a20260930ex991pr.htm",
-          "evidence_sha256": "e0e0993a6edb1652773329310ba3652c5ab6ad059c45f26974a443e43e50322b",
-          "published_at": "2026-11-03T21:33:24.000Z",
-          "excerpt": "Expects to be at or near the high end of the range"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "rationale": "事実。LMBは11/18の57.66ドルから11/20の52.89ドル、11/20単日−4.41%。同日EME −5.15%、FIX −6.42%、S&P500 −3.70%。11/4には決算を受けて+16.41%。推論。11/19–20の押しはビル設備・建設同業を含む市場調整で説明できる寄与が大きい。Q3利益・買収統合リスクは残り、全期間の下落を市場だけに帰属させない。https://chartexchange.com/symbol/nasdaq-lmb/historical/ https://www.financecharts.com/stocks/EME/summary/price https://stockanalysis.com/stocks/fix/history/",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/a20260930ex991pr.htm",
-          "evidence_sha256": "e0e0993a6edb1652773329310ba3652c5ab6ad059c45f26974a443e43e50322b",
-          "published_at": "2026-11-03T21:33:24.000Z",
-          "excerpt": "Expects to be at or near the high end of the range"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "rationale": "10-Q統制は有効、公式Q3の売上レンジ上側と流動性を確認。工事収益認識、取得企業統合と利益率の弱さに留意。11/16の8-Kは投資家向けプレゼンテーションで、11/19–20の重大毀損を示す追加会社開示を確認できない。",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "source": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069590/lmb-20260930.htm",
-          "evidence_sha256": "38c6ff1f6aa7617529f12b1a3654efecd7b55c11bdea01dc591cca6d6b056d73",
-          "published_at": "2026-11-03T21:35:55.000Z",
-          "excerpt": "our Company’s disclosure controls and procedures were effective"
-        },
-        "next_earnings": {
-          "value": true,
-          "rationale": "公式発表は11/3、説明会は11/4。12/2までは発表起算29暦日。企業IRリリースと投資家向け資料一覧で次回正式日未公表。https://www.limbachinc.com/news-events/press-releases/limbach-schedules-third-quarter-2026-results-and-conference-call/",
-          "checked_at": "2026-12-03T00:19:50+09:00",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-03",
-          "source": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/a20260930ex991pr.htm",
-          "evidence_sha256": "e0e0993a6edb1652773329310ba3652c5ab6ad059c45f26974a443e43e50322b",
-          "published_at": "2026-11-03T21:33:24.000Z",
-          "excerpt": "November 3, 2026"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1606163/000162828026069582/lmb-20261103.htm",
@@ -1598,8 +1353,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "671565be58bed03587f83ad1a2746fb1bf6ca33242844007c0c247e72150d060"
+      }
     },
     {
       "symbol": "MBUU",
@@ -3437,9 +3191,9 @@
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 6,
+    "PASS": 0,
     "FAIL": 4,
-    "INSUFFICIENT_EVIDENCE": 25
+    "INSUFFICIENT_EVIDENCE": 31
   },
   "financial_pass_count": 35,
   "direct_review_focus": [
