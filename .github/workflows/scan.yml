@@ -19,10 +19,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: ${{ inputs.dispatch_probe && 'nexus-dispatch-probe' || 'nexus-trade-ledger' }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   dispatch_probe:
     if: github.event_name == 'workflow_dispatch' && inputs.dispatch_probe
@@ -33,6 +29,9 @@ jobs:
 
   scan:
     if: github.event_name != 'workflow_dispatch' || !inputs.dispatch_probe
+    concurrency:
+      group: nexus-trade-ledger-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
@@ -201,3 +200,29 @@ jobs:
             output/secondary_report.json
           if-no-files-found: warn
           retention-days: 30
+
+  wake_checkpoint:
+    needs: [scan, dispatch_probe]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.phase == 'prepare' || inputs.phase == 'cycle')
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: nexus-checkpoint-wake-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Wake existing cycle after SIP data becomes available
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          python cycle_recovery.py "$started"

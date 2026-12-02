@@ -2,7 +2,7 @@ name: NEXUS Checkpoint Recovery
 
 on:
   workflow_run:
-    workflows: [NEXUS Market Scan, NEXUS Official Source Review]
+    workflows: [NEXUS Official Source Review]
     types: [completed]
     branches: [main]
   workflow_dispatch:
