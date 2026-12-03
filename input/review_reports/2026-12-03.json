@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "2d192cadd19d1b0e5da41e1e7474b1c4704c36bef0247eb632b78f17939d1ac5",
   "decision_time_jst": "2026-12-03T23:45:00+09:00",
-  "observed_at": "2026-12-03T20:28:25.682107+09:00",
+  "observed_at": "2026-12-04T00:51:36.344549+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1840,12 +1840,12 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-03T20:25:28.158017+09:00",
+    "observed_at": "2026-12-04T00:50:04.217509+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
-        "symbol": "DCI",
+        "symbol": "SCCO",
         "status": "HELD",
         "reason": "GEMINI_HTTP_503",
         "attempted_roles": [
@@ -1857,7 +1857,7 @@
         }
       },
       {
-        "symbol": "SCCO",
+        "symbol": "MBUU",
         "status": "HELD",
         "reason": "GEMINI_HTTP_429",
         "attempted_roles": [
@@ -1865,14 +1865,8 @@
           "primary"
         ],
         "provider_diagnostics": {
-          "retry_after_seconds": 59
+          "retry_after_seconds": 30
         }
-      },
-      {
-        "symbol": "MBUU",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
       },
       {
         "symbol": "LINC",
@@ -1972,6 +1966,12 @@
       },
       {
         "symbol": "COLL",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "DCI",
         "status": "HELD",
         "reason": "GEMINI_HTTP_429",
         "attempted_roles": []
