@@ -23,7 +23,7 @@ jobs:
       contents: read
       actions: write
     concurrency:
-      group: nexus-checkpoint-wake-main
+      group: nexus-source-review-wake-main
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4

@@ -21,28 +21,30 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
     targets = [at for at in slots if upstream_started < at + SIP_DELAY + RETRY_DELAY
                and now < at + SIP_DELAY + timedelta(hours=1)
                and not receipt_path(root, at).exists()]
+    pending_reviews = {p.stem for p in (root/'review_inbox'/day.isoformat()).glob('*.json')}
+    next_prospective = next((at for at in slots if now < at), None)
     had_plan = False
     for at in slots:
         path = plan_path(root, at)
-        if not path.is_file():
+        plan = json.loads(path.read_text()) if path.is_file() else None
+        if review_completed and at == next_prospective:
+            planned = {item['symbol'] for item in (plan or {}).get('plans', [])}
+            if pending_reviews - planned:
+                return at, now
+        if plan is None:
             continue
-        plan = json.loads(path.read_text())
         if (plan.get('plans') and plan['decision_time_jst'] == at.isoformat()
                 and datetime.fromisoformat(plan['prepared_at']) <= min(now, at)
                 and plan.get('sha256') == digest({k:v for k,v in plan.items() if k != 'sha256'})):
             had_plan = True
             if at in targets:
+                if review_completed and now < at:
+                    continue  # The scan's own wake job watches already-prepared future plans.
                 due = at + SIP_DELAY
                 if due - now > timedelta(hours=5, minutes=30):
                     return at, at - EARLY_WAKE
                 return at, due if upstream_started < due else due + RETRY_DELAY
-    has_review = any((root/'review_inbox'/day.isoformat()).glob('*.json'))
-    if has_review and review_completed:
-        for at in slots:
-            if now < at and not (plan_path(root, at).is_file() and
-                                 json.loads(plan_path(root, at).read_text()).get('plans')):
-                return at, now
-    if had_plan or has_review:
+    if not review_completed and (had_plan or pending_reviews):
         # A failed cycle can leave the next slot without a prepared plan. Wake
         # before that cutoff once, even if the cron event never arrives.
         for at in slots:

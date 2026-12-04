@@ -157,6 +157,15 @@ class RollingTests(unittest.TestCase):
         self.assertEqual(at, next_slot(now))
         self.assertEqual(wake, at - timedelta(minutes=25))
         self.assertEqual(recovery_slot(now, now, self.root, review_completed=True), (at, now))
+        frozen = {'plans': [{'symbol': 'TEST'}], 'decision_time_jst': at.isoformat(),
+                  'prepared_at': now.isoformat()}
+        frozen['sha256'] = digest(frozen)
+        path = plan_path(self.root, at)
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(frozen))
+        self.assertIsNone(recovery_slot(now, now, self.root, review_completed=True))
+        (self.f.path.parent/'NEW.json').write_text('{}')
+        self.assertEqual(recovery_slot(now, now, self.root, review_completed=True), (at, now))
     def test_new_disclosure_and_missing_price_never_create_verified_entry(self):
         self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=20)
         result=reconcile(now,self.root,self.out,at=at,rolling=True,
