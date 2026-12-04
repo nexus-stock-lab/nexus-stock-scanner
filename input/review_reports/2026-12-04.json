@@ -2,35 +2,47 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "649c744ad6a3121c696d54b93ff3e85df1d43d234f6cd4b7dc40535b25f5e8d8",
   "decision_time_jst": "2026-12-04T23:45:00+09:00",
-  "observed_at": "2026-12-04T22:00:58.263745+09:00",
+  "observed_at": "2026-12-04T22:06:10.373088+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
       "symbol": "AEBI",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "9855f1a94da61423bfd6e9f535d6774cc06a4a685ca448675c055ab171f7020e",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: SEC 8-K添付で通期売上レンジ上限が21.5億ドルから20.0億ドルへ下方修正。前回の20億ドル超の上限と照合。",
+        "no_material_business_impairment: 10-Qで内部統制の重大な弱点のため統制が有効ではないと記載。売上下方修正とは別の不通過根拠。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 先行項目の保留・不通過があり、当該項目は未承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "SEC 8-K添付で通期売上レンジ上限が21.5億ドルから20.0億ドルへ下方修正。前回の20億ドル超の上限と照合。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2048519/000117184326007367/exh_991.htm",
+          "evidence_sha256": "52eb2a5d77d17663833b401db1502eea252cc3d7e854e1e94865ccfb2c47ed65",
+          "published_at": "2026-11-12T12:00:18.000Z",
+          "excerpt": "Net Sales of $1.95b to $2.00b (formerly $1.95b to $2.15b)"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "10-Qで内部統制の重大な弱点のため統制が有効ではないと記載。売上下方修正とは別の不通過根拠。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2048519/000162828026073083/aebi-20260930.htm",
+          "evidence_sha256": "61d383c6d4821e7a243c9771983a48f5718c84ad680345df36c8569ba8c290b4",
+          "published_at": "2026-11-12T12:00:20.000Z",
+          "excerpt": "disclosure controls and procedures were not effective due to the material weaknesses"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -268,27 +280,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "21ccdc554615683d68986745c2e52d5b7bc40a74b9e4633c1f4a8328e2aad1dc",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -449,30 +465,50 @@
     },
     {
       "symbol": "CDRE",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "2c162f9e18b2119efa1232eccfc82815c690a6a7b07c77682a798ec5bfa4b7d8",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "11/4付のQ3と8/5付のQ2の同一通期の公式リリースを別々に照合。売上見通しは7.49–7.69億ドルから7.56–7.69億ドルへ下限を引き上げ。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926122686/cdre-ex99d1.htm",
+          "evidence_sha256": "ebf8be68d20768780f4cb32be5fdaa0be0baffc11eacc031cdbb0dbd6a76a653",
+          "published_at": "2026-11-04T21:15:20.000Z",
+          "excerpt": "expects to generate net sales in 2026 of between $756 million and $769 million"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "事実：決算翌11/5は+4.64%。CDREは11/18終値31.88→11/20 29.45ドル、11/20単日-3.63%。同日に安全機器のAXON -5.16%、防衛産業のBWXT -7.28%、S&P500 -3.7%。11/4の公式見通し上方修正と、企業ニュースを突合。推論：市場・関連業種の同時下落の寄与が合理的。企業の買収統合と需要変動リスクは残る。https://stockanalysis.com/stocks/cdre/history/ https://stockanalysis.com/stocks/axon/history/ https://stockanalysis.com/stocks/bwxt/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926122686/cdre-ex99d1.htm",
+          "evidence_sha256": "ebf8be68d20768780f4cb32be5fdaa0be0baffc11eacc031cdbb0dbd6a76a653",
+          "published_at": "2026-11-04T21:15:20.000Z",
+          "excerpt": "Raises Full-Year 2026 Guidance for Second Consecutive Quarter"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "SEC 10-Qの開示統制の結論と業績説明、TYR等取得・資金の開示を別に照合。買収による負債・統合リスクを留保し、重大な事業毀損を示す新規開示は確認されない。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926122697/cdre-20260930x10q.htm",
+          "evidence_sha256": "827bdaf15df9c1bb539de8abc3869179938e26ec891860839a1627998fea0258",
+          "published_at": "2026-11-04T21:17:30.000Z",
+          "excerpt": "disclosure controls and procedures as of September 30, 2026 were effective"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "11/4発表（説明会は11/5）から対象12/4まで30暦日。会社IRのイベント・四半期報告を別に確認し、次回決算正式日未公表。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04",
+          "source": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926122686/cdre-ex99d1.htm",
+          "evidence_sha256": "ebf8be68d20768780f4cb32be5fdaa0be0baffc11eacc031cdbb0dbd6a76a653",
+          "published_at": "2026-11-04T21:15:20.000Z",
+          "excerpt": "November 4, 2026"
         }
       },
       "official_documents": [
@@ -537,7 +573,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "eaad121a960543d6faa1246954cb492ff95c1b1ca460cf758fbd33b1eff30bff",
+      "saved_path": "input/review_inbox/2026-12-04/CDRE.json"
     },
     {
       "symbol": "CE",
@@ -911,27 +949,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "7c32c292e2bd967aa86d9bf758cf24ddf5e1464c4f477a0b02626a792f948eee",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 12/1提出のQ3予想6.45–6.55億ドルと9/1提出のQ2予想5.25–5.35億ドルは対象四半期が異なる。比較可能な同期間の売上予想は未確認。",
+        "decline_explanation_verified: 12/2決算反応は光伝送製品立ち上がり時の粗利率低下見通しが主要な個社要因。MarvellとAsteraの下落も報道されたが個社の理由を無視できない。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 先行項目の保留・不通過があり、当該項目は未承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "12/1提出のQ3予想6.45–6.55億ドルと9/1提出のQ2予想5.25–5.35億ドルは対象四半期が異なる。比較可能な同期間の売上予想は未確認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "12/2決算反応は光伝送製品立ち上がり時の粗利率低下見通しが主要な個社要因。MarvellとAsteraの下落も報道されたが個社の理由を無視できない。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -1181,27 +1223,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "e8667a20f0511875cd66f8498de9a0d82ee735656b335e61be4fdbc503006079",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11/5と8/6のSEC決算を照合。会社は税額控除の調整後EBITDAへの寄与を更新したが、連結通期売上見通しの同期間比較は成立しない。11/30にはFQTの売却を含む戦略見直しも開示。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 先行項目の保留・不通過があり、当該項目は未承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/5と8/6のSEC決算を照合。会社は税額控除の調整後EBITDAへの寄与を更新したが、連結通期売上見通しの同期間比較は成立しない。11/30にはFQTの売却を含む戦略見直しも開示。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -1273,27 +1319,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "a9fa60a5f0958934dee225486c3d1658f3bd2d96b5ee06c82b89c31442305ef9",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -1365,27 +1415,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "c4efccabb9397a247461d87fba6f952a402213bb7c7da2aa4bc83d8ebc0ea6ff",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -1720,27 +1774,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "365db00b5033f2c664a58ccea5e3ef4c626f581c98e29db8881d1fb2e53e7393",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: 11/20は市場急落日に-7.51%だった一方、主要下落に11/5の決算直後の-16.46%があり、同日の個社要因と市場要因の分解を裏付ける根拠が不足。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 先行項目の保留・不通過があり、当該項目は未承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "11/5のFY2027見通しを8/6の同期間の公式資料と照合し据え置きを確認。",
+          "checked_at": "2026-12-04T22:01:58+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm",
+          "evidence_sha256": "ff7f4d635bde14e7e6ec4a89e40419b5bb76d4af3c1ad74d54e406315cbdf4c3",
+          "published_at": "2026-11-05T13:00:16.000Z",
+          "excerpt": "NETSCOUT is reaffirming its outlook"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/20は市場急落日に-7.51%だった一方、主要下落に11/5の決算直後の-16.46%があり、同日の個社要因と市場要因の分解を裏付ける根拠が不足。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -2463,27 +2524,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "df7fc17685dd5b49b2ca812dcc553bb30a2b4f0da7ebdc334a3372600648e3bb",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "decline_explanation_verified: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "no_material_business_impairment: 先行項目の保留・不通過があり、当該項目は未承認。",
+        "next_earnings: 直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "直近の正式決算発表11/3から対象12/4まで31暦日。30暦日例外の対象外で、次回正式開催日を現時点で確定できない。",
+          "checked_at": "2026-12-04T22:01:58+09:00"
         }
       },
       "official_documents": [
@@ -2731,14 +2796,14 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 30
+    "PASS": 1,
+    "FAIL": 1,
+    "INSUFFICIENT_EVIDENCE": 28
   },
   "financial_pass_count": 30,
   "direct_review_focus": [
