@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "649c744ad6a3121c696d54b93ff3e85df1d43d234f6cd4b7dc40535b25f5e8d8",
   "decision_time_jst": "2026-12-04T23:45:00+09:00",
-  "observed_at": "2026-12-04T22:09:12.731674+09:00",
+  "observed_at": "2026-12-04T22:14:25.326623+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -673,27 +673,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "7b870f4ed51bbcf9ed4786f53f7fdc767e3e8970e81feefdf1c5ca77dc9f80aa",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11/5と8/6の公式決算を比較。実績は増収だが、同期間の連結売上ガイダンス2時点を確認できない。",
+        "decline_explanation_verified: 先行項目の根拠不足により承認保留。",
+        "no_material_business_impairment: 先行項目の根拠不足により承認保留。",
+        "next_earnings: 先行項目の根拠不足により承認保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/5と8/6の公式決算を比較。実績は増収だが、同期間の連結売上ガイダンス2時点を確認できない。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         }
       },
       "official_documents": [
@@ -1133,27 +1137,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "2a4f7f7f76652cbb6bfa424cb593d5d00eddd299c89bc1131fa78caf2b4451b5",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: 11/20の市場同時安は寄与した可能性がある。一方、11/5は決算直後に16.67%急落し、主要部分の個社要因を十分な根拠で分解できていない。",
+        "no_material_business_impairment: 先行項目の根拠不足により承認保留。",
+        "next_earnings: 先行項目の根拠不足により承認保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "2026通期の同期間、8月14.63–14.67億ドルから11月14.97–14.99億ドルへ上方修正。",
+          "checked_at": "2026-12-04T22:10:53+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1579878/000162828026070133/q326pressrelease.htm",
+          "evidence_sha256": "6d885292aa6712d9f8a9c4875698b33b030e53eb2eb5d8dd465811574915231e",
+          "published_at": "2026-11-04T21:07:27.000Z",
+          "excerpt": "Revenue between $1.497 billion and $1.499 billion"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/20の市場同時安は寄与した可能性がある。一方、11/5は決算直後に16.67%急落し、主要部分の個社要因を十分な根拠で分解できていない。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         }
       },
       "official_documents": [
@@ -1507,27 +1518,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "e4f45f7029fec594091901c29403b89b2f22da2fe764fdffa1148d0555155747",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 11/4公式発表ではFY2027売上見通し据え置きを確認したが、当日アーカイブに正式承認のための同社EX-99.1本文ハッシュがなく、提出主文では数値を照合できない。11/4に株価が大幅安となった個社要因の照合も必要。",
+        "decline_explanation_verified: 先行項目の根拠不足により承認保留。",
+        "no_material_business_impairment: 先行項目の根拠不足により承認保留。",
+        "next_earnings: 先行項目の根拠不足により承認保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/4公式発表ではFY2027売上見通し据え置きを確認したが、当日アーカイブに正式承認のための同社EX-99.1本文ハッシュがなく、提出主文では数値を照合できない。11/4に株価が大幅安となった個社要因の照合も必要。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "先行項目の根拠不足により承認保留。",
+          "checked_at": "2026-12-04T22:10:53+09:00"
         }
       },
       "official_documents": [
@@ -1681,30 +1696,50 @@
     },
     {
       "symbol": "MLM",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "e3632f65dc53dfffacc40e819dd098b8bdefa42c6eacbfaa2bea4061c706a436",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "7/30と11/4のSEC公式の2026通期連結売上を比較すると72–74億ドルから77.5–78.5億ドルに上昇。LNA統合を含むため既存事業単体の改善とは区別し、既存需要軟調とコスト上昇を認識。",
+          "checked_at": "2026-12-04T22:10:53+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "excerpt": "Revenues $ 7,750 $ 7,800 $ 7,850"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "事実：11/18〜20の終値 518.52→500.74ドル、20日 -1.19%、同日のVMC -1.21%、CRH -2.75%、S&P500 -3.70%。11/4決算当日は+2.35%。推論：同業と市場の同時安は寄与要因として合理的。既存事業の需要軟化と買収・コストリスクは別途残る。https://www.financecharts.com/stocks/MLM/summary/price https://stockanalysis.com/stocks/crh/history/",
+          "checked_at": "2026-12-04T22:10:53+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "excerpt": "partially offset by softer heritage demand and inflationary cost pressures"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "10-Qの開示統制有効、公式Q3と条件を照合。LNA統合に伴う負債・負担とFitch見通しネガティブをリスクに残す。会社報告では稼働継続、今回の下落期間に重大な事業毀損を示す開示を確認できない。",
+          "checked_at": "2026-12-04T22:10:53+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+          "evidence_sha256": "f1eb394fb24b0df17ada722e742b3122408a599aacdcbdd0a45b2d7d3e907130",
+          "published_at": "2026-11-04T21:30:59.000Z",
+          "excerpt": "disclosure controls and procedures were effective as of September 30, 2026"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "11/4の正式発表から12/4まで30暦日。発行体のプレスとイベント一覧で次の正式発表日未公表を照合。",
+          "checked_at": "2026-12-04T22:10:53+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "excerpt": "November 4, 2026"
         }
       },
       "official_documents": [
@@ -1766,7 +1801,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "da5ec2767dd54109a7bcd02728ccf97033242f64831261fceae52d4eabb42f39",
+      "saved_path": "input/review_inbox/2026-12-04/MLM.json"
     },
     {
       "symbol": "NTCT",
@@ -2795,14 +2832,14 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 1,
+    "PASS": 2,
     "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 28
+    "INSUFFICIENT_EVIDENCE": 27
   },
   "financial_pass_count": 30,
   "direct_review_focus": [
