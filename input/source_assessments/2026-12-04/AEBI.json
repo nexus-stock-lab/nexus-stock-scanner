@@ -4,25 +4,37 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "649c744ad6a3121c696d54b93ff3e85df1d43d234f6cd4b7dc40535b25f5e8d8",
   "financial_evidence_sha256": "9855f1a94da61423bfd6e9f535d6774cc06a4a685ca448675c055ab171f7020e",
-  "reviewed_at": null,
-  "generated_at": "2026-12-04T21:55:37.004234+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-04T22:01:58+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "SEC 8-K添付で通期売上レンジ上限が21.5億ドルから20.0億ドルへ下方修正。前回の20億ドル超の上限と照合。",
+      "checked_at": "2026-12-04T22:01:58+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2048519/000117184326007367/exh_991.htm",
+      "evidence_sha256": "52eb2a5d77d17663833b401db1502eea252cc3d7e854e1e94865ccfb2c47ed65",
+      "published_at": "2026-11-12T12:00:18.000Z",
+      "excerpt": "Net Sales of $1.95b to $2.00b (formerly $1.95b to $2.15b)"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+      "checked_at": "2026-12-04T22:01:58+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "10-Qで内部統制の重大な弱点のため統制が有効ではないと記載。売上下方修正とは別の不通過根拠。",
+      "checked_at": "2026-12-04T22:01:58+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2048519/000162828026073083/aebi-20260930.htm",
+      "evidence_sha256": "61d383c6d4821e7a243c9771983a48f5718c84ad680345df36c8569ba8c290b4",
+      "published_at": "2026-11-12T12:00:20.000Z",
+      "excerpt": "disclosure controls and procedures were not effective due to the material weaknesses"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "先行項目の保留・不通過があり、当該項目は未承認。",
+      "checked_at": "2026-12-04T22:01:58+09:00"
     }
   }
 }
