@@ -156,6 +156,7 @@ class RollingTests(unittest.TestCase):
         at, wake = recovery_slot(now, now, self.root)
         self.assertEqual(at, next_slot(now))
         self.assertEqual(wake, at - timedelta(minutes=25))
+        self.assertEqual(recovery_slot(now, now, self.root, review_completed=True), (at, now))
     def test_new_disclosure_and_missing_price_never_create_verified_entry(self):
         self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=20)
         result=reconcile(now,self.root,self.out,at=at,rolling=True,

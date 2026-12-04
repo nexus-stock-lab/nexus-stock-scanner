@@ -1,5 +1,6 @@
 """Wake the existing cycle after a saved plan, independently of cron delivery."""
 import json
+import os
 import subprocess
 import time
 from datetime import datetime, timedelta
@@ -12,7 +13,7 @@ RETRY_DELAY = timedelta(minutes=8)
 EARLY_WAKE = timedelta(minutes=25)
 
 
-def recovery_slot(now, upstream_started, root=Path('input')):
+def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed=False):
     day = now.astimezone(NY).date()
     slots = session_slots(day)
     if not slots or not (root/'research'/f'{day}.json').is_file():
@@ -36,6 +37,11 @@ def recovery_slot(now, upstream_started, root=Path('input')):
                     return at, at - EARLY_WAKE
                 return at, due if upstream_started < due else due + RETRY_DELAY
     has_review = any((root/'review_inbox'/day.isoformat()).glob('*.json'))
+    if has_review and review_completed:
+        for at in slots:
+            if now < at and not (plan_path(root, at).is_file() and
+                                 json.loads(plan_path(root, at).read_text()).get('plans')):
+                return at, now
     if had_plan or has_review:
         # A failed cycle can leave the next slot without a prepared plan. Wake
         # before that cutoff once, even if the cron event never arrives.
@@ -49,7 +55,8 @@ def recovery_slot(now, upstream_started, root=Path('input')):
 def main(started):
     upstream_started = datetime.fromisoformat(started.replace('Z', '+00:00'))
     now = datetime.now(JST)
-    target = recovery_slot(now, upstream_started)
+    target = recovery_slot(now, upstream_started,
+                           review_completed=os.getenv('GITHUB_EVENT_NAME') == 'workflow_run')
     if target is None:
         print('NO_PENDING_PLAN_IN_CURRENT_SESSION')
         return
