@@ -4,25 +4,50 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "649c744ad6a3121c696d54b93ff3e85df1d43d234f6cd4b7dc40535b25f5e8d8",
   "financial_evidence_sha256": "e3632f65dc53dfffacc40e819dd098b8bdefa42c6eacbfaa2bea4061c706a436",
-  "reviewed_at": null,
-  "generated_at": "2026-12-04T21:56:42.856062+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-04T22:10:53+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "7/30と11/4のSEC公式の2026通期連結売上を比較すると72–74億ドルから77.5–78.5億ドルに上昇。LNA統合を含むため既存事業単体の改善とは区別し、既存需要軟調とコスト上昇を認識。",
+      "checked_at": "2026-12-04T22:10:53+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "Revenues $ 7,750 $ 7,800 $ 7,850"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "事実：11/18〜20の終値 518.52→500.74ドル、20日 -1.19%、同日のVMC -1.21%、CRH -2.75%、S&P500 -3.70%。11/4決算当日は+2.35%。推論：同業と市場の同時安は寄与要因として合理的。既存事業の需要軟化と買収・コストリスクは別途残る。https://www.financecharts.com/stocks/MLM/summary/price https://stockanalysis.com/stocks/crh/history/",
+      "checked_at": "2026-12-04T22:10:53+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "partially offset by softer heritage demand and inflationary cost pressures"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "10-Qの開示統制有効、公式Q3と条件を照合。LNA統合に伴う負債・負担とFitch見通しネガティブをリスクに残す。会社報告では稼働継続、今回の下落期間に重大な事業毀損を示す開示を確認できない。",
+      "checked_at": "2026-12-04T22:10:53+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+      "evidence_sha256": "f1eb394fb24b0df17ada722e742b3122408a599aacdcbdd0a45b2d7d3e907130",
+      "published_at": "2026-11-04T21:30:59.000Z",
+      "excerpt": "disclosure controls and procedures were effective as of September 30, 2026"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "11/4の正式発表から12/4まで30暦日。発行体のプレスとイベント一覧で次の正式発表日未公表を照合。",
+      "checked_at": "2026-12-04T22:10:53+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04",
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "evidence_sha256": "be6aeba4c78faa7d21d804ed5d782a76bfe0e356f1daa94388b4bf9a60e7c8db",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "November 4, 2026"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-05T05:45:00+09:00"
 }
