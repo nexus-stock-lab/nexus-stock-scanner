@@ -35,7 +35,8 @@ def recovery_slot(now, upstream_started, root=Path('input')):
                 if due - now > timedelta(hours=5, minutes=30):
                     return at, at - EARLY_WAKE
                 return at, due if upstream_started < due else due + RETRY_DELAY
-    if had_plan:
+    has_review = any((root/'review_inbox'/day.isoformat()).glob('*.json'))
+    if had_plan or has_review:
         # A failed cycle can leave the next slot without a prepared plan. Wake
         # before that cutoff once, even if the cron event never arrives.
         for at in slots:

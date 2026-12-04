@@ -16,7 +16,7 @@ KNOWN = set(' @ABCDEFGHIKLMNOPQRTUVWXYZ45679')
 
 
 class NoEligibleTrade(ValueError):
-    """Complete SIP history had no trade eligible under the existing policy."""
+    """Complete trade history had no trade eligible under the existing policy."""
 
 
 def entry_reference_price(quote, symbol, at, now):
@@ -48,8 +48,9 @@ def history_candidate(result, retrieved_at, evidence_uri):
     An independently validated provider must attest provider_verified separately.
     Unknown conditions or conflicting simultaneous prints block selection.
     """
-    if result.get('status')!='HISTORY_RECEIVED' or result.get('complete_pagination') is not True or result.get('feed')!='sip':
-        raise ValueError('complete SIP history required')
+    feed = result.get('feed')
+    if result.get('status')!='HISTORY_RECEIVED' or result.get('complete_pagination') is not True or feed not in ('sip', 'iex'):
+        raise ValueError('complete supported trade history required')
     at=decision(result['decision_time_jst']); cutoff=timestamp_ns(at.isoformat())
     if timestamp_ns(retrieved_at)<cutoff+16*60*NANO:
         raise ValueError('verification too early')
@@ -65,6 +66,8 @@ def history_candidate(result, retrieved_at, evidence_uri):
         raise ValueError('unfinished history page')
     previous=None
     for row in rows:
+        if feed == 'iex' and row.get('x') != 'V':
+            raise ValueError('IEX history has a non-IEX exchange code')
         stamp=timestamp_ns(row['t']); price=float(row['p'])
         if not 0<=cutoff-stamp<=60*NANO or not math.isfinite(price) or price<=0 or isinstance(row['p'],bool):
             raise ValueError('invalid history trade')
@@ -99,7 +102,7 @@ def history_candidate(result, retrieved_at, evidence_uri):
     row=latest_rows[0]
     return dict(symbol=result['symbol'],kind='trade',entry_policy=POLICY,
                 decision_time_jst=at.isoformat(),market_time=row['t'],retrieved_at=retrieved_at,
-                price=float(row['p']),source='Alpaca historical SIP',evidence_uri=evidence_uri,
+                price=float(row['p']),source='Alpaca historical '+feed.upper(),evidence_uri=evidence_uri,
                 history_complete=True,sale_conditions_verified=True,latest_valid_trade_verified=True,
                 provider_verified=False,trade_id=row['i'],exchange=row['x'],tape=row['z'],conditions=row['c'],
                 update_state=row.get('u'),

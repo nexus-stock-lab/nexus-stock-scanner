@@ -401,7 +401,7 @@ def run(now=None,root=Path('input'),out=Path('output')):
                            'Vendor corrections or corporate-action notices may arrive after retrieval',
                            'Quotes and results are hypothetical references; no execution or fee/slippage model'],
             'entry_price_policy':POLICY,
-            'price_status':'Authenticated SIP history acquisition confirmed. Cancellation/update filtering implemented. Verified production provider adapter available; official plan evidence required. No fallback fills.'}
+            'price_status':'Verified SIP or IEX historical trades require official plan evidence and validated sale/update conditions.'}
     (out/'trade_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'dividend_report.json').write_text(json.dumps(report['declared_dividends'],ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'trade_log.csv').write_text(buf.getvalue(),encoding='utf-8-sig')

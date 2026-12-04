@@ -5,14 +5,15 @@ import io
 import json
 import unittest
 from datetime import date,timedelta,timezone
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 from entry_schedule import session_slots,next_slot,session_date,plan_path
 from rolling_runner import cycle,prepare_next
 from cycle_recovery import recovery_slot
 from entry_schedule import SIP_DELAY, receipt_path
-from daily_runner import prepare_plans,reconcile
+from daily_runner import prepare_plans,reconcile,recover_missing_research
+from market_provider import probe_entry_history
 from approve_review import approve
 from review_intake import load_confirmed_review
 from paper_engine import digest,run,register
@@ -33,6 +34,23 @@ class ScheduleTests(unittest.TestCase):
     def test_next_slot_never_selects_a_known_past_price(self):
         self.assertEqual(next_slot(AT),AT+timedelta(hours=1))
         self.assertGreater(next_slot(session_slots(date(2026,10,23))[-1]),AT+timedelta(days=2))
+
+    def test_cycle_recovers_missing_current_research_with_existing_scans(self):
+        from tempfile import TemporaryDirectory
+        now = AT - timedelta(hours=2)
+        with TemporaryDirectory() as directory:
+            research = Path(directory) / f'{session_date(now)}.json'
+            with patch('review_workflow.current_research_path', return_value=research), \
+                    patch('daily_runner.subprocess.run') as command, \
+                    patch('daily_runner.freeze_research', return_value={'decision_time_jst': AT.isoformat()}) as freeze, \
+                    patch('review_workflow.connected_run') as collect:
+                recover_missing_research(now, clock=lambda:now)
+                self.assertEqual([call.args[0][-1] for call in command.call_args_list], ['scanner.py', 'review.py'])
+                freeze.assert_called_once_with(now, collect_official=True)
+                self.assertFalse(collect.call_args.kwargs['allow_automated'])
+                research.touch()
+                recover_missing_research(now, clock=lambda:now)
+                self.assertEqual(command.call_count, 2)
 
 
 class RollingTests(unittest.TestCase):
@@ -111,6 +129,33 @@ class RollingTests(unittest.TestCase):
         ledger,audit=register(closed,[later],[],now+timedelta(hours=1))
         self.assertEqual(len(ledger),1)
         self.assertIn('already registered',audit[0]['reason'])
+
+    def test_paid_sip_unavailable_uses_iex_in_same_window_and_registers_through_engine(self):
+        self.approve()
+        at = AT + timedelta(hours=1)
+        self.plan(at)
+        now = at + SIP_DELAY
+        row = dict(t=(at-timedelta(seconds=1)).astimezone(timezone.utc).isoformat(), p=100,
+                   c=['@'], z='C', i=1, x='V')
+        evidence = {**history([row]), 'decision_time_jst':at.isoformat(), 'feed':'iex'}
+        upstream = Mock(side_effect=[{'status':'HTTP_ERROR','http_status':403}, evidence])
+        result = reconcile(now, self.root, self.out, at=at, rolling=True,
+            fetch_probe=lambda *args:probe_entry_history(*args, fetch_history=upstream), clock=lambda:now,
+            fetch_corporate=lambda *args:{'clear':True},
+            disclosure_fetcher=lambda *args:{'status':'NO_NEW_SEC_FILINGS_OBSERVED'})
+        self.assertEqual(upstream.call_args.kwargs, {'feed':'iex'})
+        self.assertEqual(result['prices'][0]['source'], 'Alpaca historical IEX')
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(now,root=self.root,out=self.out)
+        rows = list(csv.DictReader((self.root/'trades.csv').read_text().splitlines()))
+        self.assertEqual([(r['symbol'],r['quote_source']) for r in rows], [('TEST','Alpaca historical IEX')])
+
+    def test_new_validated_review_wakes_cycle_when_no_plan_has_ever_been_created(self):
+        self.approve()
+        now = AT - timedelta(hours=2)
+        at, wake = recovery_slot(now, now, self.root)
+        self.assertEqual(at, next_slot(now))
+        self.assertEqual(wake, at - timedelta(minutes=25))
     def test_new_disclosure_and_missing_price_never_create_verified_entry(self):
         self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=20)
         result=reconcile(now,self.root,self.out,at=at,rolling=True,

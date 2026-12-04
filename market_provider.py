@@ -6,8 +6,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 from zoneinfo import ZoneInfo
 
-from historical_probe import SYMBOL, timestamp_ns
-from price_policy import ELIGIBLE, KNOWN, history_candidate
+from historical_probe import SYMBOL, probe, timestamp_ns
+from price_policy import ELIGIBLE, KNOWN, NoEligibleTrade, history_candidate
 from market_calendar import session_at
 
 NANO = 1_000_000_000
@@ -57,9 +57,32 @@ def verified_reference(result, retrieved_at, evidence_uri):
     if not session_at(at)['open']:
         raise ValueError('decision outside regular trading session')
     quote.update(provider_verified=True,
-                 provider_validation='Alpaca historical SIP; complete pagination; sale/update conditions; XNYS regular session',
+                 provider_validation=quote['source']+'; complete pagination; sale/update conditions; XNYS regular session',
                  warning='Paper reference as observed at retrieval; later vendor revisions may differ.')
     return quote
+
+
+def probe_entry_history(symbol, at, now, key, secret, fetch_history=probe):
+    """Use verified SIP first, then independently check the same window on IEX."""
+    primary = fetch_history(symbol, at, now, key, secret)
+    if primary['status'] == 'MISSING_CREDENTIALS':
+        return primary
+    if primary['status'] == 'HISTORY_RECEIVED':
+        try:
+            history_candidate(primary, now.isoformat(), 'archived after probe')
+        except (ValueError, KeyError, TypeError):
+            pass
+        else:
+            return primary
+    alternative = fetch_history(symbol, at, now, key, secret, feed='iex')
+    if alternative['status'] == 'HISTORY_RECEIVED':
+        try:
+            history_candidate(alternative, now.isoformat(), 'archived after probe')
+        except (NoEligibleTrade, ValueError, KeyError, TypeError):
+            pass
+        else:
+            return {**alternative, 'primary': primary}
+    return {**primary, 'alternative': alternative}
 
 
 def corporate_state(symbol, entry, end, key, secret, fetch=get_json):

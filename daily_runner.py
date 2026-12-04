@@ -6,16 +6,18 @@ import argparse
 import csv
 import json
 import os
+import subprocess
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from historical_probe import probe, timestamp_ns
+from historical_probe import timestamp_ns
 from market_calendar import JST, latest_due_decision, next_decision, session_at
 from paper_engine import digest, run, settle, instant, validate_ledger, scenario_replay_request
 from price_policy import history_candidate
 from strategy_rules import VERSION, build_plan, technical_levels
 from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
-from market_provider import verified_reference, corporate_state, collect_interval, normalized_stream
+from market_provider import verified_reference, probe_entry_history, corporate_state, collect_interval, normalized_stream
 from price_policy import NoEligibleTrade
 from review_intake import load_confirmed_review
 from disclosure_guard import fetch_disclosures
@@ -96,8 +98,11 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
             for row in monitored:
                 try:
                     collected=datetime.now(JST)
-                    if collected>at:
-                        raise ValueError('official data collection missed decision')
+                    if collected >= at:
+                        upcoming = next_slot(collected)
+                        if session_date(upcoming) != date:
+                            raise ValueError('official data collection missed session')
+                        at = upcoming
                     value['financials'][row['symbol']]=collect_financials(row['symbol'],at,collected,root,ticker_map=mapping)
                 except Exception as exc:
                     audit = {'symbol':row['symbol'],'status':'UNVERIFIED','reason':type(exc).__name__}
@@ -110,9 +115,12 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
         write_json(out/'issuer_ir_status.json',{'mode':'IR_RESEARCH_ONLY','may_register':False,
                    'results':list(value['issuer_ir'].values())})
         update_scenarios(value['financials'],datetime.now(JST),root)
-    value['prepared_at']=datetime.now(JST).isoformat() if collect_official else now.isoformat()
-    if timestamp_ns(value['prepared_at'])>timestamp_ns(at.isoformat()):
-        raise ValueError('preparation missed decision; no retrospective research snapshot')
+    completed = datetime.now(JST) if collect_official else now
+    at = next_slot(completed)
+    if session_date(at) != date:
+        raise ValueError('preparation missed session; no retrospective research snapshot')
+    value['decision_time_jst'] = at.isoformat()
+    value['prepared_at'] = completed.isoformat()
     value['snapshot_sha256']=digest({k:v for k,v in value.items() if k!='snapshot_sha256'})
     write_json(path, value)
     return value
@@ -198,7 +206,7 @@ def scheduled_finalize(now, root=Path('input'), out=Path('output')):
     return prepare_plans(now,root,out)
 
 
-def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe, calendar=session_at, clock=None, fetch_corporate=corporate_state, disclosure_fetcher=fetch_disclosures,at=None,rolling=False):
+def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_entry_history, calendar=session_at, clock=None, fetch_corporate=corporate_state, disclosure_fetcher=fetch_disclosures,at=None,rolling=False):
     from entry_schedule import session_date,plan_path
     at = at or latest_due_decision(now)
     out.mkdir(exist_ok=True, parents=True)
@@ -286,6 +294,7 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe, ca
                         quote['corporate_evidence_uri']=str(ca_path)
                         quotes.append(quote)
                     item.update(status='REFERENCE_OBSERVED', price=quote['price'], market_time=quote['market_time'],
+                                source=quote['source'], retrieved_at=quote['retrieved_at'],
                                 reference_age_seconds=quote['reference_age_seconds'],
                                 provider_verified=True, reason='Reference price verified; entry still requires approved evidence-bearing plan')
                 except NoEligibleTrade as exc:
@@ -614,6 +623,23 @@ def phone_summary(out=Path('output')):
     (out/'summary.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
 
+def recover_missing_research(now, *, clock=None):
+    """Reuse the normal scan on the current NY session when prepare was missed."""
+    from entry_schedule import next_slot, session_date
+    from review_workflow import current_research_path, connected_run
+    if session_date(next_slot(now)) != session_date(now) or current_research_path(now).is_file():
+        return
+    clock = clock or (lambda: datetime.now(JST))
+    for step in ('scanner.py', 'review.py'):
+        subprocess.run([sys.executable, step], check=True, timeout=1800)
+    observed = clock()
+    if session_date(next_slot(observed)) != session_date(now):
+        return
+    research = freeze_research(observed, collect_official=True)
+    path = Path('input/research') / (session_date(datetime.fromisoformat(research['decision_time_jst'])) + '.json')
+    connected_run(path, clock(), collect=True, promote=True, allow_automated=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase', choices=('prepare','finalize','reconcile','track','cycle'))
@@ -628,7 +654,7 @@ def main():
         from review_workflow import connected_run
         from entry_schedule import session_date
         connected_run(Path('input/research')/(session_date(datetime.fromisoformat(research['decision_time_jst']))+'.json'),
-                      datetime.now(JST), collect=True, promote=True)
+                      datetime.now(JST), collect=True, promote=True, allow_automated=False)
         from gemini_review import shadow_reviews
         shadow_reviews(research,datetime.now(JST),Path('input'),Path('output'),
                        enabled=os.getenv('NEXUS_GEMINI_SHADOW_ENABLED')=='true')
@@ -636,14 +662,19 @@ def main():
         prepare_next(datetime.now(JST),clock=lambda:datetime.now(JST))
     elif args.phase=='cycle':
         from review_workflow import connected_run, current_research_path
-        current=current_research_path(now)
-        if current.exists() and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
+        try:
+            recover_missing_research(now)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            print(json.dumps({'status':'RESEARCH_PREPARATION_RETRY_REQUIRED','reason':str(exc)}))
+        observed = datetime.now(JST)
+        current = current_research_path(observed)
+        if current.exists():
             try:
-                connected_run(current,now,collect=False,promote=True)
+                connected_run(current,observed,collect=False,promote=True,allow_automated=False)
             except (ValueError, OSError) as exc:
                 print(json.dumps({'status':'AUTOMATED_REVIEW_RETRY_REQUIRED','reason':type(exc).__name__}))
         from rolling_runner import cycle
-        result=cycle(now,clock=lambda:datetime.now(JST))
+        result=cycle(datetime.now(JST),clock=lambda:datetime.now(JST))
         from issuer_ir import recheck_issuer_sources
         next_plan=result['next_preparation']
         if next_plan.get('plans'):

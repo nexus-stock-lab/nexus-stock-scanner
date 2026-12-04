@@ -69,10 +69,13 @@ def fetch_page(symbol, params, key, secret):
         return json.load(response)
 
 
-def probe(symbol, at, now, key, secret, window_seconds=60, max_pages=10, fetch=fetch_page):
+def probe(symbol, at, now, key, secret, window_seconds=60, max_pages=10, fetch=fetch_page, *, feed='sip'):
     if not SYMBOL.fullmatch(symbol):
         raise ValueError('invalid canonical symbol')
     params = request_params(at,now,window_seconds)
+    if feed not in ('sip', 'iex'):
+        raise ValueError('unsupported stock trade feed')
+    params['feed'] = feed
     if not key or not secret:
         return {'status':'MISSING_CREDENTIALS','paper_fill_created':False,'pages':[]}
     if not isinstance(max_pages,int) or not 1 <= max_pages <= 20:
@@ -104,7 +107,7 @@ def probe(symbol, at, now, key, secret, window_seconds=60, max_pages=10, fetch=f
             if not token:
                 return dict(status='HISTORY_RECEIVED' if records else 'NO_TRADES',symbol=symbol,
                             decision_time_jst=at.isoformat(),window_seconds=window_seconds,
-                            feed='sip',complete_pagination=True,records=len(records),pages=pages,
+                            feed=feed,complete_pagination=True,records=len(records),pages=pages,
                             latest_market_time=records[0]['t'] if records else None,
                             paper_fill_created=False,
                             warning='Diagnostic only. Sale conditions, cancellations, corrections and as-of fill policy are not validated.')

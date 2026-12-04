@@ -392,7 +392,8 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
 
 
 def connected_run(research_path, now, root=Path('input'), out=Path('output'),
-                  *, collect=False, promote=True, clock=None, reuse_research=False, **collectors):
+                  *, collect=False, promote=True, clock=None, reuse_research=False,
+                  allow_automated=True, **collectors):
     """Review-only entry point; no prices, plan construction, fills or ledger writes."""
     research = read(Path(research_path))
     target_day=current_research_path(now,root).stem
@@ -405,7 +406,7 @@ def connected_run(research_path, now, root=Path('input'), out=Path('output'),
     # An assessment push runs the existing direct intake without waiting for Gemini.
     direct_intake = (os.getenv('GITHUB_EVENT_NAME') == 'push'
                      and os.getenv('GITHUB_WORKFLOW') == 'NEXUS Official Source Review')
-    if not reference_only and not direct_intake and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
+    if allow_automated and not reference_only and not direct_intake and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
         from automated_review import run as automated_run
         if queue is None:
             saved_queue=Path(root)/'review_tasks'/(research_day+'.json')
