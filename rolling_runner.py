@@ -1,7 +1,7 @@
 """Prospective hourly paper entry; no broker orders or retrospective plans."""
 import json
 from pathlib import Path
-from entry_schedule import NY,SIP_DELAY,next_slot,session_date,session_slots,plan_path,receipt_path
+from entry_schedule import NY,SIP_DELAY,registration_expires,next_slot,session_date,session_slots,plan_path,receipt_path
 from daily_runner import prepare_plans,reconcile,write_json
 from paper_engine import run,digest
 
@@ -42,7 +42,12 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                     or receipt.get('plan_sha256')!=digest(frozen)):
                 raise ValueError('checkpoint receipt or reconciled plan changed')
             continue
-        report=reconcile_fn(now,root,out,at=at,rolling=True,clock=clock)
+        observed = clock() if clock else now
+        if observed >= registration_expires(at):
+            report = {'status':'REGISTRATION_WINDOW_EXPIRED', 'decision_time_jst':at.isoformat(),
+                      'registered':0, 'prices':[]}
+        else:
+            report=reconcile_fn(observed,root,out,at=at,rolling=True,clock=clock)
         results.append(report)
         if report.get('status')=='VERIFIED_INPUT_READY':
             outcome=run_fn(clock() if clock else now,root=root,out=out)
@@ -53,7 +58,10 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                 report['registered']=sum(row['status']=='REGISTERED' for row in report['entry_audit'])
         retry_disclosures=any(item.get('status')=='BLOCKED_DISCLOSURE_ACQUISITION'
                               for item in report.get('disclosure_checks',[]))
-        complete=not retry_disclosures and (report.get('status')=='NO_VERIFIED_PLANS' or
+        stale_reference = any(row.get('reason') == 'market price exceeds approved 20-minute delay or is in the future'
+                              for row in report.get('entry_audit', []))
+        complete=not retry_disclosures and not stale_reference and (report.get('status') in (
+                  'NO_VERIFIED_PLANS', 'REGISTRATION_WINDOW_EXPIRED') or
                   (report.get('status')=='VERIFIED_INPUT_READY' and
                    all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE')
                        for p in report.get('prices',[]))))

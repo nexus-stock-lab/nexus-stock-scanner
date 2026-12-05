@@ -4,7 +4,7 @@ from datetime import timedelta
 from paper_engine import CHECKS, instant, register, settle, statistics, merge_unique, validate_ledger
 
 AT='2026-10-23T23:45:00+09:00'
-NOW=instant(AT)+timedelta(days=1)
+NOW=instant(AT)+timedelta(minutes=20)
 
 
 def fixture(symbol='TEST'):

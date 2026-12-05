@@ -14,10 +14,11 @@ from pathlib import Path
 from historical_probe import timestamp_ns
 from market_calendar import JST, latest_due_decision, next_decision, session_at
 from paper_engine import digest, run, settle, instant, validate_ledger, scenario_replay_request
+from public_price import public_reference
 from price_policy import history_candidate
 from strategy_rules import VERSION, build_plan, technical_levels
 from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
-from market_provider import verified_reference, probe_entry_history, corporate_state, collect_interval, normalized_stream
+from market_provider import verified_reference, probe_entry_price, corporate_state, collect_interval, normalized_stream
 from price_policy import NoEligibleTrade
 from review_intake import load_confirmed_review
 from disclosure_guard import fetch_disclosures
@@ -206,7 +207,7 @@ def scheduled_finalize(now, root=Path('input'), out=Path('output')):
     return prepare_plans(now,root,out)
 
 
-def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_entry_history, calendar=session_at, clock=None, fetch_corporate=corporate_state, disclosure_fetcher=fetch_disclosures,at=None,rolling=False):
+def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_entry_price, calendar=session_at, clock=None, fetch_corporate=corporate_state, disclosure_fetcher=fetch_disclosures,at=None,rolling=False):
     from entry_schedule import session_date,plan_path
     at = at or latest_due_decision(now)
     out.mkdir(exist_ok=True, parents=True)
@@ -278,9 +279,10 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_ent
             raw = root/'market_evidence'/f'{digest(result)}.json'
             write_json(raw, result)
             item = {'symbol': symbol, 'status': result['status'], 'evidence_uri': str(raw)}
-            if result['status'] == 'HISTORY_RECEIVED':
+            if result['status'] in ('HISTORY_RECEIVED', 'PUBLIC_PRICE_RECEIVED'):
                 try:
-                    quote = verified_reference(result, result['retrieved_at'], str(raw))
+                    normalize = public_reference if result['status'] == 'PUBLIC_PRICE_RECEIVED' else verified_reference
+                    quote = normalize(result, result['retrieved_at'], str(raw))
                     if symbol in approved:
                         ca=fetch_corporate(symbol,at,at,os.getenv('ALPACA_DATA_KEY',''),os.getenv('ALPACA_DATA_SECRET',''))
                         ca_path=root/'market_evidence'/f'{digest(ca)}.json'
@@ -559,7 +561,7 @@ def phone_summary(out=Path('output')):
     lines = ['# NEXUS 仮想30トレード', '',
              f"登録 **{total['registered']}/30**・保有 {total['open']}・決済 {total['closed']}", '',
              '**仮想検証のみ。公式根拠・価格の確認がそろった計画だけを登録します。**', '',
-             '通常取引中の米国時間9:45〜15:45に1時間ごと判定。事前計画と直前60秒以内の有効取引を、判定から16分以降に照合します。', '',
+             '通常取引中の米国時間9:45〜15:45に1時間ごと判定。事前計画とSIP・IEXの履歴を照合し、取得できない場合は当日の通常取引価格を確認します。価格の遅延は最大20分です。', '',
              'Alpaca SIP認証付き取得は2026-10-27にAAPLで成功。取消・訂正前の取引は除外します。', '',
              f"今回の状態: `{daily.get('status', 'RESEARCH_PREPARED')}`", '',
              '承認済み: 売上前年同期比プラス＋営業利益黒字/改善、決算前3営業日回避、20営業日安値ストップ、60営業日高値目標。公式見通し・下落理由が不明なら保留。', '',

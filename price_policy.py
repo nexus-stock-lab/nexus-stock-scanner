@@ -19,6 +19,12 @@ class NoEligibleTrade(ValueError):
     """Complete trade history had no trade eligible under the existing policy."""
 
 
+def require_fresh_market_price(market_time, observed):
+    age = timestamp_ns(observed.isoformat()) - timestamp_ns(market_time)
+    if not 0 <= age <= 20 * 60 * NANO:
+        raise ValueError('market price exceeds approved 20-minute delay or is in the future')
+
+
 def entry_reference_price(quote, symbol, at, now):
     if quote.get('symbol') != symbol or quote.get('kind') != 'trade' or quote.get('entry_policy') != POLICY:
         raise ValueError('approved as-of trade policy required')

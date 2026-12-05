@@ -110,7 +110,7 @@ class RollingTests(unittest.TestCase):
         self.f.path.write_text(json.dumps(packet))
         self.assertEqual(self.plan(AT+timedelta(hours=1))['plans'],[])
     def test_hourly_entry_uses_verified_slot_price_after_midnight(self):
-        self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=20)
+        self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=19)
         row=dict(t=(at-timedelta(seconds=1)).astimezone(timezone.utc).isoformat(),p=100,c=['@'],z='C',i=1,x='V')
         evidence=history([row]);evidence['decision_time_jst']=at.isoformat()
         result=reconcile(now,self.root,self.out,at=at,rolling=True,fetch_probe=lambda *a:evidence,
@@ -150,6 +150,36 @@ class RollingTests(unittest.TestCase):
         rows = list(csv.DictReader((self.root/'trades.csv').read_text().splitlines()))
         self.assertEqual([(r['symbol'],r['quote_source']) for r in rows], [('TEST','Alpaca historical IEX')])
 
+    def test_public_price_registers_at_observation_and_round_trips(self):
+        from public_price import BASE
+        import requests
+        self.approve()
+        at = AT + timedelta(hours=1)
+        self.plan(at)
+        now = at + timedelta(minutes=27)
+        meta = {'symbol':'TEST', 'currency':'USD', 'regularMarketPrice':100,
+                'regularMarketTime':int((now-timedelta(minutes=20)).timestamp())}
+        response = Mock(status_code=200)
+        response.json.return_value = {'chart':{'error':None, 'result':[{'meta':meta}]}}
+        with patch('market_provider.probe_entry_history', return_value={'status':'NO_TRADES'}), \
+                patch.object(requests.sessions.Session, 'request', return_value=response):
+            result = reconcile(now, self.root, self.out, at=at, rolling=True, clock=lambda:now,
+                fetch_corporate=lambda *a:{'clear':True},
+                disclosure_fetcher=lambda *a:{'status':'NO_NEW_SEC_FILINGS_OBSERVED'})
+        self.assertEqual(result['prices'][0]['source'], BASE + 'TEST')
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(now, root=self.root, out=self.out)
+            run(now+timedelta(days=1), root=self.root, out=self.out)
+        rows = list(csv.DictReader((self.root/'trades.csv').read_text().splitlines()))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['entry_time_jst'], now.isoformat())
+        self.assertEqual(rows[0]['tracked_through_jst'], now.isoformat())
+        incoming = json.loads((self.out/'verified_evidence.json').read_text())
+        for late in (now+timedelta(microseconds=1), at+timedelta(hours=2)):
+            rows, audit = register([], incoming['plans'], incoming['quotes'], late)
+            self.assertFalse(rows)
+            self.assertEqual(audit[0]['status'], 'BLOCKED')
+
     def test_new_validated_review_wakes_cycle_when_no_plan_has_ever_been_created(self):
         self.approve()
         now = AT - timedelta(hours=2)
@@ -180,7 +210,7 @@ class RollingTests(unittest.TestCase):
         self.assertEqual(list(csv.DictReader((self.root/'trades.csv').read_text().splitlines())),[])
     def test_missing_plan_is_not_backfilled_and_completed_slot_is_not_requeried(self):
         self.approve();self.plan(AT)
-        now=AT+timedelta(hours=1,minutes=20)
+        now=AT+timedelta(hours=1,minutes=10)
         reconcile_mock=Mock(return_value={'status':'NO_VERIFIED_PLANS'})
         prepare_mock=Mock(return_value={'status':'fixture'})
         cycle(now,self.root,self.out,reconcile_fn=reconcile_mock,prepare_fn=prepare_mock)

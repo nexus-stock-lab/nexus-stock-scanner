@@ -88,3 +88,25 @@ class UpdateStateTests(unittest.TestCase):
     def test_only_canceled_prints_cannot_supply_a_price(self):
         row=dict(t='2026-10-23T14:45:00Z',p=101,c=['@'],z='C',i=3,x='V',u='canceled')
         with self.assertRaises(ValueError): self.candidate([row])
+
+
+class PublicPriceTests(unittest.TestCase):
+    def test_mismatched_stale_future_and_extended_prices_are_rejected(self):
+        from public_price import BASE, public_reference
+        meta = {'symbol':'TEST', 'currency':'USD', 'regularMarketPrice':100,
+                'regularMarketTime':int(NOW.timestamp())}
+        raw = {'symbol':'TEST', 'source':BASE+'TEST', 'decision_time_jst':AT.isoformat()}
+        for changes in (
+            {'symbol':'OTHER'}, {'currency':'CAD'}, {'regularMarketPrice':float('nan')},
+            {'regularMarketTime':int((NOW-timedelta(minutes=20, seconds=1)).timestamp())},
+            {'regularMarketTime':int((NOW+timedelta(seconds=1)).timestamp())},
+            {'regularMarketTime':int((NOW-timedelta(days=1)).timestamp())},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                public_reference({**raw, 'meta':{**meta, **changes}}, NOW.isoformat(), 'fixture://raw')
+        morning = decision('2026-10-23T22:45:00+09:00')
+        premarket = morning-timedelta(minutes=16)
+        with self.assertRaisesRegex(ValueError, 'outside decision regular session'):
+            public_reference({**raw, 'decision_time_jst':morning.isoformat(),
+                              'meta':{**meta, 'regularMarketTime':int(premarket.timestamp())}},
+                             morning.isoformat(), 'fixture://raw')

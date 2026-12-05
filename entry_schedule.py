@@ -8,6 +8,10 @@ JST=ZoneInfo('Asia/Tokyo')
 SIP_DELAY=timedelta(minutes=16)
 
 
+def registration_expires(at):
+    return at + SIP_DELAY + timedelta(hours=1)
+
+
 def session_date(at):
     return at.astimezone(NY).date().isoformat()
 

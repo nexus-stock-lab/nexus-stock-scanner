@@ -7,7 +7,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 from zoneinfo import ZoneInfo
 
 from historical_probe import SYMBOL, probe, timestamp_ns
-from price_policy import ELIGIBLE, KNOWN, NoEligibleTrade, history_candidate
+from price_policy import ELIGIBLE, KNOWN, NoEligibleTrade, history_candidate, require_fresh_market_price
 from market_calendar import session_at
 
 NANO = 1_000_000_000
@@ -83,6 +83,23 @@ def probe_entry_history(symbol, at, now, key, secret, fetch_history=probe):
         else:
             return {**alternative, 'primary': primary}
     return {**primary, 'alternative': alternative}
+
+
+def probe_entry_price(symbol, at, now, key, secret):
+    from public_price import fetch_public_price
+    try:
+        history = probe_entry_history(symbol, at, now, key, secret)
+        if history['status'] == 'HISTORY_RECEIVED':
+            candidate = history_candidate(history, now.isoformat(), 'pending archive')
+            require_fresh_market_price(candidate['market_time'], datetime.now(timezone.utc))
+            return history
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        history = {'status':'HISTORY_UNAVAILABLE', 'reason':str(exc)}
+    try:
+        public = fetch_public_price(symbol, at)
+        return {**public, 'historical_probe':history}
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        return {'status':'PRICE_ACQUISITION_RETRY', 'reason':str(exc), 'historical_probe':history}
 
 
 def corporate_state(symbol, entry, end, key, secret, fetch=get_json):

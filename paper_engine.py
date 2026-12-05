@@ -6,8 +6,10 @@ from itertools import groupby
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from price_policy import POLICY, entry_reference_price
-from historical_probe import timestamp_ns
+import public_price
+from entry_schedule import registration_expires
+from price_policy import POLICY, entry_reference_price, require_fresh_market_price
+from historical_probe import decision, timestamp_ns
 from strategy_rules import VERSION
 from corporate_actions import (validate_corporate_history,split_factor,split_replay_request,
                                declared_dividend_records,read_dividend_records,dividend_report)
@@ -96,7 +98,19 @@ def register(ledger, plans, quotes, now):
             if len(matched) != 1:
                 raise ValueError('one unambiguous verified as-of quote required')
             q = matched[0]
-            entry = entry_reference_price(q, symbol, at, now)
+            if now >= registration_expires(at):
+                raise ValueError('registration window expired')
+            require_fresh_market_price(q['market_time'], now)
+            public = q.get('entry_policy') == public_price.POLICY
+            entered = now if public else at
+            if public:
+                if (q.get('kind') != 'regular_market_price' or q.get('source') != public_price.BASE + symbol
+                        or not q.get('evidence_uri') or q.get('provider_verified') is not True):
+                    raise ValueError('verified public regular-market price required')
+                public_price.validate_times(at, q['market_time'], q['retrieved_at'], now)
+                entry = positive(q['price'])
+            else:
+                entry = entry_reference_price(q, symbol, at, now)
             stop, target = positive(plan['stop_price']), positive(plan['target_price'])
             if not stop < entry < target:
                 raise ValueError('stop < entry < target required')
@@ -104,14 +118,14 @@ def register(ledger, plans, quotes, now):
             if rr < 1.5:
                 raise ValueError('R:R below 1.5')
             result.append(dict(trade_id=trade_id, symbol=symbol, signal=plan['signal'],rules_version=plan['rules_version'],
-                               entry_time_jst=at.isoformat(), entry_price=entry,
+                               entry_time_jst=entered.isoformat(), entry_price=entry,
                                entry_market_time=q['market_time'], entry_verified_at=q['retrieved_at'],
-                               entry_price_policy=POLICY, registered_at_jst=now.isoformat(),
+                               entry_price_policy=q['entry_policy'], registered_at_jst=now.isoformat(),
                                quote_source=q['source'], stop_price=stop, target_price=target,
-                               rr_at_entry=rr, deadline_jst=(at + timedelta(days=90)).isoformat(),
+                               rr_at_entry=rr, deadline_jst=(entered + timedelta(days=90)).isoformat(),
                                status='OPEN', exit_time_jst='', exit_price='', exit_reason='',
                                return_pct='', r_multiple='', plan_sha256=digest(plan),
-                               entry_evidence_sha256=digest(q), tracked_through_jst=at.isoformat()))
+                               entry_evidence_sha256=digest(q), tracked_through_jst=entered.isoformat()))
             audit.append({'symbol': symbol, 'status': 'REGISTERED', 'trade_id': trade_id,
                           'decision_time_jst':at.isoformat(),'rr':rr})
         except (ValueError, KeyError, TypeError, OverflowError) as exc:
@@ -317,12 +331,19 @@ def validate_ledger(ledger, now):
         if trade.get('rules_version') not in (VERSION,LEGACY_VERSION,PREVIOUS_VERSION):
             raise ValueError('persisted strategy version mismatch')
         read_dividend_records(trade,now)
-        if trade.get('entry_price_policy') != POLICY:
-            raise ValueError('persisted entry needs approved policy metadata')
-        entry_reference_price(dict(symbol=symbol,kind='trade',entry_policy=POLICY,decision_time_jst=at.isoformat(),
-                                   market_time=trade['entry_market_time'],retrieved_at=trade['entry_verified_at'],
-                                   history_complete=True,sale_conditions_verified=True,latest_valid_trade_verified=True,
-                                   provider_verified=True,source=trade['quote_source'],evidence_uri=trade['entry_evidence_sha256'],price=entry),symbol,at,now)
+        if trade.get('entry_price_policy') == public_price.POLICY:
+            checkpoint = decision(tid.removeprefix(symbol + '-'))
+            if (tid != symbol + '-' + checkpoint.isoformat() or trade['quote_source'] != public_price.BASE + symbol
+                    or instant(trade['registered_at_jst']) != at or at >= registration_expires(checkpoint)):
+                raise ValueError('invalid persisted public registration')
+            public_price.validate_times(checkpoint, trade['entry_market_time'], trade['entry_verified_at'], at)
+        else:
+            if trade.get('entry_price_policy') != POLICY:
+                raise ValueError('persisted entry needs approved policy metadata')
+            entry_reference_price(dict(symbol=symbol,kind='trade',entry_policy=POLICY,decision_time_jst=at.isoformat(),
+                                       market_time=trade['entry_market_time'],retrieved_at=trade['entry_verified_at'],
+                                       history_complete=True,sale_conditions_verified=True,latest_valid_trade_verified=True,
+                                       provider_verified=True,source=trade['quote_source'],evidence_uri=trade['entry_evidence_sha256'],price=entry),symbol,at,now)
         if not instant(trade['entry_verified_at'])<=instant(trade['registered_at_jst'])<=now:
             raise ValueError('invalid persisted verification/registration timing')
         if trade['status'] == 'OPEN':
@@ -363,7 +384,7 @@ def run(now=None,root=Path('input'),out=Path('output')):
     # Merge evidence by hash; preserve the exact evidence used for every entry and exit.
     for key in ('plans','quotes'):
         archive[key] = merge_unique(archive[key], incoming[key])
-    ledger, entries = register(ledger, archive['plans'], archive['quotes'], now)
+    ledger, entries = register(ledger, merge_unique([], incoming['plans']), merge_unique([], incoming['quotes']), now)
     ledger, exits = settle(ledger, incoming['streams'], now)
     # The provider inspected every trade. Keep source ranges + full stream hash,
     # compact statistics and the exact selected exit print permanently in git.
@@ -400,14 +421,14 @@ def run(now=None,root=Path('input'),out=Path('output')):
                            'Ordinary cash dividends are declared entitlements only; unknown currency is not valued as USD; all dividends remain excluded from price returns and R',
                            'Vendor corrections or corporate-action notices may arrive after retrieval',
                            'Quotes and results are hypothetical references; no execution or fee/slippage model'],
-            'entry_price_policy':POLICY,
-            'price_status':'Verified SIP or IEX historical trades require official plan evidence and validated sale/update conditions.'}
+            'entry_price_policy':POLICY, 'entry_price_policies':[POLICY, public_price.POLICY],
+            'price_status':'Verified SIP/IEX history or a timestamped public regular-market price (maximum age 20 minutes).'}
     (out/'trade_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'dividend_report.json').write_text(json.dumps(report['declared_dividends'],ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'trade_log.csv').write_text(buf.getvalue(),encoding='utf-8-sig')
     s=report['statistics']['total']
     overdue=len(report['overdue_open_trades'])
-    (out/'summary.md').write_text(f"# NEXUS 仮想検証\n\n登録 {s['registered']}/30・保有 {s['open']}・決済 {s['closed']}・90日期限超過 {overdue}\n\n通常取引中の毎時45分を判定時刻とし、直前60秒以内の最終有効取引を16分以降に照合。SIP履歴の認証付き取得は確認済みです。\n\n業績・ニュースの根拠付き承認が必要です。\n",encoding='utf-8')
+    (out/'summary.md').write_text(f"# NEXUS 仮想検証\n\n登録 {s['registered']}/30・保有 {s['open']}・決済 {s['closed']}・90日期限超過 {overdue}\n\n通常取引中の毎時45分を判定時刻とし、SIP・IEXの有効取引、または当日の公開通常取引価格を照合します。登録時点で価格の遅延は最大20分です。\n\n業績・ニュースの根拠付き承認が必要です。\n",encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return report
 
