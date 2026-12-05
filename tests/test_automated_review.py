@@ -133,7 +133,7 @@ class AutomatedReviewTests(unittest.TestCase):
         plan=build_plan(row,bars,self.fixture.financials,review,AT,
                         (AT-timedelta(seconds=1)).isoformat(),'fixture://bars')
         quote=price_fixture()[1]
-        trades,audit=register([], [plan],[quote],AT+timedelta(hours=1))
+        trades,audit=register([], [plan],[quote],AT+timedelta(minutes=16))
         self.assertEqual(len(trades),1)
         self.assertFalse((self.root/'trades.csv').exists())
 

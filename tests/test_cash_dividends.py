@@ -22,7 +22,7 @@ def cash(ex='2026-10-26',rate='0.25',identifier=2):
 
 class DividendTests(unittest.TestCase):
     def setUp(self):
-        p,q=fixture();self.rows=register([], [p],[q],NOW)[0]
+        p,q=fixture();self.rows=register([], [p],[q],instant(q['retrieved_at']))[0]
     def proof(self,actions=None):
         return prepare_corporate_history(corporate(actions or [cash()]),'TEST',instant(AT),END,NOW,'fixture://corporate')
     def close(self,price=100,stamp='2026-10-26T14:45:00Z',proof=None):

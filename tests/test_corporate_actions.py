@@ -31,7 +31,7 @@ def corporate(actions,end=END,now=NOW):
 
 class SplitTests(unittest.TestCase):
     def setUp(self):
-        p,q=fixture();self.rows=register([], [p],[q],NOW)[0]
+        p,q=fixture();self.rows=register([], [p],[q],instant(q['retrieved_at']))[0]
     def proof(self,actions=None):
         return prepare_split_history(corporate(actions or [action()]),'TEST',instant(AT),END,NOW,'fixture://corporate')
     def stream(self,proof,events):

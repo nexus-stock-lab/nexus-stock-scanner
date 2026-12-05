@@ -6,7 +6,7 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from entry_schedule import JST, NY, SIP_DELAY, plan_path, receipt_path, session_date, session_slots
+from entry_schedule import JST, NY, SIP_DELAY, registration_expires, plan_path, receipt_path, session_date, session_slots
 from paper_engine import digest
 
 RETRY_DELAY = timedelta(minutes=8)
@@ -19,7 +19,7 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
     if not slots or not (root/'research'/f'{day}.json').is_file():
         return None
     targets = [at for at in slots if upstream_started < at + SIP_DELAY + RETRY_DELAY
-               and now < at + SIP_DELAY + timedelta(hours=1)
+               and now < registration_expires(at)
                and not receipt_path(root, at).exists()]
     pending_reviews = {p.stem for p in (root/'review_inbox'/day.isoformat()).glob('*.json')}
     next_prospective = next((at for at in slots if now < at), None)
@@ -78,7 +78,7 @@ def main(started):
         print('CHECKPOINT_ALREADY_RECONCILED')
         return
     now = datetime.now(JST)
-    expires = at if wake < at else due + timedelta(hours=1)
+    expires = at if wake < at else registration_expires(at)
     if session_date(now) != session_date(at) or now >= expires:
         print('CHECKPOINT_WAKE_EXPIRED')
         return
