@@ -107,11 +107,11 @@ def earnings_review(record, at):
         raise ValueError('unannounced next earnings needs explicit human confirmation')
     last=quoted_earnings_date({**record,'date':record.get('last_earnings_date')})
     age=(at.astimezone(NY).date()-date.fromisoformat(last)).days
-    if not 0<=age<=30:
-        raise ValueError('last announced results outside 30-calendar-day window')
+    if not 0<=age<=60:
+        raise ValueError('last announced results outside 60-calendar-day window')
     if date.fromisoformat(last)>datetime_from_publication(record['published_at']):
         raise ValueError('last results date is later than its evidence publication')
-    return {**result,'policy':'UNANNOUNCED_NEXT_DATE_LAST_RESULTS_30D',
+    return {**result,'policy':'UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D',
             'last_earnings_date':last,'elapsed_calendar_days':age,
             'next_earnings_date':None}
 
