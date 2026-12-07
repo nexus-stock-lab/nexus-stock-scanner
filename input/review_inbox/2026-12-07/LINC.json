@@ -1,0 +1,67 @@
+{
+  "symbol": "LINC",
+  "rules_version": "nexus_rules_20261105_v3",
+  "financial_evidence_sha256": "b84a773ebbfc8136cfe30700546f0380de1a0498b82f05c13db0c4c35904416e",
+  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+      "evidence_sha256": "38cf1e5aa78d95ff747efa65d3aea4be80b2616f3ea1b612549c84fe114febd3",
+      "excerpt": "the Company is raising its full-year 2026 revenue guidance, narrowing its student start guidance, and reiterating its guidance for adjusted EBITDA, net income, diluted EPS and capital expenditures",
+      "rationale": "8/10と11/9の同一FY2026売上予想590–600百万ドル→600–605百万ドルの引上げ、EBITDA・EPS据え置きを当日取得した同じ公式本文で照合。入学者予想は10–14%→10–12%に縮小しており留保。12/7の会社IRニュース一覧の最新12/2はキャンパスでの非営利団体行事で、本文を確認した。新たな業績見通し変更を示す内容ではない。https://investors.lincolneducationalservices.com/news-releases",
+      "published_at": "2026-11-09T21:18:52.000Z",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "supporting_evidence": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+          "evidence_sha256": "5cb0fe57a57976707e26d9be282ab042ec854b546b1911e4a08facd0187c1d59",
+          "scope": "2026年通期売上予想比較の旧値590–600百万ドル。選択抜粋だけのアーカイブ。"
+        }
+      ]
+    },
+    "decline_explanation_verified": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126031997/ef20079845_ex99-1.htm",
+      "evidence_sha256": "5cb0fe57a57976707e26d9be282ab042ec854b546b1911e4a08facd0187c1d59",
+      "excerpt": "we observed changes in the student decision-making process that affected conversion from enrollment to start.",
+      "rationale": "8月10日公式資料はQ2入学者伸び率が想定約10%に対し約1%となった原因を申込から入学への転換・初日出席の低下と説明。同日株価は保存日足の8月7日終値40.99から8月10日30.77へ下落。11月9日正式資料では入学者+14.2%、転換率が従来水準へ改善、売上予想引上げを確認した。よって下落の具体的な業務要因について回復を伴う一時的要因と審査判断する。株価下落の全因果を会社が断定した資料ではなく、その関連付けはCodexの推論。9月の証券訴訟や入学者ガイダンス上限縮小など残存要因があり、全下落の解消や反発継続を保証しない。 12/7再確認：前回に完了した8月下落要因と11月回復の審査を参照し、当日取得本文の同一説明・実績を照合。新しい下落理由を推測して追加したものではない。",
+      "published_at": "2026-08-10T19:09:21.000Z",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "supporting_evidence": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+          "evidence_sha256": "38cf1e5aa78d95ff747efa65d3aea4be80b2616f3ea1b612549c84fe114febd3",
+          "excerpt": "we saw an improvement in lead conversion rate to starts during the quarter to our historic levels.",
+          "meaning": "当四半期に転換率が従来水準へ改善したという会社の具体的説明と14.2%増の実績を確認。"
+        }
+      ]
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+      "evidence_sha256": "7fb597ffd883f0d596bf8332ea7e7583d6f447368d2d9551c0f540615d9b4aa7",
+      "excerpt": "the Lenders waived the event of default arising from share repurchases made while advances under the Amended and Restated Facility were outstanding.",
+      "rationale": "10-Qの債務注記・後発事象・資金繰り・規制・訴訟・内部統制を読んだ。23校は認定を維持し連邦支援参加資格があり、9か月営業CF61.515百万ドル、現金20.627百万ドル、リボルバー借入10百万ドル/未使用115百万ドル、不動産担保借入約15百万ドル、流動性約135.6百万ドルを確認。自社株買いによる契約違反は11月6日貸し手の明示的免除で解消、将来買戻しには流動性25百万ドル超等の制約。開示統制は会社評価で有効。現在の事業継続・資金調達・認定資格について重大な毀損が成立したとする根拠はこれらの内容から認めないため仮想審査を継続する。これは無リスク認定ではない。Bacha証券集団訴訟はQ1説明の虚偽を主張し損失額は推定不能、会社の否認を無実の証明にしない。既存の確定した会計誤謬との開示は確認できず、訴訟の帰結は未確定。Title IV資金依存約85%、2027年7月施行の認定規則影響は会社も評価中、設備投資67.37百万ドルで営業CFを超過、貸倒・生徒募集・新校損失リスクを残す。今後具体的な悪化開示があれば各時刻の既存SEC再検査と撤退規約を適用。 12/7再確認：当日取得10-Qの同一内容と現在のSEC収集一覧を照合。会社IRの最新12/2行事発表も実際に読み、上記審査を変更する財務・規制上の新事実は確認されなかった。",
+      "published_at": "2026-11-09T21:58:46.000Z",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+      "evidence_sha256": "38cf1e5aa78d95ff747efa65d3aea4be80b2616f3ea1b612549c84fe114febd3",
+      "excerpt": "PARSIPPANY, N.J., November 9, 2026",
+      "rationale": "12/7に会社IRイベント画面をCloud Browserで実際に取得。Upcoming Eventsは予定なし、過去の最新決算は11/9と表示。ニュース一覧と最新12/2行事発表本文も確認し、次回正式決算日を確認できない。対象米国営業日12/7は11/9から28暦日で、既存v3の30暦日例外を満たす。当日セッションだけを承認し、正式日公表時は3営業日前〜当日除外を優先。https://investors.lincolneducationalservices.com/events-and-presentations/upcoming-events",
+      "published_at": "2026-11-09T21:18:52.000Z",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09"
+    }
+  },
+  "kind": "DELEGATED_SOURCE_REVIEW",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION"
+}
