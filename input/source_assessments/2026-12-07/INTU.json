@@ -4,25 +4,40 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "64ea8681121c3269666bf3a7e366e81b281ec19df28cfa4defa388233ad25856",
-  "reviewed_at": null,
-  "generated_at": "2026-12-07T21:33:31.465342+09:00",
-  "reviewer_id": "unassigned",
+  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "同一FY2027を8/25と11/19の公式リリースで比較。売上予想23,279–23,512百万ドルから23,081–23,365百万ドルへ下方修正。Credit Karma予想変更が理由で、Mailchimp売却は新見通しにも未反映と明記。EPS据え置きやQ1増収をもって売上予想の下方修正を打ち消さない。",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm",
+      "evidence_sha256": "eb03bc9f5ab7c853ca8921a68ca45b4dd55fa8e1bd164c8d9ca3649f7b46432f",
+      "published_at": "2026-11-19T21:08:04.000Z",
+      "excerpt": "Total Revenue $23,081 to $23,365 8% to 9%",
+      "supporting_evidence": [
+        {
+          "source": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000029/fy26q4earningspressrelease.htm",
+          "evidence_sha256": "8d6e514dc2c6b0a711ed612a20233740e0efa182af4027f991040ad771ffd98b",
+          "excerpt": "Total Revenue $23,279 to $23,512 9% to 10%"
+        }
+      ]
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+      "checked_at": "2026-12-07T21:40:43.419014+09:00"
     }
   }
 }
