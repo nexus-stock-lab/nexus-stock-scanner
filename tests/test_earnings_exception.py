@@ -12,9 +12,9 @@ class RecentEarningsTests(unittest.TestCase):
         result=earnings_review(self.record(),datetime.fromisoformat('2026-11-05T23:45:00+09:00'))
         self.assertEqual(result['elapsed_calendar_days'],8)
         self.assertIsNone(result['next_earnings_date'])
-    def test_30_day_boundary_and_31_day_rejection(self):
-        self.assertEqual(earnings_review(self.record(),datetime.fromisoformat('2026-11-27T23:45:00+09:00'))['elapsed_calendar_days'],30)
-        with self.assertRaises(ValueError):earnings_review(self.record(),datetime.fromisoformat('2026-11-28T23:45:00+09:00'))
+    def test_60_day_boundary_and_61_day_rejection(self):
+        self.assertEqual(earnings_review(self.record(),datetime.fromisoformat('2026-12-27T23:45:00+09:00'))['elapsed_calendar_days'],60)
+        with self.assertRaises(ValueError):earnings_review(self.record(),datetime.fromisoformat('2026-12-28T23:45:00+09:00'))
     def test_no_missing_confirmation_or_fabricated_date(self):
         at=datetime.fromisoformat('2026-11-05T23:45:00+09:00')
         for change in ({'next_date_unannounced':False},{'last_earnings_date':'2026-11-01'},
