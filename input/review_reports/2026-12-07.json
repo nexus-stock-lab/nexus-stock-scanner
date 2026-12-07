@@ -2,39 +2,43 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "decision_time_jst": "2026-12-07T23:45:00+09:00",
-  "observed_at": "2026-12-07T23:21:52.390314+09:00",
+  "observed_at": "2026-12-08T00:11:37.232857+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
       "symbol": "ADTN",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "04031ba8ff014e28562a142c044ace32a488b15c0a82eaeb7d0573ba49e19643",
       "reasons": [
+        "no_material_business_impairment: 10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。 前回の根拠・引用を今回の収集本文で再照合。",
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
         "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-02。対象米国営業日12/7では35暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-11-02から35日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": false,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "our disclosure controls and procedures were not effective as of September 30, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526449723/adtn-20260930.htm",
+          "published_at": "2026-11-05T21:02:11.000Z",
+          "evidence_sha256": "38723d6ab07a7b920df7a7dbc3d38fee12448786b7051f3048dd3ec94d3dcd99"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-02。対象米国営業日12/7では35暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-02から35日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-02",
           "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526444397/adtn-ex99_1.htm",
           "evidence_sha256": "5f1db96e389e595ac02687f783f4198a11de5cf85a3153bb5c83cdf21fbadc6b"
@@ -110,30 +114,30 @@
       "financial_evidence_sha256": "c856800296c18f670c1def17ce1d6cb53eb4fcc28595032e88a0bd6bbef23cda",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: Q3とQ2の公式決算に同一期間の売上見通し比較、主要下落の一時性の裏付けが不足。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "Q3とQ2の公式決算に同一期間の売上見通し比較、主要下落の一時性の裏付けが不足。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-05",
           "source": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000129/agio-110526xfyxex991earnin.htm",
           "evidence_sha256": "97a5e00acfbaea85dafd5c7e2e47c4654632d5ed79591088af2d218b8527b85b"
@@ -305,34 +309,40 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "e21855aa3840fcbe0c3b1cb6acb09edaa6beb1711959413bded1df5d10769501",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "decline_explanation_verified: 12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。",
+        "no_material_business_impairment: 12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "12/3に再編を発表したがFY26売上見通しは維持。",
+          "excerpt": "Company reaffirms full-year 2026 revenue guidance",
+          "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000065/pressrelease120326.htm",
+          "published_at": "2026-12-03T12:37:19.000Z",
+          "evidence_sha256": "48c9e94c55788ab0d9ad14fe0cb02a79fbdfaa15757d081390741ec58271a2be"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
-          "last_earnings_date": "2026-11-03",
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "米国12/7時点、2026-11-03から34暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://ir.ardelyx.com/news-and-events/events-and-presentations",
+          "excerpt": "November 3, 2026",
           "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20260930xexhibit991.htm",
-          "evidence_sha256": "1a38f37aea44781a20c3bd14e9fc470bab19feb475782785770ae4be1eae6dfa"
+          "published_at": "2026-11-03T21:03:50.000Z",
+          "evidence_sha256": "1a38f37aea44781a20c3bd14e9fc470bab19feb475782785770ae4be1eae6dfa",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
         }
       },
       "official_documents": [
@@ -404,34 +414,40 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "64eb26971b8d2569305ab93f969063c3867a2ffe230dd06dcf712d95784f6f61",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "decline_explanation_verified: 12/3に2億ドルの転換社債を価格決定。前回審査後の負債・希薄化と株価への影響の分離は未確定。",
+        "no_material_business_impairment: 12/3に2億ドルの転換社債を価格決定。前回審査後の負債・希薄化と株価への影響の分離は未確定。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "11/5に2026通期純製品売上8.25–8.55億ドルを明示据え置き。8/6に行った下方修正後の数値と企業IRを突合。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "reaffirms its full-year 2026 guidance for Product Revenues, Net",
+          "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
+          "published_at": "2026-11-05T12:32:59.000Z",
+          "evidence_sha256": "55dd86acb8b6bf077ebe1e661a07a548a552b32786054b7f325fa0f3c1335c21"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "12/3に2億ドルの転換社債を価格決定。前回審査後の負債・希薄化と株価への影響の分離は未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "12/3に2億ドルの転換社債を価格決定。前回審査後の負債・希薄化と株価への影響の分離は未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
-          "last_earnings_date": "2026-11-05",
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "米国12/7時点、2026-11-05から32暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://ir.collegiumpharma.com/events-and-presentations/event-calendar",
+          "excerpt": "November 5, 2026",
           "source": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026070585/coll-2026x09x30xex99x1.htm",
-          "evidence_sha256": "55dd86acb8b6bf077ebe1e661a07a548a552b32786054b7f325fa0f3c1335c21"
+          "published_at": "2026-11-05T12:32:59.000Z",
+          "evidence_sha256": "55dd86acb8b6bf077ebe1e661a07a548a552b32786054b7f325fa0f3c1335c21",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -502,37 +518,50 @@
     },
     {
       "symbol": "CTRI",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "dbc6b2fd977c4fe5dacd9d3b532fb710014622c247133245f34fffe3dcdeceb4",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "Q2の2026年通期売上35.9–37.9億ドルとQ3の38–39億ドルを比較し上方修正を確認。ベース売上と連結売上、荒天復旧収入の前提を区別。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "Revenue of $3.8 to $3.9 billion",
+          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+          "published_at": "2026-11-05T13:15:35.000Z",
+          "evidence_sha256": "64037ab0198b7920589ae2d5ef204bbf79e3eaa464212ecf4e01157d6919beca"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "事実。11/19から20にCTRIは21.03→19.72ドル、約−6.2%。同日のMYRG −6.64%、PWR −4.83%、S&P500 −3.70%。直前のQ3は通期売上見通し引き上げ。11/27取締役退任の通知は下落後、SEC提出は11/30。推論。同業と市場の同時安は重要な寄与要因。企業固有の高レバレッジ・業績変動を排除する結論ではない。https://stockanalysis.com/stocks/myrg/history/ https://stockanalysis.com/stocks/pwr/history/ 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "Revenue of $3.8 to $3.9 billion",
+          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+          "published_at": "2026-11-05T13:15:35.000Z",
+          "evidence_sha256": "64037ab0198b7920589ae2d5ef204bbf79e3eaa464212ecf4e01157d6919beca"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "10-Qで開示統制有効。会社Q3とSECの11/30提出書類も照合。統合・受注・天候に依存する営業リスクおよび取締役退任を区別して確認し、当該下落を説明する新規重大毀損を示す開示を確認できない。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "our disclosure controls and procedures were effective",
+          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000137/ctri-20260927.htm",
+          "published_at": "2026-11-05T20:06:31.000Z",
+          "evidence_sha256": "9f27c069ab3e25326226746bd4d2f6da840105e3052ea0d4bfffea992e346279"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
-          "last_earnings_date": "2026-11-05",
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "米国12/7時点、2026-11-05から32暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://investor.centuri.com/events-and-presentations/default.aspx",
+          "excerpt": "November 5, 2026",
           "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
-          "evidence_sha256": "64037ab0198b7920589ae2d5ef204bbf79e3eaa464212ecf4e01157d6919beca"
+          "published_at": "2026-11-05T13:15:35.000Z",
+          "evidence_sha256": "64037ab0198b7920589ae2d5ef204bbf79e3eaa464212ecf4e01157d6919beca",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -594,41 +623,56 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "ed01de941fcea57bebc57409e401756f0d08ca5045006da95d16dfe7c7383bba",
+      "saved_path": "input/review_inbox/2026-12-07/CTRI.json"
     },
     {
       "symbol": "CW",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "5919496c06af5593158161eb477eae17aa31a6d353619512a8b8d3e324c615ee",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-04。対象米国営業日12/7では33暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%)",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "evidence_sha256": "53a940cb315fde71589e15d0963c78d23ef13f01815c69916b1acfa751845efc"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "Total A&D market sales increased 9%",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "evidence_sha256": "53a940cb315fde71589e15d0963c78d23ef13f01815c69916b1acfa751845efc"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "our disclosure controls and procedures are effective as of September 30, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm",
+          "published_at": "2026-11-05T20:38:07.000Z",
+          "evidence_sha256": "33a4be96670e71fc8a7aa8b8a5646f0afc767ca401567cd657b49234a8365d09"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-04。対象米国営業日12/7では33暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
-          "last_earnings_date": "2026-11-04",
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "米国12/7時点、2026-11-04から33暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://curtisswright.com/investor-relations/events-and-presentations",
+          "excerpt": "November 4, 2026",
           "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
-          "evidence_sha256": "53a940cb315fde71589e15d0963c78d23ef13f01815c69916b1acfa751845efc"
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "evidence_sha256": "53a940cb315fde71589e15d0963c78d23ef13f01815c69916b1acfa751845efc",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -693,7 +737,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "9dd5831f0c0d16a3c429cf88d1c86cedb68768093f176cba00b028d8241c6a24",
+      "saved_path": "input/review_inbox/2026-12-07/CW.json"
     },
     {
       "symbol": "HL",
@@ -701,30 +747,30 @@
       "financial_evidence_sha256": "a12b417e1b8a959662880378713689c254dc7dab7f3441bee0b26ab5140b585c",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: 銀生産は15.1–16.1から15.3–16.1百万ozへ。生産・コスト改善を売上予想や主要下落の説明に代用しない。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-11-03から34日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "銀生産は15.1–16.1から15.3–16.1百万ozへ。生産・コスト改善を売上予想や主要下落の説明に代用しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-03から34日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-03",
           "source": "https://www.sec.gov/Archives/edgar/data/719413/000119312526445747/hl-ex99_1.htm",
           "evidence_sha256": "ebde86bfd5c15c01783e485f6eba1b550608a64ac9ac2dee71e9730e65f4b28e"
@@ -799,31 +845,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "cafc378df909495fc664b8d09ec5a8788f2d778b3bd2924e653c5605e777268e",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: FY26売上予想の中央値を引上げ。12/4ワラント清算があり、主要下落との因果と希薄化後の評価未確定。",
         "no_material_business_impairment: 12/4提出8-Kを確認。約160万株相当のワラント早期清算を株式で行う契約があり、希薄化の確認が必要。事業毀損確定とは判断せず、決算日条件も含め保留。",
-        "next_earnings: 最新の公式四半期発表は2026-10-29。対象米国営業日12/7では39暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-10-29から39日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "FY26売上予想の中央値を引上げ。12/4ワラント清算があり、主要下落との因果と希薄化後の評価未確定。",
+          "excerpt": "another increase to the midpoint of our full-year revenue guidance",
+          "source": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000076/ex991q393026pressrelease.htm",
+          "published_at": "2026-10-29T12:33:29.000Z",
+          "evidence_sha256": "a9cc3d48516a7dfeaa92b32151fd122bf8341d890a5d1c71f22728e42bc39a5f"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "FY26売上予想の中央値を引上げ。12/4ワラント清算があり、主要下落との因果と希薄化後の評価未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "12/4提出8-Kを確認。約160万株相当のワラント早期清算を株式で行う契約があり、希薄化の確認が必要。事業毀損確定とは判断せず、決算日条件も含め保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-10-29。対象米国営業日12/7では39暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-10-29から39日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-10-29",
           "source": "https://www.sec.gov/Archives/edgar/data/1405495/000140549526000076/ex991q393026pressrelease.htm",
           "evidence_sha256": "a9cc3d48516a7dfeaa92b32151fd122bf8341d890a5d1c71f22728e42bc39a5f"
@@ -996,37 +1045,50 @@
     },
     {
       "symbol": "IPGP",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "fe1833a1a6fd2d53bb8da7edff2f843ed96e3dabe307a31e4631c806e68bf20f",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "12/2時点の企業IRとSECの最新版に11/3公表Q4レンジからの下方修正なし。8月の同幅はQ3の別期間。調整粗利率レンジは前四半期比0.5pt低く、企業固有リスクに残す。https://investor.ipgphotonics.com/news/ 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "For the fourth quarter of 2026, IPG expects revenue of $265 million to $295 million",
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "evidence_sha256": "ffba30a946e23be6aa4afa449601e9e42da6f9ff01683d024032211fd39c51f6"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "11/20 IPGP−8.29%、S&P500−3.7%、Nasdaq−5.3%。半導体・AI関連安の寄与が合理的。Q3の産業・先端ソリューションの増収、12/2時点公表ニュースを別に照合。全下落を市場要因に帰さない。https://finance.yahoo.co.jp/quote/IPGP/history https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "fourth consecutive quarter of double-digit year-over-year revenue growth",
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "evidence_sha256": "ffba30a946e23be6aa4afa449601e9e42da6f9ff01683d024032211fd39c51f6"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "10-Qで開示統制有効。企業IRでQ3営業CF$46m、ベラルーシ売却関連減損、買収統合・関税の残存リスクは明示。重大継続困難は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "our disclosure controls and procedures are effective",
+          "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000182/ipgp-20260930.htm",
+          "published_at": "2026-11-03T21:31:26.000Z",
+          "evidence_sha256": "eae0cde46a74ce980d8affa809b475d52a1a4f4b2b2b21840d8381cb2a02f04b"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
-          "last_earnings_date": "2026-11-03",
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "米国12/7時点、2026-11-03から34暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://investor.ipgphotonics.com/events-and-presentations/",
+          "excerpt": "November 3, 2026",
           "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
-          "evidence_sha256": "ffba30a946e23be6aa4afa449601e9e42da6f9ff01683d024032211fd39c51f6"
+          "published_at": "2026-11-03T13:12:48.000Z",
+          "evidence_sha256": "ffba30a946e23be6aa4afa449601e9e42da6f9ff01683d024032211fd39c51f6",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
         }
       },
       "official_documents": [
@@ -1088,38 +1150,44 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "4df4834a6f359419c725d1be8a4dc1496646d95b32ed9b41fc35992e8e5e38a4",
+      "saved_path": "input/review_inbox/2026-12-07/IPGP.json"
     },
     {
       "symbol": "LII",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "1188cb31609424d783faa833d2c5b07c6e7e24c04b05fb6dee78e3ef5bc907e9",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "guidance_not_lowered: FY26調整EPS予想を引き下げ。売上成長予想も約8%から約6%へ。",
         "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-10-28。対象米国営業日12/7では40暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-10-28から40日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": false,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "FY26調整EPS予想を引き下げ。売上成長予想も約8%から約6%へ。",
+          "excerpt": "$21.00 to $21.50 compared to the prior range of $23.00 to $24.00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000094/lii-20260930xexx991pressre.htm",
+          "published_at": "2026-10-28T10:49:56.000Z",
+          "evidence_sha256": "1e572f5b28dcb5ed9795fae6f423074688dd68ac98a676551fb083a99c0b235e"
         },
         "decline_explanation_verified": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-10-28。対象米国営業日12/7では40暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-10-28から40日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-10-28",
           "source": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000094/lii-20260930xexx991pressre.htm",
           "evidence_sha256": "1e572f5b28dcb5ed9795fae6f423074688dd68ac98a676551fb083a99c0b235e"
@@ -1325,30 +1393,30 @@
       "financial_evidence_sha256": "d7144a30a040533120a64c8e78a26ee3b5442cf6dd01435f0b0c557216f208c3",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: 10月のFY27売上25.30–26.10億ドルに対し、8月期末発表は同期間比較を確定できず。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-10-20。対象米国営業日12/7では48暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-10-20から48日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "10月のFY27売上25.30–26.10億ドルに対し、8月期末発表は同期間比較を確定できず。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-10-20。対象米国営業日12/7では48暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-10-20から48日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-10-20",
           "source": "https://www.sec.gov/Archives/edgar/data/1157408/000117184326006722/exh_991.htm",
           "evidence_sha256": "84995bf263a0642f2d8a81e0bcd11dfd4d7f0b0aec39af8670e1a8466bbe8ec3"
@@ -1524,30 +1592,33 @@
       "financial_evidence_sha256": "d5552339d9b51b5e955e03283c89dcd4a1900be070e723881a0c027c375696ed",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "decline_explanation_verified: 磁石のQ4商業売上開始の見込みは会社全体の売上予想ではない。日足下落と開示時刻の因果も未確定。",
+        "next_earnings: 直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "磁石のQ4商業売上開始の見込みは会社全体の売上予想ではない。日足下落と開示時刻の因果も未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "10-Qの資金・契約・統制とDoW契約、建設投資を実読。現金等13億ドル、長期債務元本10億、設備投資年間500〜600百万ドル、9か月FCF約マイナス421.5百万ドル。会社は近い将来の資金充足を見込むが追加資金調達・費用超過・建設遅延・政府契約・希薄化リスクは残る。有効統制・契約遵守、GM磁石認定完了とQ4販売開始を確認。現時点で重大毀損・重大会計問題の成立とは判断しない。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "$1.3 billion of cash, cash equivalents and short-term investments",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "published_at": "2026-11-05T23:13:56.000Z",
+          "evidence_sha256": "7b1e2d112b0d1e6c1c3b184a6770f91c5949760421ce25b96c65e6724c8b6625"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-05",
           "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
           "evidence_sha256": "81a02d755d46047e79e8237c07c59fb78bbef9f4aa11719c10755dc57604d147"
@@ -1620,30 +1691,30 @@
       "financial_evidence_sha256": "458d89391ca676b630148d8f76ea09ad5fb3221be3baa80b916b03d71908c858",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: FY26生産量を引き上げたが、商品価格と売上見通しの区別、主要下落の個社寄与は未確定。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-11-03から34日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "FY26生産量を引き上げたが、商品価格と売上見通しの区別、主要下落の個社寄与は未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-03から34日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-03",
           "source": "https://www.sec.gov/Archives/edgar/data/1520006/000152000626000055/a20260930mtdr8ker-ex991.htm",
           "evidence_sha256": "9d4e10d56a2bd818cf1e266f7a9678ded5e43a44004886a4ace92602a44e2b04"
@@ -1823,31 +1894,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "57ced0ea6e379722c0576cc9e3504aa3be393ebb1a2d041b77bac2f9d6a3ef88",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: FY27見通しを据置。11/5決算直後の下落と11/20市場安を切り分ける根拠が不足。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "11/5のFY2027見通しを8/6の同期間の公式資料と照合し据え置きを確認。 前回の根拠・引用を今回の収集本文で再照合。",
+          "excerpt": "NETSCOUT is reaffirming its outlook",
+          "source": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm",
+          "published_at": "2026-11-05T13:00:16.000Z",
+          "evidence_sha256": "ff081a81910ff14066c78d5c40e372c813e115db975719357a13d9dcf757b03a"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "FY27見通しを据置。11/5決算直後の下落と11/20市場安を切り分ける根拠が不足。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-11-05",
           "source": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm",
           "evidence_sha256": "ff081a81910ff14066c78d5c40e372c813e115db975719357a13d9dcf757b03a"
@@ -1944,31 +2018,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "d3efe9291f9f933634c68828fcc145793c7e8c5c6284dd09577a92e345e203c3",
       "reasons": [
-        "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: FY26売上・調整EBITDAを据置。主要下落と市場・同業との時点比較未確認。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-10-28。対象米国営業日12/7では40暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-10-28から40日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "value": true,
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
+          "rationale": "FY26売上・調整EBITDAを据置。主要下落と市場・同業との時点比較未確認。",
+          "excerpt": "The Company is reiterating its Revenue and Adjusted EBITDA",
+          "source": "https://www.sec.gov/Archives/edgar/data/1793659/000179365926000050/rsi-20260930exhibit991.htm",
+          "published_at": "2026-10-28T20:36:31.000Z",
+          "evidence_sha256": "0c0e2ae19e604cfccc65bd8113272191bfb27ef5077080ec51c4392b764104db"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "FY26売上・調整EBITDAを据置。主要下落と市場・同業との時点比較未確認。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-10-28。対象米国営業日12/7では40暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-10-28から40日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-10-28",
           "source": "https://www.sec.gov/Archives/edgar/data/1793659/000179365926000050/rsi-20260930exhibit991.htm",
           "evidence_sha256": "0c0e2ae19e604cfccc65bd8113272191bfb27ef5077080ec51c4392b764104db"
@@ -2041,30 +2118,30 @@
       "financial_evidence_sha256": "c79250f8d49c97f79cd02ba5d44b0eae02b1722acedd26690f08db15d1073479",
       "reasons": [
         "guidance_not_lowered: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "decline_explanation_verified: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
+        "decline_explanation_verified: 10月のFY27初回予想と7月のFY26予想は対象期間が違う。直近下落の説明も未確定。",
         "no_material_business_impairment: 先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-        "next_earnings: 最新の公式四半期発表は2026-10-21。対象米国営業日12/7では47暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。"
+        "next_earnings: 直近正式発表2026-10-21から47日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "rationale": "10月のFY27初回予想と7月のFY26予想は対象期間が違う。直近下落の説明も未確定。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
           "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00"
+          "checked_at": "2026-12-08T00:07:53.479108+09:00"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "最新の公式四半期発表は2026-10-21。対象米国営業日12/7では47暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-          "checked_at": "2026-12-07T21:40:43.419014+09:00",
+          "rationale": "直近正式発表2026-10-21から47日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+          "checked_at": "2026-12-08T00:07:53.479108+09:00",
           "last_earnings_date": "2026-10-21",
           "source": "https://www.sec.gov/Archives/edgar/data/105132/000010513226000086/wdfc-20261021xexx991.htm",
           "evidence_sha256": "5b0300277253b6661bd38c9b969ea781388bd609d8e4bde436d19452bbe50a03"
@@ -2135,19 +2212,19 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 3,
+  "local_readback_count": 3,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 1,
-    "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 19
+    "PASS": 4,
+    "FAIL": 3,
+    "INSUFFICIENT_EVIDENCE": 14
   },
   "financial_pass_count": 21,
   "direct_review_focus": [
     "ARDX",
-    "IPGP",
-    "RSI"
+    "RSI",
+    "NTCT"
   ]
 }
