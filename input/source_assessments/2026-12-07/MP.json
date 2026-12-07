@@ -4,32 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "d5552339d9b51b5e955e03283c89dcd4a1900be070e723881a0c027c375696ed",
-  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewed_at": "2026-12-08T00:07:53.479108+09:00",
   "reviewer_id": "codex-delegated",
   "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
       "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "rationale": "磁石のQ4商業売上開始の見込みは会社全体の売上予想ではない。日足下落と開示時刻の因果も未確定。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "value": true,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "10-Qの資金・契約・統制とDoW契約、建設投資を実読。現金等13億ドル、長期債務元本10億、設備投資年間500〜600百万ドル、9か月FCF約マイナス421.5百万ドル。会社は近い将来の資金充足を見込むが追加資金調達・費用超過・建設遅延・政府契約・希薄化リスクは残る。有効統制・契約遵守、GM磁石認定完了とQ4販売開始を確認。現時点で重大毀損・重大会計問題の成立とは判断しない。 前回の根拠・引用を今回の収集本文で再照合。",
+      "excerpt": "$1.3 billion of cash, cash equivalents and short-term investments",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "published_at": "2026-11-05T23:13:56.000Z",
+      "evidence_sha256": "7b1e2d112b0d1e6c1c3b184a6770f91c5949760421ce25b96c65e6724c8b6625"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "rationale": "直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
       "last_earnings_date": "2026-11-05",
       "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
       "evidence_sha256": "81a02d755d46047e79e8237c07c59fb78bbef9f4aa11719c10755dc57604d147"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00"
 }

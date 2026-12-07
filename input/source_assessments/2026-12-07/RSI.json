@@ -4,32 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "d3efe9291f9f933634c68828fcc145793c7e8c5c6284dd09577a92e345e203c3",
-  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewed_at": "2026-12-08T00:07:53.479108+09:00",
   "reviewer_id": "codex-delegated",
   "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "value": true,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "FY26売上・調整EBITDAを据置。主要下落と市場・同業との時点比較未確認。",
+      "excerpt": "The Company is reiterating its Revenue and Adjusted EBITDA",
+      "source": "https://www.sec.gov/Archives/edgar/data/1793659/000179365926000050/rsi-20260930exhibit991.htm",
+      "published_at": "2026-10-28T20:36:31.000Z",
+      "evidence_sha256": "0c0e2ae19e604cfccc65bd8113272191bfb27ef5077080ec51c4392b764104db"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "rationale": "FY26売上・調整EBITDAを据置。主要下落と市場・同業との時点比較未確認。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
       "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "最新の公式四半期発表は2026-10-28。対象米国営業日12/7では40暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "rationale": "直近正式発表2026-10-28から40日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
       "last_earnings_date": "2026-10-28",
       "source": "https://www.sec.gov/Archives/edgar/data/1793659/000179365926000050/rsi-20260930exhibit991.htm",
       "evidence_sha256": "0c0e2ae19e604cfccc65bd8113272191bfb27ef5077080ec51c4392b764104db"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00"
 }

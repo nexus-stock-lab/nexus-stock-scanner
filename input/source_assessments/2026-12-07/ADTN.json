@@ -4,32 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "04031ba8ff014e28562a142c044ace32a488b15c0a82eaeb7d0573ba49e19643",
-  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewed_at": "2026-12-08T00:07:53.479108+09:00",
   "reviewer_id": "codex-delegated",
   "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
       "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
       "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "value": false,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "10-QのItem 4で、9月30日現在の開示統制が有効でなく、財務報告に係る内部統制の重大な弱点が残ると会社が明示。継続中の会計統制問題を理由に、重大な事業毀損・会計問題がないという確認項目は不通過。 前回の根拠・引用を今回の収集本文で再照合。",
+      "excerpt": "our disclosure controls and procedures were not effective as of September 30, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526449723/adtn-20260930.htm",
+      "published_at": "2026-11-05T21:02:11.000Z",
+      "evidence_sha256": "38723d6ab07a7b920df7a7dbc3d38fee12448786b7051f3048dd3ec94d3dcd99"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "最新の公式四半期発表は2026-11-02。対象米国営業日12/7では35暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "rationale": "直近正式発表2026-11-02から35日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
       "last_earnings_date": "2026-11-02",
       "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526444397/adtn-ex99_1.htm",
       "evidence_sha256": "5f1db96e389e595ac02687f783f4198a11de5cf85a3153bb5c83cdf21fbadc6b"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00"
 }

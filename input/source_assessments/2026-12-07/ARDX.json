@@ -4,32 +4,42 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "e21855aa3840fcbe0c3b1cb6acb09edaa6beb1711959413bded1df5d10769501",
-  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewed_at": "2026-12-08T00:07:53.479108+09:00",
   "reviewer_id": "codex-delegated",
   "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "value": true,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "12/3に再編を発表したがFY26売上見通しは維持。",
+      "excerpt": "Company reaffirms full-year 2026 revenue guidance",
+      "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000065/pressrelease120326.htm",
+      "published_at": "2026-12-03T12:37:19.000Z",
+      "evidence_sha256": "48c9e94c55788ab0d9ad14fe0cb02a79fbdfaa15757d081390741ec58271a2be"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "rationale": "12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "rationale": "12/3の再編、約20%人員削減と開発中止は12/2審査後。業績予想は維持したが過去の下落・事業毀損評価を継承できない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "最新の公式四半期発表は2026-11-03。対象米国営業日12/7では34暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00",
-      "last_earnings_date": "2026-11-03",
+      "value": true,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "米国12/7時点、2026-11-03から34暦日。企業IR予定と発表を照合、次回の正式な業績発表日は確認されず。投資家向け行事は決算日としない。https://ir.ardelyx.com/news-and-events/events-and-presentations",
+      "excerpt": "November 3, 2026",
       "source": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000058/ardx-20260930xexhibit991.htm",
-      "evidence_sha256": "1a38f37aea44781a20c3bd14e9fc470bab19feb475782785770ae4be1eae6dfa"
+      "published_at": "2026-11-03T21:03:50.000Z",
+      "evidence_sha256": "1a38f37aea44781a20c3bd14e9fc470bab19feb475782785770ae4be1eae6dfa",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00"
 }

@@ -4,32 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "215a8da1ad34671348fc08a494f0aedd1434dac7944d6f02f4a733bbaa72a52f",
   "financial_evidence_sha256": "57ced0ea6e379722c0576cc9e3504aa3be393ebb1a2d041b77bac2f9d6a3ef88",
-  "reviewed_at": "2026-12-07T21:40:43.419014+09:00",
+  "reviewed_at": "2026-12-08T00:07:53.479108+09:00",
   "reviewer_id": "codex-delegated",
   "delegation_id": "owner_20261107_paper_only",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "value": true,
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
+      "rationale": "11/5のFY2027見通しを8/6の同期間の公式資料と照合し据え置きを確認。 前回の根拠・引用を今回の収集本文で再照合。",
+      "excerpt": "NETSCOUT is reaffirming its outlook",
+      "source": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm",
+      "published_at": "2026-11-05T13:00:16.000Z",
+      "evidence_sha256": "ff081a81910ff14066c78d5c40e372c813e115db975719357a13d9dcf757b03a"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "rationale": "FY27見通しを据置。11/5決算直後の下落と11/20市場安を切り分ける根拠が不足。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
       "rationale": "先行する公式資料条件の保留・不通過により当項目の最終承認は保留。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00"
+      "checked_at": "2026-12-08T00:07:53.479108+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "最新の公式四半期発表は2026-11-05。対象米国営業日12/7では32暦日経過し、既存v3の30暦日例外は適用不可。当日収集した公式資料では次回決算の正式日を確定できないため保留。二次調査CSVの見込日を正式日として使用しない。",
-      "checked_at": "2026-12-07T21:40:43.419014+09:00",
+      "rationale": "直近正式発表2026-11-05から32日。60暦日の年齢要件内。次回正式日の発表有無を確認する根拠が不足しており日数だけで承認しない。",
+      "checked_at": "2026-12-08T00:07:53.479108+09:00",
       "last_earnings_date": "2026-11-05",
       "source": "https://www.sec.gov/Archives/edgar/data/1078075/000107807526000153/ntct-ex99_1.htm",
       "evidence_sha256": "ff081a81910ff14066c78d5c40e372c813e115db975719357a13d9dcf757b03a"
     }
-  }
+  },
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-08T05:45:00+09:00"
 }
