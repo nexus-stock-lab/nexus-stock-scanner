@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      recovery_only:
+        description: 'Recover missing prospective research; skip if a scan is active or research is saved'
+        type: boolean
+        default: false
       diagnostic_slot:
         description: 'Optional past checkpoint ISO timestamp for a read-only SIP diagnostic'
         type: string
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   wake:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.recovery_only)
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
@@ -35,12 +39,13 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Wake existing cycle after SIP data becomes available
         env:
-          UPSTREAM_STARTED: ${{ github.event.workflow_run.created_at }}
+          UPSTREAM_STARTED: ${{ github.event.workflow_run.created_at || github.event.repository.updated_at }}
+          RECOVERY_ONLY: ${{ inputs.recovery_only }}
           GH_TOKEN: ${{ github.token }}
         run: python cycle_recovery.py "$UPSTREAM_STARTED"
 
   verify:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.recovery_only
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
