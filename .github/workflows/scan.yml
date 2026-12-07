@@ -52,11 +52,25 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Test paper engine
         run: python -m unittest discover -s tests -v
-      - name: Scan broad universe using existing rules
+      - name: Reuse saved session research before a repeated prepare
         if: env.PHASE == 'prepare'
+        id: preparation
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime
+          from entry_schedule import JST
+          from review_workflow import current_research_path
+          saved = current_research_path(datetime.now(JST)).is_file()
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('saved=' + str(saved).lower() + '\n')
+          print('Reuse immutable session research' if saved else 'Prepare missing session research')
+          PY
+      - name: Scan broad universe using existing rules
+        if: env.PHASE == 'prepare' && steps.preparation.outputs.saved != 'true'
         run: python scanner.py
       - name: Secondary research using existing rules
-        if: env.PHASE == 'prepare'
+        if: env.PHASE == 'prepare' && steps.preparation.outputs.saved != 'true'
         run: python review.py
       - name: Test Gemini on public SEC documents without ledger writes
         timeout-minutes: 10

@@ -6,11 +6,51 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from entry_schedule import JST, NY, SIP_DELAY, registration_expires, plan_path, receipt_path, session_date, session_slots
+from entry_schedule import JST, NY, SIP_DELAY, registration_expires, plan_path, receipt_path, session_date, session_slots, next_slot
 from paper_engine import digest
 
 RETRY_DELAY = timedelta(minutes=8)
 EARLY_WAKE = timedelta(minutes=25)
+
+
+def recover_preparation(now, root=Path('input'), *, command=subprocess.run):
+    """Dispatch the existing prepare before the first slot, never a past session.
+
+    Check all active main scans and remote research; a stale checkout must not
+    turn a completed scan into a second broad-universe scan. API failures abort.
+    """
+    at = next_slot(now)
+    day = at.astimezone(NY).date()
+    slots = session_slots(day)
+    if not slots or now >= slots[0]:
+        return 'PREPARATION_WINDOW_CLOSED'
+    path = Path(root)/'research'/f'{day}.json'
+    if path.is_file():
+        return 'RESEARCH_ALREADY_SAVED'
+    import exchange_calendars as xcals
+    cal = xcals.get_calendar('XNYS', start=str(day-timedelta(days=14)), end=str(day))
+    previous = cal.schedule.loc[cal.schedule.index.date < day].iloc[-1]
+    if now < previous['close'].to_pydatetime():
+        return 'PRIOR_SESSION_NOT_CLOSED'
+    repo = os.environ['GITHUB_REPOSITORY']
+    response = command(['gh','api',f'repos/{repo}/actions/workflows/scan.yml/runs?branch=main&per_page=100',
+                        '--paginate','--slurp'],check=True,text=True,stdout=subprocess.PIPE)
+    pages = json.loads(response.stdout)
+    if not isinstance(pages,list) or not pages:
+        raise ValueError('invalid workflow-run inventory')
+    runs = [run for page in pages for run in page['workflow_runs']]
+    if any(run['status'] != 'completed' for run in runs):
+        return 'RESEARCH_ALREADY_RUNNING'
+    command(['git','fetch','origin','main'],check=True)
+    remote_path = 'input/research/'+f'{day}.json'
+    found = command(['git','cat-file','-e','FETCH_HEAD:'+remote_path],
+                    stderr=subprocess.DEVNULL,check=False)
+    if found.returncode == 0:
+        return 'RESEARCH_ALREADY_SAVED_REMOTE'
+    if found.returncode != 128:
+        raise RuntimeError('remote research existence check failed')
+    command(['gh','workflow','run','scan.yml','--ref','main','-f','phase=prepare'],check=True)
+    return 'PREPARATION_DISPATCHED'
 
 
 def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed=False):
@@ -57,6 +97,11 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
 def main(started):
     upstream_started = datetime.fromisoformat(started.replace('Z', '+00:00'))
     now = datetime.now(JST)
+    if os.getenv('GITHUB_EVENT_NAME') == 'workflow_run' or os.getenv('RECOVERY_ONLY') == 'true':
+        preparation = recover_preparation(now)
+        print(preparation, flush=True)
+        if preparation in ('PREPARATION_DISPATCHED','RESEARCH_ALREADY_RUNNING') or os.getenv('RECOVERY_ONLY') == 'true':
+            return
     target = recovery_slot(now, upstream_started,
                            review_completed=os.getenv('GITHUB_EVENT_NAME') == 'workflow_run')
     if target is None:
