@@ -4,25 +4,71 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "4bb902e1660a949e961fb2d09f6747623e386908a216e47b82b82189f4ee7035",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:54.551754+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": null,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": null,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+        "decline_explanation_verified": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+        "no_material_business_impairment": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。",
+        "next_earnings": "新年度初回の売上見通しを前年度見通しとは比較できず、10/21と12/1の下落が一時的との裏付けが不足。"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        null,
+        true,
+        true
+      ],
+      "reason": "FY27初回売上7.15–7.35億/固定為替+4–7%、10-K統制・債務条項順守。高原材料費と期をまたぐ前倒しは実在するが、7/10と10/22はともに決算直後上昇（+10.6%,+9.2%）。その後の下落を十分特定できず。10/21から48日。",
+      "sources": [
+        "https://investor.wd40company.com/events-and-presentations/default.aspx",
+        "https://www.sec.gov/Archives/edgar/data/105132/000010513226000086/wdfc-20261021.htm",
+        "https://www.sec.gov/Archives/edgar/data/105132/000010513226000086/wdfc-20261021xexx991.htm"
+      ],
+      "values": [
+        true,
+        null,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

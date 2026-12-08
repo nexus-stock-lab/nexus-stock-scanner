@@ -4,25 +4,83 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "b5b6cb5b01ffde21991417a7c70f6d4a31110692ea6c203d10b5d799ea08a8e9",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:16.715197+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+      "evidence_sha256": "b044cf78c2b8643b7136d21d6e5e0aaec1d137e8bb0c485cf0e920b194a926b0",
+      "published_at": "2026-11-09T21:18:52.000Z",
+      "excerpt": "the Company is raising its full-year 2026 revenue guidance, narrowing its student start guidance, and reiterating its guidance for adjusted EBITDA, net income, diluted EPS and capital expenditures",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 8/10と11/9の同一FY2026売上予想590–600百万ドル→600–605百万ドルの引上げ、EBITDA・EPS据え置きを当日取得した同じ公式本文で照合。入学者予想は10–14%→10–12%に縮小しており留保。12/7の会社IRニュース一覧の最新12/2はキャンパスでの非営利団体行事で、本文を確認した。新たな業績見通し変更を示す内容ではない。https://investors.lincolneducationalservices.com/news-releases",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "二審不一致。第1: 当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 8月10日公式資料はQ2入学者伸び率が想定約10%に対し約1%となった原因を申込から入学への転換・初日出席の低下と説明。同日株価は保存日足の8月7日終値40.99から8月10日30.77へ下落。11月9日正式資料では入学者+14.2%、転換率が従来水準へ改善、売上予想引上げを確認した。よって下落の具体的な業務要因について回復を伴う一時的要因と審査判断する。株価下落の全因果を会社が断定した資料ではなく、その関連付けはCodexの推論。9月の証券訴訟や入学者ガイダンス上限縮小など残存要因があり、全下落の解消や反発継続を保証しない。 12/7再確認：前回に完了した8月下落要因と11月回復の審査を参照し、当日取得本文の同一説明・実績を照合。新しい下落理由を推測して追加したものではない。 第2: 売上見通し6.00–6.05億に引上げ、入学開始14.2%増。一方8/10−24.93%は入学実績の悪化。11/9の10-QにQ1財務実績について重要な虚偽・誤解を招く説明とのBacha訴訟、金額見積もれず。違法確定ではないが一時性と非毀損をともに保留。11/9から29日。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "二審不一致。第1: 当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Qの債務注記・後発事象・資金繰り・規制・訴訟・内部統制を読んだ。23校は認定を維持し連邦支援参加資格があり、9か月営業CF61.515百万ドル、現金20.627百万ドル、リボルバー借入10百万ドル/未使用115百万ドル、不動産担保借入約15百万ドル、流動性約135.6百万ドルを確認。自社株買いによる契約違反は11月6日貸し手の明示的免除で解消、将来買戻しには流動性25百万ドル超等の制約。開示統制は会社評価で有効。現在の事業継続・資金調達・認定資格について重大な毀損が成立したとする根拠はこれらの内容から認めないため仮想審査を継続する。これは無リスク認定ではない。Bacha証券集団訴訟はQ1説明の虚偽を主張し損失額は推定不能、会社の否認を無実の証明にしない。既存の確定した会計誤謬との開示は確認できず、訴訟の帰結は未確定。Title IV資金依存約85%、2027年7月施行の認定規則影響は会社も評価中、設備投資67.37百万ドルで営業CFを超過、貸倒・生徒募集・新校損失リスクを残す。今後具体的な悪化開示があれば各時刻の既存SEC再検査と撤退規約を適用。 12/7再確認：当日取得10-Qの同一内容と現在のSEC収集一覧を照合。会社IRの最新12/2行事発表も実際に読み、上記審査を変更する財務・規制上の新事実は確認されなかった。 第2: 売上見通し6.00–6.05億に引上げ、入学開始14.2%増。一方8/10−24.93%は入学実績の悪化。11/9の10-QにQ1財務実績について重要な虚偽・誤解を招く説明とのBacha訴訟、金額見積もれず。違法確定ではないが一時性と非毀損をともに保留。11/9から29日。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm",
+      "evidence_sha256": "b044cf78c2b8643b7136d21d6e5e0aaec1d137e8bb0c485cf0e920b194a926b0",
+      "published_at": "2026-11-09T21:18:52.000Z",
+      "excerpt": "PARSIPPANY, N.J., November 9, 2026",
+      "value": true,
+      "rationale": "12/8の米国営業日を対象に、前回正式発表2026-11-09、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": true,
+        "decline_explanation_verified": true,
+        "no_material_business_impairment": true,
+        "next_earnings": true
+      },
+      "reasons": {
+        "guidance_not_lowered": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 8/10と11/9の同一FY2026売上予想590–600百万ドル→600–605百万ドルの引上げ、EBITDA・EPS据え置きを当日取得した同じ公式本文で照合。入学者予想は10–14%→10–12%に縮小しており留保。12/7の会社IRニュース一覧の最新12/2はキャンパスでの非営利団体行事で、本文を確認した。新たな業績見通し変更を示す内容ではない。https://investors.lincolneducationalservices.com/news-releases",
+        "decline_explanation_verified": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 8月10日公式資料はQ2入学者伸び率が想定約10%に対し約1%となった原因を申込から入学への転換・初日出席の低下と説明。同日株価は保存日足の8月7日終値40.99から8月10日30.77へ下落。11月9日正式資料では入学者+14.2%、転換率が従来水準へ改善、売上予想引上げを確認した。よって下落の具体的な業務要因について回復を伴う一時的要因と審査判断する。株価下落の全因果を会社が断定した資料ではなく、その関連付けはCodexの推論。9月の証券訴訟や入学者ガイダンス上限縮小など残存要因があり、全下落の解消や反発継続を保証しない。 12/7再確認：前回に完了した8月下落要因と11月回復の審査を参照し、当日取得本文の同一説明・実績を照合。新しい下落理由を推測して追加したものではない。",
+        "no_material_business_impairment": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Qの債務注記・後発事象・資金繰り・規制・訴訟・内部統制を読んだ。23校は認定を維持し連邦支援参加資格があり、9か月営業CF61.515百万ドル、現金20.627百万ドル、リボルバー借入10百万ドル/未使用115百万ドル、不動産担保借入約15百万ドル、流動性約135.6百万ドルを確認。自社株買いによる契約違反は11月6日貸し手の明示的免除で解消、将来買戻しには流動性25百万ドル超等の制約。開示統制は会社評価で有効。現在の事業継続・資金調達・認定資格について重大な毀損が成立したとする根拠はこれらの内容から認めないため仮想審査を継続する。これは無リスク認定ではない。Bacha証券集団訴訟はQ1説明の虚偽を主張し損失額は推定不能、会社の否認を無実の証明にしない。既存の確定した会計誤謬との開示は確認できず、訴訟の帰結は未確定。Title IV資金依存約85%、2027年7月施行の認定規則影響は会社も評価中、設備投資67.37百万ドルで営業CFを超過、貸倒・生徒募集・新校損失リスクを残す。今後具体的な悪化開示があれば各時刻の既存SEC再検査と撤退規約を適用。 12/7再確認：当日取得10-Qの同一内容と現在のSEC収集一覧を照合。会社IRの最新12/2行事発表も実際に読み、上記審査を変更する財務・規制上の新事実は確認されなかった。",
+        "next_earnings": "12/8の米国営業日を対象に、前回正式発表2026-11-09、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        null,
+        null,
+        true
+      ],
+      "reason": "売上見通し6.00–6.05億に引上げ、入学開始14.2%増。一方8/10−24.93%は入学実績の悪化。11/9の10-QにQ1財務実績について重要な虚偽・誤解を招く説明とのBacha訴訟、金額見積もれず。違法確定ではないが一時性と非毀損をともに保留。11/9から29日。",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042810/ef20080572_10q.htm",
+        "https://investors.lincolneducationalservices.com/index.php/events-and-presentations/upcoming-events",
+        "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1286613/000114036126042792/ef20085242_ex99-1.htm"
+      ],
+      "values": [
+        true,
+        null,
+        null,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

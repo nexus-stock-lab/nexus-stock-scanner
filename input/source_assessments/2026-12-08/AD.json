@@ -4,25 +4,79 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "8c9a77afbf4ada6eb8267cd42b90331012ef1ed453eb8ac68d8549dc26f3f31e",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:02:34.257059+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/821130/000082113026000051/arrayq320268kex991.htm",
+      "evidence_sha256": "f172ba463e429c7251896c9b3e5eaadaed7cd317356b355b04d6151a98165e5c",
+      "published_at": "2026-11-06T12:34:30.000Z",
+      "excerpt": "Affirms guidance for 2026",
+      "value": true,
+      "rationale": "11/6のQ3で2026見通しを維持。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/7の周波数売却契約、直近の特別配当と資産売却の影響があり、原系列の下落を一時的と認める比較が不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "excerpt": "disclosure controls and procedures were effective",
+      "rationale": "10-Q統制有効・現金、未使用リボルバーを確認。12/7の新契約は免許資産売却であり未成約の売却総額を営業収益と認めない。",
+      "source": "https://www.sec.gov/Archives/edgar/data/821130/000082113026000052/ad-20260930.htm",
+      "evidence_sha256": "dcd7ed3d9f00f63457a67336e846b1cd3c636153cc7f3806c8a2a64eda83a38d",
+      "published_at": "2026-11-06T12:40:31.000Z",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/7の周波数売却契約、直近の特別配当と資産売却の影響があり、原系列の下落を一時的と認める比較が不足。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": true,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": true,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "11/6のQ3で2026見通しを維持。",
+        "decline_explanation_verified": "12/7の周波数売却契約、直近の特別配当と資産売却の影響があり、原系列の下落を一時的と認める比較が不足。",
+        "no_material_business_impairment": "10-Q統制有効・現金、未使用リボルバーを確認。12/7の新契約は免許資産売却であり未成約の売却総額を営業収益と認めない。",
+        "next_earnings": "12/7の周波数売却契約、直近の特別配当と資産売却の影響があり、原系列の下落を一時的と認める比較が不足。"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        null,
+        true,
+        true
+      ],
+      "reason": "11/6塔賃料見通し維持。12/7の15億ドル周波数売却は契約であり現金受領前。特別配当・事業売却で比較が複雑、同業下落だけで52週下落は説明不足。開示統制有効。11/6から32日。",
+      "sources": [
+        "https://investors.arrayinc.com/news/default.aspx",
+        "https://www.sec.gov/Archives/edgar/data/821130/000082113026000051/ad-20261106.htm",
+        "https://www.sec.gov/Archives/edgar/data/821130/000082113026000051/arrayq320268kex991.htm"
+      ],
+      "values": [
+        true,
+        null,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

@@ -4,25 +4,75 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "b725b5a6b1f1243c7d61096a6f56c8231ddd17f9b18cc31e45212587419fb2e7",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:02:57.031588+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "excerpt": "in compliance with all of its debt covenants",
+      "rationale": "9月末全財務制限条項遵守・開示統制有効。Kiavi統合、金融市場価格と与信流動性リスクあり。",
+      "source": "https://www.sec.gov/Archives/edgar/data/2064124/000162828026074112/figr-20260930.htm",
+      "evidence_sha256": "352922453b628348bc5877f2b5ce09295fd21f6c1f309b89ba51419a742b2b37",
+      "published_at": "2026-11-16T20:13:44.000Z",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": null,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": true,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。",
+        "decline_explanation_verified": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。",
+        "no_material_business_impairment": "9月末全財務制限条項遵守・開示統制有効。Kiavi統合、金融市場価格と与信流動性リスクあり。",
+        "next_earnings": "Q4取扱額・テイクレートを売上予想と区別。11/5暗号資産急落と同時だが、Kiavi買収後の収益構成・信用リスクの寄与が不明。"
+      }
+    },
+    "second": {
+      "value": [
+        null,
+        null,
+        true,
+        true
+      ],
+      "reason": "Q4は融資取扱額と手数料率のみ、売上ガイダンスでない。2/27株価−25.73%を一過性と特定できず。10-Qの手元流動性・財務制限順守。直近11/12から26日、12/9イベントは投資家会議。",
+      "sources": [
+        "https://investors.figure.com/events-presentations/events",
+        "https://www.sec.gov/Archives/edgar/data/2064124/000162828026073077/figr-20261110.htm",
+        "https://www.sec.gov/Archives/edgar/data/2064124/000162828026073077/ex991-pressrelease3q26.htm"
+      ],
+      "values": [
+        null,
+        null,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

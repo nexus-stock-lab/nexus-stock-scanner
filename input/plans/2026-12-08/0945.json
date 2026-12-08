@@ -1,0 +1,588 @@
+{
+  "decision_time_jst": "2026-12-08T23:45:00+09:00",
+  "rules_version": "nexus_rules_20261105_v3",
+  "plans": [
+    {
+      "symbol": "MRCY",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-08T23:45:00+09:00",
+      "prepared_at": "2026-12-08T16:52:24.514655+09:00",
+      "stop_price": 68.01000213623047,
+      "target_price": 90.05999755859375,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 12.40802987447216, 'operating_income': 18534000.0, 'prior_operating_income': -8597000.0}; 11/10決算とSEC提出説明資料にてFY27売上成長は2桁に近い水準から2桁に引上げ、約11億ドルに接近。https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/q1fy27earningspresentati.htm",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "rationale": "12/8に会社IRの予定・ニュースを確認。次回未公表、11/10から28暦日。https://ir.mrcy.com/events-presentations",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-10",
+          "elapsed_calendar_days": 28,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "rationale": "11/4,5の保存日足はMRCY -10.66%/-8.65%、防衛関連BWXT -7.83%/-5.38%。11/4は選挙後の国防予算懸念で防衛大手も同時安。11/10の受注・増収・上方修正は供給停止説に反する。売りの業界要因は合理的推論。個社要因すべてを除外しない。https://www.reuters.com/business/aerospace-defense/defense-firms-fall-democratic-victory-stokes-fears-tighter-pentagon-budget-2026-11-04/",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:MRCY",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:MRCY",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:MRCY",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:MRCY",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MRCY",
+        "period_end": "2026-10-02",
+        "prior_period_end": "2025-09-26",
+        "revenue": 253153000,
+        "prior_revenue": 225209000,
+        "operating_income": 18534000,
+        "prior_operating_income": -8597000,
+        "revenue_tag": "Revenues",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 12.40802987447216,
+          "operating_income": 18534000.0,
+          "prior_operating_income": -8597000.0
+        },
+        "checked_at": "2026-12-08T08:00:37.457135+09:00",
+        "published_at": "2026-11-10T22:06:28.000Z",
+        "evidence_sha256": "7f1e407f18299fe5e1c4e275c44cd22198fdc09422117855ff0f5ebbb45af8cc",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001049521-26-000098"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "a85dcefbe22942d1362c55cc3c0b8a976840e423a5a2c45ac678d589ec22c3a3",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001049521.json",
+        "cik": "0001049521",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/mrcy-20261110.htm",
+            "evidence_sha256": "d4cae5ffda0764bbdd1c834fbb5586a816b00bbdd3239a6d2137ed119e99c40a",
+            "published_at": "2026-11-10T21:01:58.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+            "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1",
+            "published_at": "2026-11-10T21:01:58.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000043/mrcy-20260818.htm",
+            "evidence_sha256": "6b4cf2baee0e3939d014412d85912f643a6080384ca036687b2841e424fe4f1e",
+            "published_at": "2026-08-18T20:01:05.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000043/a2026q4earningsreleaseex.htm",
+            "evidence_sha256": "bdf20d653f03bbc4e45e778ef6fb8f67916ea3aeb0e099afc6f0dd7f793f8be9",
+            "published_at": "2026-08-18T20:01:05.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000098/mrcy-20261002.htm",
+            "evidence_sha256": "b946dc854e640b90d2d45c46faef26bee2bdcb154ec5b7a7bd1ee8955b382b50",
+            "published_at": "2026-11-10T22:06:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000045/mrcy-20260703.htm",
+            "evidence_sha256": "09833f72ff72e4e01c1777cc294e5551c1055f4520b1d05a02e78d182c6f543e",
+            "published_at": "2026-08-18T21:05:10.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000094/mrcy-20261028.htm",
+            "evidence_sha256": "29fa1cc2498cfb10ede505783aecd785c3c856af3f6861152323b6168317bb2d",
+            "published_at": "2026-11-03T21:01:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000081/mrcy-20260918.htm",
+            "evidence_sha256": "40f2a367f02b1e93f87629b274f63f6e2887f9fe76b64a328a7f1654a274b32f",
+            "published_at": "2026-09-18T20:01:41.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MRCY",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "7f1e407f18299fe5e1c4e275c44cd22198fdc09422117855ff0f5ebbb45af8cc",
+        "guidance_not_lowered": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1",
+          "published_at": "2026-11-10T21:01:58.000Z",
+          "excerpt": "we are raising our outlook for fiscal year 2027",
+          "value": true,
+          "rationale": "11/10決算とSEC提出説明資料にてFY27売上成長は2桁に近い水準から2桁に引上げ、約11億ドルに接近。https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/q1fy27earningspresentati.htm",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "decline_explanation_verified": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1",
+          "published_at": "2026-11-10T21:01:58.000Z",
+          "excerpt": "Record Q1 FY27 Bookings of $370 million",
+          "value": true,
+          "rationale": "11/4,5の保存日足はMRCY -10.66%/-8.65%、防衛関連BWXT -7.83%/-5.38%。11/4は選挙後の国防予算懸念で防衛大手も同時安。11/10の受注・増収・上方修正は供給停止説に反する。売りの業界要因は合理的推論。個社要因すべてを除外しない。https://www.reuters.com/business/aerospace-defense/defense-firms-fall-democratic-victory-stokes-fears-tighter-pentagon-budget-2026-11-04/",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "no_material_business_impairment": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000098/mrcy-20261002.htm",
+          "evidence_sha256": "b946dc854e640b90d2d45c46faef26bee2bdcb154ec5b7a7bd1ee8955b382b50",
+          "published_at": "2026-11-10T22:06:28.000Z",
+          "excerpt": "in compliance with all covenants and conditions under the Revolver",
+          "value": true,
+          "rationale": "10-Qで契約遵守と開示統制有効。直近売上増12.4%、受注増48%、黒字。FCF流出24百万ドル、固定価格契約リスクを留保。12/7 IRは製品展示の発表。",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "next_earnings": {
+          "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+          "evidence_sha256": "92a52e9cf5723cde85300948c57679f1ac3fad96c22e41aea826cad628d89ad1",
+          "published_at": "2026-11-10T21:01:58.000Z",
+          "excerpt": "November 10, 2026",
+          "value": true,
+          "rationale": "12/8に会社IRの予定・ニュースを確認。次回未公表、11/10から28暦日。https://ir.mrcy.com/events-presentations",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-10",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "review_packet_sha256": "fba478a6412b23433f017182eaeb089e4ffb6a9e3afaabfab5ce4d1d084cec5b",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-09T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 68.01000213623047,
+        "target_price": 90.05999755859375,
+        "price_date": "2026-12-07",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "RMBS",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-08T23:45:00+09:00",
+      "prepared_at": "2026-12-08T16:52:24.514655+09:00",
+      "stop_price": 62.2599983215332,
+      "target_price": 114.97000122070312,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 22.28185062152337, 'operating_income': 83652000.0, 'prior_operating_income': 63255000.0}; Q4売上レンジ227–233百万ドル。Q3向けレンジとの水準比較ではない。12/7付IR snapshotのニュース一覧・IR決算一覧で現行Q4ガイドを照合。収集した同期間の下方改定を示す資料なし。https://investor.rambus.com/investor-resources/company-snapshot/default.aspx",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "rationale": "10/26公式決算以降43暦日。企業IRのイベント・決算告知と年次プレス一覧で次回正式日の公表を確認できず。https://investor.rambus.com/events-and-presentations/default.aspx",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-10-26",
+          "elapsed_calendar_days": 43,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "rationale": "11/5、RMBS -15.95%。同日メモリ・半導体他社も2桁安、データセンター規制懸念のセクター売りが寄与したとの判断。https://finance.yahoo.com/markets/article/qualcomm-micron-arm-stocks-sink-lead-chip-sector-lower-133100607.html",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:RMBS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:RMBS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:RMBS",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-08.json#daily-bars:RMBS",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-08T16:52:24.514655+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "RMBS",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 218289000,
+        "prior_revenue": 178513000,
+        "operating_income": 83652000,
+        "prior_operating_income": 63255000,
+        "revenue_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 22.28185062152337,
+          "operating_income": 83652000.0,
+          "prior_operating_income": 63255000.0
+        },
+        "checked_at": "2026-12-08T08:01:29.109215+09:00",
+        "published_at": "2026-10-26T20:13:02.000Z",
+        "evidence_sha256": "244d14ef350bf742c2bf1c6d1b945ea05c9912ed8156bdc7613716bac985d65a",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001193125-26-431941"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "8db2424c46b4bb17ba868bb4492ca33881f0edfac4f56a29bab6d847c366ba82",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000917273.json",
+        "cik": "0000917273",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-20261026.htm",
+            "evidence_sha256": "b0ebf16944b4f2d175f4d7bf066d91f300fc84c6ba4ea2ca8e8f219c625cf1ea",
+            "published_at": "2026-10-26T20:07:45.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+            "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee",
+            "published_at": "2026-10-26T20:07:45.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526318063/rmbs-20260727.htm",
+            "evidence_sha256": "b8c546acf5b94c9b9fa8581cc7476dfd4ee0fb56439974f152ddd42c314e2d69",
+            "published_at": "2026-07-27T20:06:16.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526318063/rmbs-ex99_1.htm",
+            "evidence_sha256": "3368f8c00d3a01e7cefdffe6d7cdfc981e53fb89134849e999bb03bf1f62a31e",
+            "published_at": "2026-07-27T20:06:16.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431941/rmbs-20260930.htm",
+            "evidence_sha256": "3815467d4693bbbbd421fd0af5f9fd3b0cb7a9f433b05c922b4047d799f9d734",
+            "published_at": "2026-10-26T20:13:02.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526321000/rmbs-20260630.htm",
+            "evidence_sha256": "6b0a671df20433d815561be5a8f1fbb73f679e99fe844f21e050423a6b7f1807",
+            "published_at": "2026-07-28T20:10:12.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526383630/d80115d8k.htm",
+            "evidence_sha256": "f0aab444d10fcbdc98664a168a7b7e6bcf361abf4939e023f02bc0c39627466f",
+            "published_at": "2026-09-04T20:05:06.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526333887/d122300d8k.htm",
+            "evidence_sha256": "496751594bdd71bb8409226d0e7f4b36433005dc74d8e8a89b65088d20cbf91a",
+            "published_at": "2026-08-05T11:50:45.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "RMBS",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "244d14ef350bf742c2bf1c6d1b945ea05c9912ed8156bdc7613716bac985d65a",
+        "guidance_not_lowered": {
+          "value": true,
+          "rationale": "Q4売上レンジ227–233百万ドル。Q3向けレンジとの水準比較ではない。12/7付IR snapshotのニュース一覧・IR決算一覧で現行Q4ガイドを照合。収集した同期間の下方改定を示す資料なし。https://investor.rambus.com/investor-resources/company-snapshot/default.aspx",
+          "excerpt": "Revenue $227 - $233",
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "published_at": "2026-10-26T20:07:45.000Z",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "decline_explanation_verified": {
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee",
+          "published_at": "2026-10-26T20:07:45.000Z",
+          "excerpt": "Record quarterly revenue of $218.3 million",
+          "value": true,
+          "rationale": "11/5、RMBS -15.95%。同日メモリ・半導体他社も2桁安、データセンター規制懸念のセクター売りが寄与したとの判断。https://finance.yahoo.com/markets/article/qualcomm-micron-arm-stocks-sink-lead-chip-sector-lower-133100607.html",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "no_material_business_impairment": {
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431941/rmbs-20260930.htm",
+          "evidence_sha256": "3815467d4693bbbbd421fd0af5f9fd3b0cb7a9f433b05c922b4047d799f9d734",
+          "published_at": "2026-10-26T20:13:02.000Z",
+          "excerpt": "our disclosure controls and procedures were effective",
+          "value": true,
+          "rationale": "10-Q統制有効。Q3現金・有価証券776.9百万ドル、営業CF102.5百万ドル。顧客集中とライセンス依存は残る。",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "next_earnings": {
+          "value": true,
+          "rationale": "10/26公式決算以降43暦日。企業IRのイベント・決算告知と年次プレス一覧で次回正式日の公表を確認できず。https://investor.rambus.com/events-and-presentations/default.aspx",
+          "excerpt": "October 26, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431918/rmbs-ex99_1.htm",
+          "published_at": "2026-10-26T20:07:45.000Z",
+          "evidence_sha256": "f3ac0d55919967c782ad57ae7a496d06c9a74c1a98afd4afec7af87d50a487ee",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-26",
+          "checked_at": "2026-12-08T16:52:24.003990+09:00"
+        },
+        "review_packet_sha256": "7bbe6896d20cb8ef9f3d25bc98e38c9c0c577992e09935442fd91eae99c46564",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-09T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 62.2599983215332,
+        "target_price": 114.97000122070312,
+        "price_date": "2026-12-07",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "symbol": "OCS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "USNA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AD",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MAT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "NVCR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "QDEL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TDS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "NG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "USAU",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ARVN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "KOP",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GTX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "HL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MAMA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BLSH",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CMRE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "VC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BWXT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "WDFC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "SNDA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TYRA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "UPWK",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MZTI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "RVLV",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FPI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ALG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AGX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "UNCY",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CDE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BCS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PXED",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "VNDA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "VERA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "T",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ING",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AVR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FIGR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TLN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    }
+  ],
+  "prepared_at": "2026-12-08T16:52:24.992914+09:00",
+  "sha256": "b50dca18c2a1bfab81c7d87d4e7d8965eafbd9f53dd90fc583772b2bca5923f9"
+}

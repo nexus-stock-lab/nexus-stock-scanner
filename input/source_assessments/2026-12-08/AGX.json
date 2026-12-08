@@ -4,25 +4,76 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "84b24d00b0ac92db257ee6cf54ce9bcef16b7bf6383a8ce5ece467e126e1e82b",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:02:38.504052+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "excerpt": "our disclosure controls and procedures were effective",
+      "rationale": "10-Q統制有効、Q3売上412.9百万ドル、純利益61.4百万ドル。案件完了により受注残縮小、受注集中と新規契約化がリスク。",
+      "source": "https://www.sec.gov/Archives/edgar/data/100591/000110465926134334/agx-20261031x10q.htm",
+      "evidence_sha256": "6ee77930853a37f1a784d15396b10d48f097277e8e584c6aea0fd7eaf74fb9d0",
+      "published_at": "2026-12-03T21:15:43.000Z",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": null,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": true,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。",
+        "decline_explanation_verified": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。",
+        "no_material_business_impairment": "10-Q統制有効、Q3売上412.9百万ドル、純利益61.4百万ドル。案件完了により受注残縮小、受注集中と新規契約化がリスク。",
+        "next_earnings": "受注残と追加受注の期待は売上ガイダンスではなく、同じ年度の会社売上見通し不変を確定できない。"
+      }
+    },
+    "second": {
+      "value": [
+        null,
+        true,
+        true,
+        true
+      ],
+      "reason": "会社は12/3売上4.13億ドルで過去最高、財務制限条項順守。売上予想が提示されず、受注残は非同義。11/4–5にAI電力需要への市場懸念と株価−16.53%/−10.13%。直近決算5日前。",
+      "sources": [
+        "https://arganinc.com/investor-center",
+        "https://www.fidelity.com/news/article/us-markets/202611041600RTRSNEWSCOMBINED_L6N46L1CJ_1",
+        "https://www.sec.gov/Archives/edgar/data/100591/000110465926134320/agx-20261203x8k.htm",
+        "https://www.sec.gov/Archives/edgar/data/100591/000110465926134320/agx-ex99d1.htm"
+      ],
+      "values": [
+        null,
+        true,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

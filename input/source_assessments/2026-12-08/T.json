@@ -4,25 +4,82 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "d8ab7b948e2baa76e4dce13d0505c88ebb6e6f37fe1ef87e592ff0e5b3f2e36d",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:42.971583+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000370/t-3q2026exhibit991.htm",
+      "evidence_sha256": "9dbd0cb0371318e4fc49a16b013754073f4db6dcf6529e2564e895cef6c79c70",
+      "published_at": "2026-10-21T10:32:08.000Z",
+      "excerpt": "Service revenue growth in the low-single-digit range annually",
+      "value": true,
+      "rationale": "2026–28サービス売上成長の見通しとEPS引上げ。メキシコ売却などの前提変更あり。12/7会社IRはEBITDA改善と他見通しの再確認。https://about.att.com/story/2026/stankey-ubs-conference-summary.html",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "EPS予想引上げの一方、10/21の光回線ARPU低下と10/23の競争激化に対する懸念は個社の持続的収益力にも関わる。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "excerpt": "disclosure controls and procedures were effective",
+      "rationale": "10-Q統制有効。Q4のFCFは約60億ドル見通しを12/7に再確認。負債・統合費負担と顧客単価低下は残存。",
+      "source": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000372/t-20260930.htm",
+      "evidence_sha256": "0bfef48abe94488484b8472219d1023e2d304b90d0618d1d2bfa75259bb414d7",
+      "published_at": "2026-10-21T20:24:22.000Z",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "公式IR（11/30）で1/27/2027寄り前の決算を確認。未発表例外は使用不可。データ側の正規アーカイブでは次回の本文引用を検証できず。https://about.att.com/story/2026/q4-earnings-reminder.html",
+      "date": "2027-01-27",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": true,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": true,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "2026–28サービス売上成長の見通しとEPS引上げ。メキシコ売却などの前提変更あり。12/7会社IRはEBITDA改善と他見通しの再確認。https://about.att.com/story/2026/stankey-ubs-conference-summary.html",
+        "decline_explanation_verified": "EPS予想引上げの一方、10/21の光回線ARPU低下と10/23の競争激化に対する懸念は個社の持続的収益力にも関わる。",
+        "no_material_business_impairment": "10-Q統制有効。Q4のFCFは約60億ドル見通しを12/7に再確認。負債・統合費負担と顧客単価低下は残存。",
+        "next_earnings": "公式IR（11/30）で1/27/2027寄り前の決算を確認。未発表例外は使用不可。データ側の正規アーカイブでは次回の本文引用を検証できず。https://about.att.com/story/2026/q4-earnings-reminder.html"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "12/7会社は2026調整EBITDA見通し引上げ、その他Q3の見通し維持。6月及び10/23のSpaceX参入懸念で通信各社が下落、構造的競争の懸念は残るがセクター要因を実証。営業黒字・条項順守。正式次回1/27で除外期間外。",
+      "sources": [
+        "https://about.att.com/story/2026/stankey-ubs-conference-summary.html",
+        "https://about.att.com/story/2026/q4-earnings-reminder.html",
+        "https://www.reuters.com/business/media-telecom/us-telecom-operators-wobble-after-report-spacex-talks-cell-sites-2026-10-23/",
+        "https://www.sec.gov/Archives/edgar/data/732717/000073271726000370/t-20261021.htm",
+        "https://www.sec.gov/Archives/edgar/data/732717/000073271726000370/t-3q2026exhibit991.htm"
+      ],
+      "values": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

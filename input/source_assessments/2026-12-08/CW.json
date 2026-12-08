@@ -4,25 +4,91 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "1324bd99a60f930f61efbe2526759ca20d1bb9f28393023ffc3ec1a878432251",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:02:52.141102+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "6ba30d4735d5dab56ca865c3d5c65cf5008c9b4db00caa57ff725254a3d96cd0",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%)",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "6ba30d4735d5dab56ca865c3d5c65cf5008c9b4db00caa57ff725254a3d96cd0",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "Total A&D market sales increased 9%",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070951/cw-20260930.htm",
+      "evidence_sha256": "4bf377b9967f117e158040c6feb103dd8747e24c6d11265dd5651fc4d5528370",
+      "published_at": "2026-11-05T20:38:07.000Z",
+      "excerpt": "our disclosure controls and procedures are effective as of September 30, 2026",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "6ba30d4735d5dab56ca865c3d5c65cf5008c9b4db00caa57ff725254a3d96cd0",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "excerpt": "November 4, 2026",
+      "value": true,
+      "rationale": "12/8の米国営業日を対象に、前回正式発表2026-11-04、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": true,
+        "decline_explanation_verified": true,
+        "no_material_business_impairment": true,
+        "next_earnings": true
+      },
+      "reasons": {
+        "guidance_not_lowered": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 11/4発表の2026年通期売上成長率は従来8–9%から8–10%へ上方修正。SECのQ2説明資料と企業IR掲載のQ3発表も照合。https://curtisswright.com/news/press-releases/news-release-details/2026/Curtiss-Wright-Reports-Third-Quarter-2026-Financial-Results-and-Raises-Full-Year-2026-Guidance 前回の根拠・引用を今回の収集本文で再照合。",
+        "decline_explanation_verified": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 事実: 11/19–20にCW終値456.53→440.81ドル、同期間にHEI 338.28→322.80ドル、TDG 1177.44→1121.22ドル。11/20のS&P500は3.7%安。会社は11/19に買戻し枠拡大を発表、Q3の航空宇宙・防衛向け売上は増加。推論: 同業と市場の同時安が主要な寄与要因。個社要因の完全排除ではない。https://stockanalysis.com/stocks/cw/history/ https://twelvedata.com/markets/591203/stock/nyse/hei/historical-data https://finance.yahoo.com/quote/TDG/history/ https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+        "no_material_business_impairment": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Q本文で開示統制有効、債務・信用枠の契約条件を遵守。Q3発表の営業利益1.88億ドルと11月の米海軍向け受注開示を別に照合。防衛契約・事業統合のリスクは残るが、今回の下落と結びつく重大な継続・会計上の毀損を示す材料は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+        "next_earnings": "12/8の米国営業日を対象に、前回正式発表2026-11-04、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "11/4売上成長8–9%→8–10%、受注15%増とFCF1.57億。11/4 CW −9.17%、米防衛予算懸念でLMT/LHX−6.9%他と同方向。資金・財務制限条項順守。直近実発表11/4から34日。",
+      "sources": [
+        "https://curtisswright.com/investor-relations/events-and-presentations",
+        "https://www.reuters.com/business/aerospace-defense/defense-firms-fall-democratic-victory-stokes-fears-tighter-pentagon-budget-2026-11-04/",
+        "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/cw-20261104.htm",
+        "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm"
+      ],
+      "values": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

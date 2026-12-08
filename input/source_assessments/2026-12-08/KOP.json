@@ -4,25 +4,75 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "6d238fb61c89af9747f9968d2082804160de73fa54e5323381c32c8686563602",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:11.574767+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1315257/000131525726000056/a2026q38-kearningsrelease.htm",
+      "evidence_sha256": "b8fce2980a32a9c796f934d976ea139589133c66ca3da6c74ff331f5a1f276d3",
+      "published_at": "2026-11-06T13:13:32.000Z",
+      "excerpt": "Net sales ~$1.9B $1.9 - $2.0B",
+      "value": false,
+      "rationale": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": false,
+        "decline_explanation_verified": null,
+        "no_material_business_impairment": null,
+        "next_earnings": null
+      },
+      "reasons": {
+        "guidance_not_lowered": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+        "decline_explanation_verified": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+        "no_material_business_impairment": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。",
+        "next_earnings": "会社が同年度の売上及び調整EBITDA見通しを引き下げた。"
+      }
+    },
+    "second": {
+      "value": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "reason": "11/6売上19–20億→約19億、調整EBITDA2.4–2.5億→2.20–2.25億、会社固有の最新下方修正と減益、同日−24.39%。11/6から32日。",
+      "sources": [
+        "https://investors.koppers.com/event-calendar",
+        "https://www.sec.gov/Archives/edgar/data/1315257/000131525726000056/kop-20261106.htm",
+        "https://www.sec.gov/Archives/edgar/data/1315257/000131525726000056/a2026q38-kearningsrelease.htm"
+      ],
+      "values": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

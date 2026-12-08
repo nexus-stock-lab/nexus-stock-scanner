@@ -4,25 +4,87 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "e52982dde85acae98af1f66ffa7ed385f267ffdfacf2e2fcacd05ed700d97c96",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:46.986603+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "PJM発電事業者全体の政策感応による11/4の下落を確認。EBITDAとFCFの予想中心値は維持だが同期間の売上見通しを確認できない。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm",
+      "evidence_sha256": "a04b0128f21f8c1d8086bd7fa9e5c5bd929598cc710e524a3203305944265a2f",
+      "published_at": "2026-11-03T13:08:11.000Z",
+      "excerpt": "Third quarter Adjusted EBITDA of $669 million",
+      "value": true,
+      "rationale": "資料のQ3実績と日足を照合。11/4独立発電業界の政策懸念によりTLN -8.54%、VST/NRG約-14%、CEG約-7%。政策リスク残存。https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/11/democratic-election-victories-to-pressure-independent-power-producers-utilities-107710690",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000086/tln-20260930.htm",
+      "evidence_sha256": "2ad61ece3d778d8c53f23f93d53636e1b707aefe1d9deb1127fa78d90afb6fb1",
+      "published_at": "2026-11-03T14:00:03.000Z",
+      "excerpt": "our disclosure controls and procedures were effective",
+      "value": true,
+      "rationale": "9月末統制有効・9か月営業CF490百万ドル。資金調達・借入増とPJM規制リスクを留保。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm",
+      "evidence_sha256": "a04b0128f21f8c1d8086bd7fa9e5c5bd929598cc710e524a3203305944265a2f",
+      "published_at": "2026-11-03T13:08:11.000Z",
+      "excerpt": "November 3, 2026",
+      "value": true,
+      "rationale": "米国12/8は11/3決算から35日。会社IR予定・ニュースに次回正式日の掲載なし。https://ir.talenenergy.com/news-events/events",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": null,
+        "decline_explanation_verified": true,
+        "no_material_business_impairment": true,
+        "next_earnings": true
+      },
+      "reasons": {
+        "guidance_not_lowered": "PJM発電事業者全体の政策感応による11/4の下落を確認。EBITDAとFCFの予想中心値は維持だが同期間の売上見通しを確認できない。",
+        "decline_explanation_verified": "資料のQ3実績と日足を照合。11/4独立発電業界の政策懸念によりTLN -8.54%、VST/NRG約-14%、CEG約-7%。政策リスク残存。https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/11/democratic-election-victories-to-pressure-independent-power-producers-utilities-107710690",
+        "no_material_business_impairment": "9月末統制有効・9か月営業CF490百万ドル。資金調達・借入増とPJM規制リスクを留保。",
+        "next_earnings": "米国12/8は11/3決算から35日。会社IR予定・ニュースに次回正式日の掲載なし。https://ir.talenenergy.com/news-events/events"
+      }
+    },
+    "second": {
+      "value": [
+        null,
+        true,
+        true,
+        true
+      ],
+      "reason": "2026 EBITDA、FCF見通し確認、売上の予測は別。11/4 −8.54%は電力・データセンター需要株安と整合。FCF改善、10-Q開示統制有効。11/3から35日。",
+      "sources": [
+        "https://ir.talenenergy.com/news-events/events",
+        "https://www.fidelity.com/news/article/us-markets/202611041600RTRSNEWSCOMBINED_L6N46L1CJ_1",
+        "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/tln-20261103.htm",
+        "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000084/a20261103q32026earningsrel.htm"
+      ],
+      "values": [
+        null,
+        true,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }

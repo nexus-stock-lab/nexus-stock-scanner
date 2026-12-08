@@ -4,25 +4,92 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "financial_evidence_sha256": "28d28bdb7b40f8ae52c3edd78f9305280b43423e1e408f4ee4516eba49ca7896",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-08T16:52:24.003990+09:00",
   "generated_at": "2026-12-08T08:03:07.134172+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+      "evidence_sha256": "0ce1708040511fdcbed5e5c9a98ff366b608f94ed5e7f4f0bc1d6848ce664970",
+      "published_at": "2026-11-03T13:12:48.000Z",
+      "excerpt": "For the fourth quarter of 2026, IPG expects revenue of $265 million to $295 million",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 12/2時点の企業IRとSECの最新版に11/3公表Q4レンジからの下方修正なし。8月の同幅はQ3の別期間。調整粗利率レンジは前四半期比0.5pt低く、企業固有リスクに残す。https://investor.ipgphotonics.com/news/ 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+      "evidence_sha256": "0ce1708040511fdcbed5e5c9a98ff366b608f94ed5e7f4f0bc1d6848ce664970",
+      "published_at": "2026-11-03T13:12:48.000Z",
+      "excerpt": "fourth consecutive quarter of double-digit year-over-year revenue growth",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 11/20 IPGP−8.29%、S&P500−3.7%、Nasdaq−5.3%。半導体・AI関連安の寄与が合理的。Q3の産業・先端ソリューションの増収、12/2時点公表ニュースを別に照合。全下落を市場要因に帰さない。https://finance.yahoo.co.jp/quote/IPGP/history https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000182/ipgp-20260930.htm",
+      "evidence_sha256": "0c6fcda471539929098cd856b5969d7d84f0088838f9b05bddf447b0dd249886",
+      "published_at": "2026-11-03T21:31:26.000Z",
+      "excerpt": "our disclosure controls and procedures are effective",
+      "value": true,
+      "rationale": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Qで開示統制有効。企業IRでQ3営業CF$46m、ベラルーシ売却関連減損、買収統合・関税の残存リスクは明示。重大継続困難は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm",
+      "evidence_sha256": "0ce1708040511fdcbed5e5c9a98ff366b608f94ed5e7f4f0bc1d6848ce664970",
+      "published_at": "2026-11-03T13:12:48.000Z",
+      "excerpt": "November 3, 2026",
+      "value": true,
+      "rationale": "12/8の米国営業日を対象に、前回正式発表2026-11-03、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03",
+      "checked_at": "2026-12-08T16:52:24.003990+09:00"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-09T05:45:00+09:00",
+  "independent_review": {
+    "first": {
+      "reviewer": "codex-primary",
+      "assessed": "2026-12-08T16:49:48.082820+09:00",
+      "outcomes": {
+        "guidance_not_lowered": true,
+        "decline_explanation_verified": true,
+        "no_material_business_impairment": true,
+        "next_earnings": true
+      },
+      "reasons": {
+        "guidance_not_lowered": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 12/2時点の企業IRとSECの最新版に11/3公表Q4レンジからの下方修正なし。8月の同幅はQ3の別期間。調整粗利率レンジは前四半期比0.5pt低く、企業固有リスクに残す。https://investor.ipgphotonics.com/news/ 前回の根拠・引用を今回の収集本文で再照合。",
+        "decline_explanation_verified": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 11/20 IPGP−8.29%、S&P500−3.7%、Nasdaq−5.3%。半導体・AI関連安の寄与が合理的。Q3の産業・先端ソリューションの増収、12/2時点公表ニュースを別に照合。全下落を市場要因に帰さない。https://finance.yahoo.co.jp/quote/IPGP/history https://apnews.com/article/c10b797a17c2acf37924d834efebe135 前回の根拠・引用を今回の収集本文で再照合。",
+        "no_material_business_impairment": "当日researchの同一公式本文と現在のIRを再照合。過去審査の基礎事実: 10-Qで開示統制有効。企業IRでQ3営業CF$46m、ベラルーシ売却関連減損、買収統合・関税の残存リスクは明示。重大継続困難は確認されない。 前回の根拠・引用を今回の収集本文で再照合。",
+        "next_earnings": "12/8の米国営業日を対象に、前回正式発表2026-11-03、60暦日内。公式IR予定一覧と公表資料で次回発表日の掲載を確認できず。"
+      }
+    },
+    "second": {
+      "value": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "reason": "Q4当初売上2.65–2.95億、直前Q3ガイドと同水準で改定減を示す開示なし。5/5−25.74%は和解費用1350万ドル・関税等。TRUMPF係争解消、最新Q3売上15%増、制限条項順守。11/3から35日、3/2はInvestor Day。",
+      "sources": [
+        "https://investor.ipgphotonics.com/overview/default.aspx",
+        "https://investor.ipgphotonics.com/news/news-details/2026/IPG-Photonics-Announces-Global-Settlement-of-Patent-Litigation-With-TRUMPF/default.aspx",
+        "https://uk.investing.com/news/company-news/ipg-photonics-q1-2026-slides-strong-growth-offset-by-tariff-concerns-93CH-4651036",
+        "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp-20261103.htm",
+        "https://www.sec.gov/Archives/edgar/data/1111928/000111192826000178/ipgp09302026exhibit991.htm"
+      ],
+      "values": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "agreement_policy": "Only concordant positive answers may authorize a new paper plan."
   }
 }
