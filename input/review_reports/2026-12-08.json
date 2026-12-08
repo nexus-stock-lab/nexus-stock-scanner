@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "39a49f41b8129abc81f81bc609dc9b3a6393b778fae8698972624aac21c5ee8f",
   "decision_time_jst": "2026-12-08T23:45:00+09:00",
-  "observed_at": "2026-12-08T11:57:24.124553+09:00",
+  "observed_at": "2026-12-08T16:33:06.600167+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1655,5 +1655,135 @@
     "HL",
     "WDFC",
     "AGX"
-  ]
+  ],
+  "automated_review": {
+    "kind": "AUTOMATED_SEMANTIC_REVIEW",
+    "observed_at": "2026-12-08T16:30:23.486532+09:00",
+    "reviewer_id": "gemini-delegated",
+    "model": "gemini-3.8-flash",
+    "results": [
+      {
+        "symbol": "HL",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
+      },
+      {
+        "symbol": "WDFC",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
+      },
+      {
+        "symbol": "AGX",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AD",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MAT",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KOP",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MRCY",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RVLV",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RMBS",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VNDA",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "T",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FIGR",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TLN",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LINC",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "COLL",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CTRI",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CW",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "IPGP",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_429",
+        "attempted_roles": []
+      }
+    ],
+    "may_register": false,
+    "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
+  }
 }
