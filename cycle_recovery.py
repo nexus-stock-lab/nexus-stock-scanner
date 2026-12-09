@@ -56,6 +56,12 @@ def recover_preparation(now, root=Path('input'), *, command=subprocess.run):
 def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed=False):
     day = now.astimezone(NY).date()
     slots = session_slots(day)
+    # After the final live window, early research belongs to the next NY
+    # session. Never skip a still-reconcilable checkpoint to follow it.
+    if not any(at <= now < registration_expires(at) and plan_path(root,at).exists()
+               and not receipt_path(root,at).exists() for at in slots):
+        day = next_slot(now).astimezone(NY).date()
+        slots = session_slots(day)
     if not slots or not (root/'research'/f'{day}.json').is_file():
         return None
     targets = [at for at in slots if upstream_started < at + SIP_DELAY + RETRY_DELAY
@@ -153,7 +159,7 @@ def main(started):
         return
     now = datetime.now(JST)
     expires = at if wake < at else registration_expires(at)
-    if session_date(now) != session_date(at) or now >= expires:
+    if now >= expires or (session_date(now) != session_date(at) and next_slot(now) != at):
         print('CHECKPOINT_WAKE_EXPIRED')
         return
     if scan_busy():

@@ -8,7 +8,7 @@ from paper_engine import run,digest
 
 def prepare_next(now,root=Path('input'),out=Path('output'),clock=None):
     at=next_slot(now)
-    if session_date(at)!=session_date(now):
+    if session_date(at)!=session_date(now) and not (root/'research'/f'{session_date(at)}.json').is_file():
         return {'status':'WAIT_NEXT_US_SESSION','next_checkpoint_jst':at.isoformat()}
     report=prepare_plans(now,root,out,at=at,rolling=True,publish=False)
     completed=clock() if clock else now
