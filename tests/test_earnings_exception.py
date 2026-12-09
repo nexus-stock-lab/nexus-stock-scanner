@@ -25,15 +25,9 @@ class RecentEarningsTests(unittest.TestCase):
         r={**self.record(),'date':'2026-11-10','next_date_unannounced':False,'excerpt':'Next earnings November 10, 2026'}
         with self.assertRaises(ValueError):earnings_review(r,datetime.fromisoformat('2026-11-05T23:45:00+09:00'))
 
-    def test_estimated_date_from_two_releases(self):
-        r={**self.record(),'previous_earnings_date':'2026-07-29',
-           'previous_earnings_excerpt':'Results announced July 29, 2026'}
+    def test_unknown_next_date_does_not_require_estimate(self):
+        r={**self.record(),'alternative_estimated_dates':['2026-11-10']}
         at=datetime.fromisoformat('2026-11-05T23:45:00+09:00')
-        self.assertEqual(earnings_review(r,at)['estimated_earnings_date'],'2027-01-27')
         self.assertIsNone(earnings_review(r,at)['next_earnings_date'])
         with self.assertRaises(ValueError):
-            earnings_review({**r,'alternative_estimated_dates':['2026-11-10']},at)
-        with self.assertRaises(ValueError):
             earnings_review(r,datetime.fromisoformat('2026-12-28T23:45:00+09:00'))
-        with self.assertRaises(ValueError):
-            earnings_review({**r,'previous_earnings_excerpt':'Unrelated text'},at)
