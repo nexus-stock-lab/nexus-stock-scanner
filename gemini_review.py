@@ -31,12 +31,8 @@ Return all four assertions as SUPPORTED, CONTRADICTED, or UNKNOWN, with exact ve
 3 no_material_business_impairment: evidence must address latest disclosures, guidance cuts,
    going-concern, bankruptcy and major accounting problems. Missing keywords NEVER proves absence.
    The supplied selection may be incomplete; use UNKNOWN if the scope is inadequate.
-4 next_earnings: an explicitly announced future earnings release date (not an SEC filing date,
-   past quarter end, dividend date or estimate); date must be YYYY-MM-DD and cited.
-The date field MUST be the empty string for the first three assertions.
-For next_earnings, date MUST also be the empty string when verdict is UNKNOWN or CONTRADICTED.
-ONLY next_earnings with verdict SUPPORTED may have a non-empty date, an announced future YYYY-MM-DD.
-Do not put a publication date, quarter end, or guidance period into any date field.
+4 next_earnings: cite the announced next earnings date, or if unannounced cite the latest actual earnings release date within 60 calendar days. Never estimate. Use YYYY-MM-DD. Explain whether the date is past actual results or an announced future release.
+The date field MUST be empty for the first three assertions and for UNKNOWN or CONTRADICTED.
 UNKNOWN requires a reason, and may have zero citations. Every other verdict needs citations.
 Each citation references a supplied document id and an exact excerpt, not an invented URL.
 Return only schema JSON. These are provisional machine assessments, never approved trade checks.
@@ -156,7 +152,7 @@ def validate_assessment(value,bundle):
         if item['name']=='next_earnings' and item['verdict']=='SUPPORTED':
             try:day=datetime.strptime(item['date'],'%Y-%m-%d').date()
             except ValueError:raise ReviewBlocked('INVALID_EARNINGS_DATE') from None
-            if day<datetime.fromisoformat(bundle['decision_time_jst']).astimezone(ZoneInfo('America/New_York')).date():
+            if (datetime.fromisoformat(bundle['decision_time_jst']).astimezone(ZoneInfo('America/New_York')).date()-day).days>60:
                 raise ReviewBlocked('STALE_EARNINGS_DATE')
             spellings=(day.isoformat(),day.strftime('%B ')+str(day.day)+day.strftime(', %Y'),
                        day.strftime('%b ')+str(day.day)+day.strftime(', %Y'),f'{day.month}/{day.day}/{day.year}')
