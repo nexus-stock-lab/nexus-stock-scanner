@@ -111,21 +111,6 @@ def earnings_review(record, at):
         raise ValueError('last announced results outside 60-calendar-day window')
     if date.fromisoformat(last)>datetime_from_publication(record['published_at']):
         raise ValueError('last results date is later than its evidence publication')
-    if record.get('previous_earnings_date'):
-        previous = date.fromisoformat(quoted_earnings_date({
-            'date':record['previous_earnings_date'],
-            'excerpt':record['previous_earnings_excerpt']}))
-        latest = date.fromisoformat(last)
-        if previous >= latest:
-            raise ValueError('previous earnings must precede latest results')
-        estimated = latest + (latest - previous)
-        alternatives = [date.fromisoformat(x) for x in record.get('alternative_estimated_dates', [])]
-        estimated = min([estimated] + alternatives)
-        if not earnings_clear(estimated.isoformat(), at):
-            raise ValueError('inside estimated 3-session earnings exclusion window')
-        return {**result,'policy':'UNANNOUNCED_ESTIMATED_DATE_60D',
-                'last_earnings_date':last,'elapsed_calendar_days':age,
-                'next_earnings_date':None,'estimated_earnings_date':estimated.isoformat()}
     return {**result,'policy':'UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D',
             'last_earnings_date':last,'elapsed_calendar_days':age,
             'next_earnings_date':None}
