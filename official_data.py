@@ -556,6 +556,14 @@ def verify_review_documents(review, root, names=None, financials=None):
                 raise ValueError('official SEC document entity mismatch')
             if financials is None and document.get('issuer_symbol')!=review['symbol']:
                 raise ValueError('official SEC document issuer not bound')
+        elif document.get('source_kind') == 'VERIFIED_PUBLIC_NEWS':
+            if (url.scheme != 'https' or url.netloc not in
+                    ('finance.yahoo.com', 'www.reuters.com', 'reuters.com',
+                     'www.businesswire.com', 'www.globenewswire.com', 'www.prnewswire.com')
+                    or not url.path or url.fragment
+                    or document.get('issuer_symbol') != review['symbol']
+                    or document.get('public_source_verified') is not True):
+                raise ValueError('public news provenance mismatch')
         else:
             from issuer_ir import verify_document
             if not verify_document(review['symbol'],document):
@@ -566,6 +574,7 @@ def verify_review_documents(review, root, names=None, financials=None):
             raise ValueError('official document publication metadata mismatch')
         if timestamp_ns(document['retrieved_at']) > timestamp_ns(item['checked_at']):
             raise ValueError('review precedes source acquisition')
-        if document.get('official_source_verified') is not True:
-            raise ValueError('issuer/SEC official source not verified')
+        if document.get('source_kind') != 'VERIFIED_PUBLIC_NEWS' or url.netloc == 'www.sec.gov':
+            if document.get('official_source_verified') is not True:
+                raise ValueError('issuer/SEC official source not verified')
     return review
