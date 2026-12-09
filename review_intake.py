@@ -13,7 +13,7 @@ from pathlib import Path
 from historical_probe import timestamp_ns
 from official_data import verify_review_documents
 from paper_engine import digest
-from strategy_rules import VERSION, checked
+from strategy_rules import VERSION, checked, earnings_review
 
 NAMES=('guidance_not_lowered','decline_explanation_verified',
        'no_material_business_impairment','next_earnings')
@@ -79,8 +79,10 @@ def load_confirmed_review(symbol,financials,at,now,root=Path('input'),session_sc
         if not isinstance(item,dict) or item.get('checked_at')!=packet['reviewed_at']:
             raise ValueError('review packet assertion review time mismatch')
         checked(item,at)
-        if name=='next_earnings' and not isinstance(item.get('date'),str):
-            raise ValueError('review packet earnings date missing')
+        if name=='next_earnings':
+            if item.get('date') is not None and not isinstance(item['date'],str):
+                raise ValueError('review packet earnings date invalid')
+            earnings_review(item,at)
     review={'symbol':symbol,'rules_version':VERSION,
             'financial_evidence_sha256':packet['financial_evidence_sha256'],
             **assertions,'review_packet_sha256':digest(packet),
