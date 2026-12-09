@@ -93,7 +93,17 @@ def assertions_from_proof(proof):
             citation=a['citations'][0];doc=docs[citation['document_id']]
             item.update(source=doc['source'],evidence_sha256=citation['document_id'],
                 excerpt=citation['excerpt'],published_at=doc['published_at'],checked_at=proof['checked_at'])
-            if name=='next_earnings':item['date']=a['date']
+            if name=='next_earnings':
+                from datetime import date
+                from zoneinfo import ZoneInfo
+                day=date.fromisoformat(a['date'])
+                decision_day=datetime.fromisoformat(bundle['decision_time_jst']).astimezone(ZoneInfo('America/New_York')).date()
+                if day<decision_day:
+                    item.update(date='',next_date_unannounced=True,last_earnings_date=a['date'])
+                    from strategy_rules import earnings_review
+                    earnings_review(item,datetime.fromisoformat(bundle['decision_time_jst']))
+                else:
+                    item['date']=a['date']
         assertions[name]=item
     return assertions
 
