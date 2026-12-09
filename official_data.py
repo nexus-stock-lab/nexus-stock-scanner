@@ -577,4 +577,27 @@ def verify_review_documents(review, root, names=None, financials=None):
         if document.get('source_kind') != 'VERIFIED_PUBLIC_NEWS' or url.netloc == 'www.sec.gov':
             if document.get('official_source_verified') is not True:
                 raise ValueError('issuer/SEC official source not verified')
+    if names is None or 'next_earnings' in names:
+        earnings = review.get('next_earnings', {})
+        if earnings.get('previous_earnings_date'):
+            prior = earnings.get('previous_earnings_evidence')
+            if not isinstance(prior, dict) or prior.get('excerpt') != earnings.get('previous_earnings_excerpt'):
+                raise ValueError('previous earnings requires archived evidence')
+            if timestamp_ns(prior['checked_at']) > timestamp_ns(earnings['checked_at']):
+                raise ValueError('previous earnings evidence checked too late')
+            verify_review_documents({**review, 'previous_earnings': prior}, root,
+                                    names=('previous_earnings',), financials=financials)
+        dates = earnings.get('alternative_estimated_dates', [])
+        evidence = earnings.get('alternative_estimated_evidence', [])
+        if len(dates) != len(evidence):
+            raise ValueError('alternative estimates require archived evidence')
+        if dates:
+            from strategy_rules import quoted_earnings_date
+            for day, item in zip(dates, evidence):
+                if quoted_earnings_date({**item, 'date': day}) != day:
+                    raise ValueError('alternative estimated date mismatch')
+                if timestamp_ns(item['checked_at']) > timestamp_ns(earnings['checked_at']):
+                    raise ValueError('alternative estimate checked too late')
+                verify_review_documents({**review, 'estimated_earnings': item}, root,
+                                        names=('estimated_earnings',), financials=financials)
     return review
