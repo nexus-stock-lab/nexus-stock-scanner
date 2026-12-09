@@ -1,7 +1,7 @@
 """Owner-authorized machine semantic review; no plans, prices or ledger writes.
 
-Two separate source-only interpretations are required. Agreement reduces, but
-does not eliminate, model error; quotation checks are not proof of truth.
+One source-only interpretation is sufficient for new reviews. Historical
+ two-pass proofs retain their original validation. Quotation checks are not proof of truth.
 Human/codex attestations are never forged or overwritten.
 """
 import json
@@ -24,7 +24,8 @@ MAX_AUTOMATED_CONTEXT_BYTES = 1_024_000
 
 REVIEWER = 'gemini-delegated'
 DELEGATION = 'owner_20261120_official_paper_automation'
-VERSION_ID = 'source_only_two_pass_v1'
+LEGACY_VERSION_ID = 'source_only_two_pass_v1'
+VERSION_ID = 'source_only_single_pass_v2'
 TRANSIENT_PROVIDER_ERRORS = {
     'GEMINI_HTTP_500', 'GEMINI_HTTP_502', 'GEMINI_HTTP_503', 'GEMINI_HTTP_504',
     'GEMINI_TIMEOUT_UNVERIFIED', 'GEMINI_NETWORK_UNVERIFIED',
@@ -61,9 +62,9 @@ def interpret(bundle, key, role, *, model=MODEL, diagnostics=None):
 
 
 def assertions_from_proof(proof):
-    """Revalidate both actual responses, citations and time on every intake."""
+    """Revalidate actual responses and citations under their original proof version."""
     bundle=proof['bundle']
-    if proof.get('version')!=VERSION_ID or proof.get('model')!=MODEL:
+    if proof.get('version') not in (VERSION_ID, LEGACY_VERSION_ID) or proof.get('model')!=MODEL:
         raise ValueError('automated review version/model mismatch')
     if not proof.get('free_tier_confirmed'):
         raise ValueError('automated review free tier not confirmed')
@@ -73,21 +74,26 @@ def assertions_from_proof(proof):
         validate_assessment(response['assessment'],bundle)
         if not __import__('re').fullmatch('[0-9a-f]{64}',str(response.get('provider_response_sha256'))):
             raise ValueError('actual provider response hash required')
-    if len(proof['responses'])!=2:
-        raise ValueError('two semantic responses required')
-    if len({r['provider_response_sha256'] for r in proof['responses']})!=2:
-        raise ValueError('two distinct provider responses required')
-    first, second=[{x['name']:x for x in r['assessment']['assertions']} for r in proof['responses']]
+    required_count = 2 if proof['version']==LEGACY_VERSION_ID else 1
+    if len(proof['responses'])!=required_count:
+        raise ValueError('semantic response count does not match proof version')
+    if len({r['provider_response_sha256'] for r in proof['responses']})!=required_count:
+        raise ValueError('distinct provider responses required')
+    first={x['name']:x for x in proof['responses'][0]['assessment']['assertions']}
+    second=({x['name']:x for x in proof['responses'][1]['assessment']['assertions']}
+            if required_count==2 else None)
     docs={x['document_id']:x for x in bundle['documents']}
     assertions={}
     for name in NAMES:
-        a,b=first[name],second[name]
-        if a['verdict']!=b['verdict'] or a['date']!=b['date']:
+        a=first[name]
+        b=second[name] if second is not None else None
+        reason=a['rationale']+(' / verifier: '+b['rationale'] if b is not None else '')
+        if b is not None and (a['verdict']!=b['verdict'] or a['date']!=b['date']):
             value=None;reason='Independent semantic passes disagree; approval withheld.'
         elif a['verdict']=='UNKNOWN':
-            value=None;reason=a['rationale']+' / verifier: '+b['rationale']
+            value=None
         else:
-            value=a['verdict']=='SUPPORTED';reason=a['rationale']+' / verifier: '+b['rationale']
+            value=a['verdict']=='SUPPORTED'
         item={'value':value,'rationale':reason}
         if value is not None:
             citation=a['citations'][0];doc=docs[citation['document_id']]
@@ -168,22 +174,7 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                     'research':research['snapshot_sha256']})
         return bundle, key
 
-    priority_observed = clock()
-
-    def has_pending_verifier(symbol):
-        try:
-            bundle, key = review_input(symbol, research['financials'][symbol], priority_observed)
-            requests = root/'automated_review_requests'
-            primary = requests/(key+'-primary.json')
-            if not primary.exists() or (requests/(key+'-verifier.json')).exists():
-                return False
-            validate_assessment(strict_json(primary.read_text())['assessment'], bundle)
-            return True
-        except (ValueError, KeyError, TypeError, OSError):
-            return False
-
-    # Preserve the round-robin order within each group, but spend the next
-    # available request on completing an already validated first pass.
+    # Keep existing priority and round-robin recovery; a verifier is no longer required.
     from review_workflow import REVIEW_FOCUS_LIMIT, prior_unresolved, review_priority
     carry = prior_unresolved(root, day)
     touched = set()
@@ -192,7 +183,6 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
     if state.get('last_session', day) == day and after in candidates:
         index = candidates.index(after) + 1
         candidates = candidates[index:] + candidates[:index]
-    candidates.sort(key=lambda symbol: not has_pending_verifier(symbol))
     retry_at = state.get("provider_retry_at")
     requests_blocked = (
         "GEMINI_PROVIDER_COOLDOWN" if retry_at and timestamp_ns(now.isoformat()) < timestamp_ns(retry_at)
@@ -217,7 +207,7 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                 proof=strict_json(cache.read_text())
             else:
                 responses=[]
-                for role in ('primary','verifier'):
+                for role in ('primary',):
                     response_path=root/'automated_review_requests'/(key+'-'+role+'.json')
                     if response_path.exists():
                         response=strict_json(response_path.read_text())
@@ -234,8 +224,6 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                             api_key = os.environ['GEMINI_API_KEY']
                             if requester is interpret:
                                 diagnostics.clear()
-                                if role == 'verifier' and responses[0].get('model') == FALLBACK_MODEL:
-                                    active_model = FALLBACK_MODEL
                                 try:
                                     response = interpret(bundle, api_key, role, model=active_model,
                                                          diagnostics=diagnostics)

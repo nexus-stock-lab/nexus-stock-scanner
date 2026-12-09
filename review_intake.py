@@ -2,7 +2,7 @@
 
 This is a repository-authored review interface. Raw SHADOW responses are not
 promoted. Owner-authorized machine reviews require a separately verified
-two-pass semantic receipt and retain their actual machine reviewer identity.
+versioned semantic receipt and retain their actual machine reviewer identity.
 It verifies provenance and binding, not the truth of a reviewer's reasoning.
 No orders, ledger updates, network access or automatic semantic clearance.
 """

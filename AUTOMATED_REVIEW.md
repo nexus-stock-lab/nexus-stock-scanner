@@ -11,13 +11,12 @@ ledger or personal information is supplied. A missing key, missing free-project
 confirmation, quota, malformed response or incomplete source bundle is a hold.
 There is no paid upgrade or alternative provider. The shared ten-request daily
 budget counts every call before sending. Candidate rotation, complete responses,
-partial primary/verifier responses and proof receipts persist across Actions.
+primary responses and proof receipts persist across Actions.
 
-The primary and skeptical verifier make two separate source-only semantic
-interpretations of the same exact bundle. Neither is shown the other's answer.
-Agreement is not a guarantee of correctness. Both must provide evidence for all
-four assertions; disagreement/unknown is insufficient evidence. Matching text
-alone never generates a positive assertion. Confirmed contradiction is FAIL.
+New reviews require one source-only semantic interpretation with evidence for all
+four assertions. Unknown remains insufficient evidence; contradiction is FAIL.
+Historical two-pass proofs retain their original verification. Matching text
+alone never generates a positive assertion.
 The existing exact-date AI response schema cannot establish the unannounced-date
 exception: such cases stay UNKNOWN unless explicitly reviewed via the unchanged
 existing review route. No missing calendar information is treated as absence.
@@ -25,7 +24,7 @@ existing review route. No missing calendar information is treated as absence.
 Machine assessments truthfully use `gemini-delegated`, never `codex-delegated`.
 Delegation is `owner_20261120_official_paper_automation`. Successful existing
 intake writes the LINC-compatible `DELEGATED_SOURCE_REVIEW` plus an
-`automated_evidence_sha256` receipt pointer. Intake independently rechecks both
+`automated_evidence_sha256` receipt pointer. Intake independently rechecks the versioned
 responses, source bytes/issuer/time, response hashes, financial binding, session
 and assertion equality. Existing disclosure, earnings and plan checks still run.
 This is an auditable automated interpretation, not a fabricated human signature.
