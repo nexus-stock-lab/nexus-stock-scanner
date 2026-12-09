@@ -94,3 +94,24 @@ class ReviewIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate JSON key'):self.load()
         with self.assertRaisesRegex(ValueError,'symbol invalid'):
             load_confirmed_review('../TEST',self.financials,AT,self.now,self.root)
+
+    def test_unannounced_next_earnings_uses_existing_60_day_policy(self):
+        from datetime import datetime
+        self.document['text'] += ' Results announced August 24, 2026; August 23, 2026.'
+        self.save_document()
+        item=self.packet['assertions']['next_earnings']
+        item.update(date=None,next_date_unannounced=True,
+                    last_earnings_date='2026-08-24',excerpt='Results announced August 24, 2026')
+        for date_value in (None,''):
+            item['date']=date_value
+            self.save()
+            review=self.load()
+            plan=build_plan(self.row,self.bars,self.financials,review,AT,self.now.isoformat(),'fixture://bars')
+            self.assertEqual(plan['checks']['earnings']['elapsed_calendar_days'],60)
+        item.update(last_earnings_date='2026-08-23',excerpt='August 23, 2026')
+        self.save()
+        with self.assertRaisesRegex(ValueError,'60-calendar-day window'):self.load()
+        item.update(last_earnings_date='2026-08-24',excerpt='Results announced August 24, 2026',
+                    next_date_unannounced=False)
+        self.save()
+        with self.assertRaisesRegex(ValueError,'explicit human confirmation'):self.load()
