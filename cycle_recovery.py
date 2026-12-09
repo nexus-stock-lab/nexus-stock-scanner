@@ -94,6 +94,34 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
     return None
 
 
+def bounded_wake(now, wake):
+    """Relay through a fresh cycle instead of abandoning an early plan."""
+    return min(wake, now + timedelta(hours=4)) if wake - now > timedelta(hours=5, minutes=30) else wake
+
+
+def scan_busy(command=subprocess.run):
+    """Ignore sleeping wake jobs, but not queued or running scan work."""
+    repo = os.environ['GITHUB_REPOSITORY']
+    def pages(path):
+        result = command(['gh','api',f'repos/{repo}/actions/{path}',
+                          '--paginate','--slurp'], check=True, text=True, stdout=subprocess.PIPE)
+        data = json.loads(result.stdout)
+        if not isinstance(data, list) or not data:
+            raise ValueError('missing Actions inventory')
+        return data
+    for page in pages('workflows/scan.yml/runs?branch=main&per_page=100'):
+        for run in page['workflow_runs']:
+            if run['status'] == 'completed' or str(run['id']) == os.getenv('GITHUB_RUN_ID'):
+                continue
+            if run['status'] != 'in_progress':
+                return True
+            jobs = [job for part in pages(f"runs/{run['id']}/jobs?per_page=100")
+                    for job in part['jobs'] if job['name'] == 'scan']
+            if not jobs or any(j['status'] != 'completed' for j in jobs):
+                return True
+    return False
+
+
 def main(started):
     upstream_started = datetime.fromisoformat(started.replace('Z', '+00:00'))
     now = datetime.now(JST)
@@ -109,9 +137,10 @@ def main(started):
         return
     at, wake = target
     due = at + SIP_DELAY
-    if wake - now > timedelta(hours=5, minutes=40):
-        print('CHECKPOINT_OUTSIDE_RECOVERY_RUNNER_WINDOW')
-        return
+    relay = bounded_wake(now, wake)
+    if relay < wake:
+        print(f'CHECKPOINT_RELAY before runner timeout: {relay.isoformat()}', flush=True)
+        wake = relay
     print(f'Waiting for existing checkpoint {at.isoformat()} until {wake.isoformat()}', flush=True)
     while (remaining := (wake - datetime.now(JST)).total_seconds()) > 0:
         time.sleep(min(remaining, 60))
@@ -126,6 +155,9 @@ def main(started):
     expires = at if wake < at else registration_expires(at)
     if session_date(now) != session_date(at) or now >= expires:
         print('CHECKPOINT_WAKE_EXPIRED')
+        return
+    if scan_busy():
+        print('CHECKPOINT_SCAN_ALREADY_ACTIVE')
         return
     subprocess.run(['gh', 'workflow', 'run', 'scan.yml', '--ref', 'main', '-f', 'phase=cycle'], check=True)
 
