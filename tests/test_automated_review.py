@@ -48,27 +48,25 @@ class AutomatedReviewTests(unittest.TestCase):
         return run(self.fixture.research,self.now,self.root,requester=requester or self.request,
                    clock=self.clock,sleeper=lambda _:None)
 
-    def test_provider_retry_after_survives_restart_and_reuses_primary(self):
+    def test_provider_retry_after_survives_restart(self):
         from gemini_review import ReviewBlocked
         def provider(payload, key, *, timeout, diagnostics):
-            role = 'primary' if not self.calls else 'verifier'
-            if role == 'verifier' and self.calls.count('verifier') == 0:
-                self.calls.append(role)
+            if not self.calls:
+                self.calls.append('primary')
                 diagnostics['retry_after_seconds'] = 75
                 raise ReviewBlocked('GEMINI_HTTP_429')
-            reply = self.request(payload, key, role)
+            reply = self.request(payload, key, 'primary')
             return reply['assessment'], reply['provider_response_sha256']
-
         def attempt():
             return run(self.fixture.research, self.now, self.root,
                        clock=self.clock, sleeper=lambda _: None)
         with patch('automated_review.post_json', side_effect=provider):
             self.assertEqual(attempt()['results'][0]['reason'], 'GEMINI_HTTP_429')
             self.assertEqual(attempt()['results'][0]['reason'], 'GEMINI_PROVIDER_COOLDOWN')
-            self.assertEqual(self.calls, ['primary', 'verifier'])
+            self.assertEqual(self.calls, ['primary'])
             self.now += timedelta(minutes=2)
             self.assertEqual(attempt()['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
-            self.assertEqual(self.calls, ['primary', 'verifier', 'verifier'])
+            self.assertEqual(self.calls, ['primary', 'primary'])
 
     def test_short_provider_rate_limit_recovers_in_same_run(self):
         from gemini_review import ReviewBlocked
@@ -88,8 +86,8 @@ class AutomatedReviewTests(unittest.TestCase):
             result = run(self.fixture.research, self.now, self.root,
                          clock=self.clock, sleeper=waits.append)
         self.assertEqual(result['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
-        self.assertEqual(waits, [56, 7, 7])
-        self.assertEqual([role for role, _ in calls], ['primary', 'primary', 'verifier'])
+        self.assertEqual(waits, [56, 7])
+        self.assertEqual([role for role, _ in calls], ['primary', 'primary'])
         self.assertEqual(len({model for _, model in calls}), 1)
 
     def test_daily_provider_rate_limit_defers_even_with_short_retry_hint(self):
@@ -112,9 +110,9 @@ class AutomatedReviewTests(unittest.TestCase):
         self.assertEqual(retry.date(), pacific.date() + timedelta(days=1))
         self.assertEqual((retry.hour, retry.minute, retry.second), (0, 0, 0))
 
-    def test_two_actual_responses_use_existing_linc_intake_and_preserve_ledger(self):
+    def test_single_actual_response_uses_existing_linc_intake_and_preserves_ledger(self):
         result=self.execute()
-        self.assertEqual(self.calls,['primary','verifier'])
+        self.assertEqual(self.calls,['primary'])
         self.assertEqual(result['results'][0]['status'],'SUPPORTED_PENDING_EXISTING_INTAKE')
         report=inventory(self.fixture.research,AT-timedelta(seconds=1),self.root,promote=True)
         self.assertEqual(report['saved_count'],1)
@@ -137,10 +135,10 @@ class AutomatedReviewTests(unittest.TestCase):
         self.assertEqual(len(trades),1)
         self.assertFalse((self.root/'trades.csv').exists())
 
-    def test_disagreement_or_unknown_never_becomes_pass(self):
+    def test_unknown_never_becomes_pass(self):
         def disagree(bundle,key,role):
             r=self.request(bundle,key,role)
-            if role=='verifier':r['assessment']['assertions'][0]['verdict']='UNKNOWN'
+            r['assessment']['assertions'][0]['verdict']='UNKNOWN'
             return r
         self.execute(disagree)
         r=inventory(self.fixture.research,AT-timedelta(seconds=1),self.root,promote=True)
@@ -160,26 +158,17 @@ class AutomatedReviewTests(unittest.TestCase):
         self.execute()
         self.assertEqual(self.calls,[])
 
-    def test_saved_primary_gets_last_request_before_fresh_candidate(self):
-        from gemini_review import ReviewBlocked
-
-        self.fixture.research['financials']['AAA'] = {**self.fixture.financials, 'symbol': 'AAA'}
-        self.fixture.seal()
-
-        def interrupted(bundle, key, role):
-            if bundle['symbol'] == 'AAA' or role == 'verifier':
-                raise ReviewBlocked('GEMINI_HTTP_503')
-            return self.request(bundle, key, role)
-
-        self.execute(interrupted)
-        write_verified(self.root/'automated_review_state.json', {'last_symbol': 'TEST'})
-        self.now += timedelta(minutes=1)
-        self.calls.clear()
-        with patch('automated_review.reserve_request', side_effect=[None, ReviewBlocked('DAILY_REVIEW_BUDGET_DEFERRED')]):
-            result = self.execute()
-        self.assertEqual(self.calls, ['verifier'])
-        self.assertEqual(result['results'][0]['symbol'], 'TEST')
-        self.assertEqual(result['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
+    def test_historical_two_pass_proof_retains_disagreement_check(self):
+        from automated_review import assertions_from_proof, LEGACY_VERSION_ID
+        self.execute()
+        proof=json.loads(next((self.root/'automated_reviews').glob('*.json')).read_text())
+        proof['version']=LEGACY_VERSION_ID
+        with self.assertRaises(ValueError):assertions_from_proof(proof)
+        second=copy.deepcopy(proof['responses'][0])
+        second['provider_response_sha256']='f'*64
+        second['assessment']['assertions'][0]['verdict']='UNKNOWN'
+        proof['responses'].append(second)
+        self.assertIsNone(assertions_from_proof(proof)['guidance_not_lowered']['value'])
 
     def test_exhausted_budget_still_checks_cached_later_issuer(self):
         other = copy.deepcopy(self.fixture.financials)
@@ -243,7 +232,7 @@ class AutomatedReviewTests(unittest.TestCase):
         self.fixture.seal()
 
         result = self.execute()
-        self.assertEqual(self.calls, ['primary', 'verifier'])
+        self.assertEqual(self.calls, ['primary'])
         self.assertEqual(result['results'][0]['status'], 'SUPPORTED_PENDING_EXISTING_INTAKE')
         report = inventory(self.fixture.research, self.clock(), self.root, promote=True)
         self.assertEqual(report['saved_count'], 1)
@@ -270,8 +259,8 @@ class AutomatedReviewTests(unittest.TestCase):
                    clock=lambda:current[0],sleeper=sleep)
         self.assertEqual(result['results'][0]['reason'],'GEMINI_HTTP_503')
         self.assertEqual(result['results'][1]['status'],'SUPPORTED_PENDING_EXISTING_INTAKE')
-        self.assertEqual(sleeps,[7,7,7])
-        self.assertEqual(self.calls,['primary','verifier'])
+        self.assertEqual(sleeps,[7,7])
+        self.assertEqual(self.calls,['primary'])
 
     def test_repeated_provider_failures_stop_requests_and_resume_next_run(self):
         from gemini_review import ReviewBlocked
