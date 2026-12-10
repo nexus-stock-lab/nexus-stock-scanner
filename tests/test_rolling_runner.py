@@ -233,7 +233,9 @@ class RollingTests(unittest.TestCase):
                          (AT,due+timedelta(minutes=8)))
         later=AT+timedelta(hours=1)
         retry=due+timedelta(minutes=8)
-        self.assertEqual(recovery_slot(retry,retry,self.root),(later,later-timedelta(minutes=25)))
+        self.assertEqual(recovery_slot(retry,retry,self.root),(AT,retry+timedelta(minutes=8)))
+        from entry_schedule import registration_expires
+        self.assertNotEqual(recovery_slot(registration_expires(AT),retry,self.root)[0],AT)
         path=receipt_path(self.root,AT)
         path.parent.mkdir(parents=True)
         path.touch()
