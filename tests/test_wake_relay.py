@@ -10,6 +10,14 @@ from entry_schedule import plan_path
 
 
 class WakeTests(unittest.TestCase):
+    def test_absent_cron_starts_checkpoint_then_waits_for_delayed_prices(self):
+        from cycle_recovery import dispatch_time
+        at = datetime.fromisoformat('2026-12-10T23:45:00+09:00')
+        due = at + SIP_DELAY
+        self.assertEqual(dispatch_time(at-timedelta(hours=3),at,due),at)
+        self.assertEqual(dispatch_time(at+timedelta(seconds=1),at,due),due)
+        self.assertEqual(dispatch_time(due,at,due+timedelta(minutes=8)),due+timedelta(minutes=8))
+
     def test_morning_review_reaches_next_ny_session_before_ny_midnight(self):
         from rolling_runner import prepare_next
         start = datetime.fromisoformat('2026-12-10T06:46:00+09:00')

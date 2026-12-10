@@ -64,8 +64,7 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
         slots = session_slots(day)
     if not slots or not (root/'research'/f'{day}.json').is_file():
         return None
-    targets = [at for at in slots if upstream_started < at + SIP_DELAY + RETRY_DELAY
-               and now < registration_expires(at)
+    targets = [at for at in slots if now < registration_expires(at)
                and not receipt_path(root, at).exists()]
     pending_reviews = {p.stem for p in (root/'review_inbox'/day.isoformat()).glob('*.json')}
     next_prospective = next((at for at in slots if now < at), None)
@@ -89,7 +88,11 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
                 due = at + SIP_DELAY
                 if due - now > timedelta(hours=5, minutes=30):
                     return at, at - EARLY_WAKE
-                return at, due if upstream_started < due else due + RETRY_DELAY
+                if upstream_started < due:
+                    return at, due
+                retry = upstream_started + RETRY_DELAY
+                if retry < registration_expires(at):
+                    return at, retry
     if not review_completed and (had_plan or pending_reviews):
         # A failed cycle can leave the next slot without a prepared plan. Wake
         # before that cutoff once, even if the cron event never arrives.
@@ -103,6 +106,14 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
 def bounded_wake(now, wake):
     """Relay through a fresh cycle instead of abandoning an early plan."""
     return min(wake, now + timedelta(hours=4)) if wake - now > timedelta(hours=5, minutes=30) else wake
+
+
+def dispatch_time(now, at, wake):
+    # Start a cycle at the checkpoint even without cron. Its successor still
+    # observes the normal delayed-data window; never price a future slot.
+    if now < at and wake == at + SIP_DELAY:
+        wake = at
+    return bounded_wake(now, wake)
 
 
 def scan_busy(command=subprocess.run):
@@ -143,9 +154,9 @@ def main(started):
         return
     at, wake = target
     due = at + SIP_DELAY
-    relay = bounded_wake(now, wake)
+    relay = dispatch_time(now, at, wake)
     if relay < wake:
-        print(f'CHECKPOINT_RELAY before runner timeout: {relay.isoformat()}', flush=True)
+        print(f'CHECKPOINT_DISPATCH_TARGET: {relay.isoformat()}', flush=True)
         wake = relay
     print(f'Waiting for existing checkpoint {at.isoformat()} until {wake.isoformat()}', flush=True)
     while (remaining := (wake - datetime.now(JST)).total_seconds()) > 0:
