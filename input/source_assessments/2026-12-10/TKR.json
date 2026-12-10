@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "91b3543f31c3e66e2754cfc71250f51d2dc4d728dc0f30a85012ce49b44a4561",
   "financial_evidence_sha256": "86304ac9b842f15d9c266f4585f835e20cde0bfe3d0c63c9c5732dd87876a06a",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-10T12:21:52.498346+09:00",
   "generated_at": "2026-12-10T07:24:19.099667+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "Q2予想+5.5%とQ3予想+5.5%を同年度で比較。",
+      "excerpt": "2026 revenue to be up approximately 5.5 percent in total from 2025",
+      "source": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000055/tkrq32026exhibit991.htm",
+      "published_at": "2026-11-04T11:53:07.000Z",
+      "evidence_sha256": "549d84efb9538bd100aa0017d7c4db4682d610a1e51044056f2ce2eba85998c0"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "11/4–5に7.81%、6.27%安。決算の高コストと事業売却による売上構成変化が一因と推論。",
+      "excerpt": "partially offset by higher operating costs",
+      "source": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000055/tkrq32026exhibit991.htm",
+      "published_at": "2026-11-04T11:53:07.000Z",
+      "evidence_sha256": "549d84efb9538bd100aa0017d7c4db4682d610a1e51044056f2ce2eba85998c0"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "10-Qの統制・営業利益と純負債倍率1.7を確認。事業売却と買収の統合を監視。",
+      "excerpt": "disclosure controls and procedures were effective",
+      "source": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000059/tkr-20260930.htm",
+      "published_at": "2026-11-04T21:50:23.000Z",
+      "evidence_sha256": "9c264187ae154f8bf604e0258023c37c5f1ec904894aaad1f66dcacd4ecc20a3"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "IR・会社発表を照合。次回決算の会社確定日なし。前回実績から60日以内。https://www.prnewswire.com/news-releases/timken-to-participate-in-upcoming-investor-conferences-302932834.html",
+      "excerpt": "November 4, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000055/tkrq32026exhibit991.htm",
+      "published_at": "2026-11-04T11:53:07.000Z",
+      "evidence_sha256": "549d84efb9538bd100aa0017d7c4db4682d610a1e51044056f2ce2eba85998c0",
+      "date": "",
+      "last_earnings_date": "2026-11-04",
+      "next_date_unannounced": true
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-11T05:45:00+09:00"
 }

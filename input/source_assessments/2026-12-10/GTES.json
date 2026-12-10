@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "91b3543f31c3e66e2754cfc71250f51d2dc4d728dc0f30a85012ce49b44a4561",
   "financial_evidence_sha256": "6b4b91ba0e4064a29354e2e055075103d2e66018ed54229a25641dfd2fa93366",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-10T12:21:52.498346+09:00",
   "generated_at": "2026-12-10T07:22:58.789613+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "売上成長率の中心値維持。11/19資本市場説明会の8-Kでも見通し再確認。",
+      "excerpt": "Core Sales Growth 2.5% to 4.5% 3.2% to 3.8% No Change",
+      "source": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026068435/gtes-exhibit991xq32026.htm",
+      "published_at": "2026-10-30T11:32:36.000Z",
+      "evidence_sha256": "219d3d38ee3a7a74964125ba0cecefaefec6222670a767fb74b7db64f5876384"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "10/30に9.22%安。利益率低下と売上成長率上限の縮小で好材料を相殺したと推論。",
+      "excerpt": "Adjusted EBITDA margin 21.7% 22.6% (90 bps)",
+      "source": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026068435/gtes-exhibit991xq32026.htm",
+      "published_at": "2026-10-30T11:32:36.000Z",
+      "evidence_sha256": "219d3d38ee3a7a74964125ba0cecefaefec6222670a767fb74b7db64f5876384"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "10-Q統制有効、営業増益を確認。11/19公表の取引リスクは今後も監視。",
+      "excerpt": "disclosure controls and procedures were effective",
+      "source": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026068578/gtes-20260926.htm",
+      "published_at": "2026-10-30T20:18:21.000Z",
+      "evidence_sha256": "7146b785be333e9dc1f3e625a544133927ec1298e419337c15292c6baa4ea58a"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:21:52.498346+09:00",
+      "rationale": "IR・会社発表を照合。次回決算の会社確定日なし。前回実績から60日以内。https://investors.gates.com/events-and-presentations/default.aspx",
+      "excerpt": "October 30, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026068435/gtes-exhibit991xq32026.htm",
+      "published_at": "2026-10-30T11:32:36.000Z",
+      "evidence_sha256": "219d3d38ee3a7a74964125ba0cecefaefec6222670a767fb74b7db64f5876384",
+      "date": "",
+      "last_earnings_date": "2026-10-30",
+      "next_date_unannounced": true
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-11T05:45:00+09:00"
 }

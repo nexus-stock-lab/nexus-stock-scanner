@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "91b3543f31c3e66e2754cfc71250f51d2dc4d728dc0f30a85012ce49b44a4561",
   "financial_evidence_sha256": "e5a0c2f2a8fcc037f6b969353f2233477f80e1efdcd8013a8960ad76f99ad61c",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-10T12:20:30.496062+09:00",
   "generated_at": "2026-12-10T07:24:03.911425+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:20:30.496062+09:00",
+      "rationale": "通期売上下限引上げ・上限維持。",
+      "excerpt": "Net Sales $765 $805 $770 $805",
+      "source": "https://www.sec.gov/Archives/edgar/data/1287213/000143774926034484/ex_1031437.htm",
+      "published_at": "2026-11-02T23:11:45.000Z",
+      "evidence_sha256": "716751e15b1a23d5977bcd43a5da74a3982a84fd74dad6180a4687475ed0ed64"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:20:30.496062+09:00",
+      "rationale": "11/2引け後発表、翌日8.05%安。部門マージンの低下と降雪時期によるQ4の不確実性が利益確定に影響したと推論。",
+      "excerpt": "Adjusted EBITDA Margin 8.1% 10.2%",
+      "source": "https://www.sec.gov/Archives/edgar/data/1287213/000143774926034484/ex_1031437.htm",
+      "published_at": "2026-11-02T23:11:45.000Z",
+      "evidence_sha256": "716751e15b1a23d5977bcd43a5da74a3982a84fd74dad6180a4687475ed0ed64"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:20:30.496062+09:00",
+      "rationale": "通期売上・利益予想下限を引上げ、10-Q統制有効。降雪と設備増設の費用を監視。",
+      "excerpt": "our disclosure controls and procedures were effective",
+      "source": "https://www.sec.gov/Archives/edgar/data/1287213/000143774926034646/plow20260930_10q.htm",
+      "published_at": "2026-11-03T21:02:04.000Z",
+      "evidence_sha256": "c5c7f0dc7df1fbc574c4839789647e3e2a0f9d1ffe96abb48b8e8e2d85066982"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-10T12:20:30.496062+09:00",
+      "rationale": "IR決算予定と報道を照合、次回正式発表日未公表。前回実績60日以内。https://ir.douglasdynamics.com/",
+      "excerpt": "November 2, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1287213/000143774926034484/ex_1031437.htm",
+      "published_at": "2026-11-02T23:11:45.000Z",
+      "evidence_sha256": "716751e15b1a23d5977bcd43a5da74a3982a84fd74dad6180a4687475ed0ed64",
+      "date": "",
+      "last_earnings_date": "2026-11-02",
+      "next_date_unannounced": true
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-11T05:45:00+09:00"
 }
