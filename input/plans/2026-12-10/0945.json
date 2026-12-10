@@ -1,7 +1,399 @@
 {
   "decision_time_jst": "2026-12-10T23:45:00+09:00",
   "rules_version": "nexus_rules_20261105_v3",
-  "plans": [],
+  "plans": [
+    {
+      "symbol": "DRS",
+      "signal": "反発初動",
+      "decision_time_jst": "2026-12-10T23:45:00+09:00",
+      "prepared_at": "2026-12-10T12:17:29.478685+09:00",
+      "stop_price": 31.059999465942383,
+      "target_price": 40.32071595243447,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 11.04166666666666, 'operating_income': 116000000.0, 'prior_operating_income': 93000000.0}; 10/29通期売上レンジを上方修正。",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "rationale": "IRイベント・ニュースを照合。次回正式日未公表。10/29実績から42日。https://investors.leonardodrs.com/news-events/events",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-10-29",
+          "elapsed_calendar_days": 42,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "rationale": "11/4–5の防衛株安に伴う予算懸念を下落の一因と推論。受注残増加と12/8のDIU選定を確認。個別契約と統合リスクを残す。",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:DRS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:DRS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:DRS",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:DRS",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "DRS",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 1066000000,
+        "prior_revenue": 960000000,
+        "operating_income": 116000000,
+        "prior_operating_income": 93000000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 11.04166666666666,
+          "operating_income": 116000000.0,
+          "prior_operating_income": 93000000.0
+        },
+        "checked_at": "2026-12-10T07:17:40.828820+09:00",
+        "published_at": "2026-10-29T21:19:29.000Z",
+        "evidence_sha256": "2c3ccd6bc90e9d3fa7e08fed92125531251a885e430638584c4179274b37a698",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001833756-26-000044"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "8ee4de408278589faa7b2639f591a55ff0ff39a1683e78549d1520b91f07c6f6",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001833756.json",
+        "cik": "0001833756",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/drs-20261029.htm",
+            "evidence_sha256": "ae84cc948ec6ab908f412165539372b1badc9eaf9bb0eb3e9f2136a739b4da54",
+            "published_at": "2026-10-29T11:29:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+            "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2",
+            "published_at": "2026-10-29T11:29:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000037/drs-20260730.htm",
+            "evidence_sha256": "5bb07f2f157f6c959a4890e644d698328414ca84c43847cfaba52eee96017908",
+            "published_at": "2026-07-30T11:29:35.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000037/q22026earningspressrelease.htm",
+            "evidence_sha256": "5360200a0abb9e362923487d3aa23438779b64a5ec3fc4c9aa7f419ffaa4a12c",
+            "published_at": "2026-07-30T11:29:35.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000044/drs-20260930.htm",
+            "evidence_sha256": "cb5f9fb02a8242dcc7acefd2444f6fa334a5fc462274e59edd2973897d7b9924",
+            "published_at": "2026-10-29T21:19:29.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000040/drs-20260630.htm",
+            "evidence_sha256": "0098ec3fa3a89668a73d03455e0ff053fbc547b4dc5d31eb7bc3575433236f42",
+            "published_at": "2026-07-30T20:25:15.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000046/drs-20261130.htm",
+            "evidence_sha256": "8e733814cee06c9420c1ccd14309fa2c9dbe08b2697ee34f61973ccff656dfa5",
+            "published_at": "2026-11-30T21:29:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000046/exhibit991-raftclosing.htm",
+            "evidence_sha256": "47dc758ea30757cd091cfc54facb7a79fec3a13dd99240f89b535e474f24f098",
+            "published_at": "2026-11-30T21:29:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "DRS",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "2c3ccd6bc90e9d3fa7e08fed92125531251a885e430638584c4179274b37a698",
+        "guidance_not_lowered": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "10/29通期売上レンジを上方修正。",
+          "excerpt": "Revenue $3,950 million - $3,985 million $3,900 million - $3,975 million",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "published_at": "2026-10-29T11:29:55.000Z",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "11/4–5の防衛株安に伴う予算懸念を下落の一因と推論。受注残増加と12/8のDIU選定を確認。個別契約と統合リスクを残す。",
+          "excerpt": "Record Funded Backlog: $5.6 billion",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "published_at": "2026-10-29T11:29:55.000Z",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "10-Qで統制の有効性、流動性を確認。11/30のRaft買収公表も照合。",
+          "excerpt": "our disclosure controls and procedures were effective",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000044/drs-20260930.htm",
+          "published_at": "2026-10-29T21:19:29.000Z",
+          "evidence_sha256": "cb5f9fb02a8242dcc7acefd2444f6fa334a5fc462274e59edd2973897d7b9924"
+        },
+        "next_earnings": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "IRイベント・ニュースを照合。次回正式日未公表。10/29実績から42日。https://investors.leonardodrs.com/news-events/events",
+          "excerpt": "October 29, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+          "published_at": "2026-10-29T11:29:55.000Z",
+          "evidence_sha256": "4d469b52ccbd9416825a659c5bcc963c48bbbd196c65116e12025d9708d055f2",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-29"
+        },
+        "review_packet_sha256": "e52254fc3df4abd3ed44e99f6c28cbf1bfdff87c03147d5db0592c546d2716e0",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-10T12:17:27.933787+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-11T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 31.059999465942383,
+        "target_price": 40.32071595243447,
+        "price_date": "2026-12-09",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "MLM",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-10T23:45:00+09:00",
+      "prepared_at": "2026-12-10T12:17:29.478685+09:00",
+      "stop_price": 494.34564900493694,
+      "target_price": 570.7475047304425,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 28.331527627302265, 'operating_income': 438000000.0, 'prior_operating_income': 505000000.0}; 12/10当日資料と原文を再照合。7/30と11/4のSEC公式の2026通期連結売上を比較すると72–74億ドルから77.5–78.5億ドルに上昇。LNA統合を含むため既存事業単体の改善とは区別し、既存需要軟調とコスト上昇を認識。",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "rationale": "決算発表日を当日資料と照合し、IR予定で次回正式日未公表を確認。https://ir.martinmarietta.com/events-presentations",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-04",
+          "elapsed_calendar_days": 36,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "rationale": "12/10当日資料と原文を再照合。事実：11/18〜20の終値 518.52→500.74ドル、20日 -1.19%、同日のVMC -1.21%、CRH -2.75%、S&P500 -3.70%。11/4決算当日は+2.35%。推論：同業と市場の同時安は寄与要因として合理的。既存事業の需要軟化と買収・コストリスクは別途残る。https://www.financecharts.com/stocks/MLM/summary/price https://stockanalysis.com/stocks/crh/history/",
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:MLM",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:MLM",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:MLM",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-10.json#daily-bars:MLM",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-10T12:17:29.478685+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MLM",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 2369000000,
+        "prior_revenue": 1846000000,
+        "operating_income": 438000000,
+        "prior_operating_income": 505000000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 28.331527627302265,
+          "operating_income": 438000000.0,
+          "prior_operating_income": 505000000.0
+        },
+        "checked_at": "2026-12-10T07:20:06.979043+09:00",
+        "published_at": "2026-11-04T21:30:59.000Z",
+        "evidence_sha256": "818455f6af339a8e4021b0883160598ea8639961b6abe2dacc222dc2d827dd34",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001193125-26-447418"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "2c86ad62cef8f367f0d941c9c3f38b4db0e59c79f5481cf78e3f8be4d2731357",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000916076.json",
+        "cik": "0000916076",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
+            "evidence_sha256": "236dc5aa410ce1eed1bed65267e69fdbe20683d8bf294a97c16d3f6f33690e34",
+            "published_at": "2026-11-04T12:01:04.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+            "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5",
+            "published_at": "2026-11-04T12:01:04.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526324863/mlm-20260730.htm",
+            "evidence_sha256": "de695dcfac91e89983de9ed1f4f30be69ed9f93ef397fc6739acf477c6bae3c1",
+            "published_at": "2026-07-30T11:03:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526324863/mlm-ex99_1.htm",
+            "evidence_sha256": "b32e6030fd31a7e8551f292007f60a4a58b8cc5a6383d86afebf01b3d038f5f9",
+            "published_at": "2026-07-30T11:03:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+            "evidence_sha256": "4a3eeb6baa15baec6038fcd90ffbabb668162d7db9472d842ee9cc510d91511c",
+            "published_at": "2026-11-04T21:30:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526326001/mlm-20260630.htm",
+            "evidence_sha256": "e638438dfe1eac517890a8d0c4a2e714be2e6ec06ecfe126374238188a7c6ba4",
+            "published_at": "2026-07-30T19:35:50.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000095015726001024/form8-k.htm",
+            "evidence_sha256": "5e7a0ef44c535795189a3ccf0463bf6935d68afdacc6c47a846759c1cf04db17",
+            "published_at": "2026-09-16T20:11:22.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000095015726000946/form8-k.htm",
+            "evidence_sha256": "182a102b872901dccc44e1f556f51821e7c491ae9a4e979ec6f4f10c74c9a6ba",
+            "published_at": "2026-08-24T11:33:53.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MLM",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "818455f6af339a8e4021b0883160598ea8639961b6abe2dacc222dc2d827dd34",
+        "guidance_not_lowered": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "12/10当日資料と原文を再照合。7/30と11/4のSEC公式の2026通期連結売上を比較すると72–74億ドルから77.5–78.5億ドルに上昇。LNA統合を含むため既存事業単体の改善とは区別し、既存需要軟調とコスト上昇を認識。",
+          "excerpt": "Revenues $ 7,750 $ 7,800 $ 7,850",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "12/10当日資料と原文を再照合。事実：11/18〜20の終値 518.52→500.74ドル、20日 -1.19%、同日のVMC -1.21%、CRH -2.75%、S&P500 -3.70%。11/4決算当日は+2.35%。推論：同業と市場の同時安は寄与要因として合理的。既存事業の需要軟化と買収・コストリスクは別途残る。https://www.financecharts.com/stocks/MLM/summary/price https://stockanalysis.com/stocks/crh/history/",
+          "excerpt": "partially offset by softer heritage demand and inflationary cost pressures",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "12/10当日資料と原文を再照合。10-Qの開示統制有効、公式Q3と条件を照合。LNA統合に伴う負債・負担とFitch見通しネガティブをリスクに残す。会社報告では稼働継続、今回の下落期間に重大な事業毀損を示す開示を確認できない。",
+          "excerpt": "disclosure controls and procedures were effective as of September 30, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+          "published_at": "2026-11-04T21:30:59.000Z",
+          "evidence_sha256": "4a3eeb6baa15baec6038fcd90ffbabb668162d7db9472d842ee9cc510d91511c"
+        },
+        "next_earnings": {
+          "value": true,
+          "checked_at": "2026-12-10T12:17:27.933787+09:00",
+          "rationale": "決算発表日を当日資料と照合し、IR予定で次回正式日未公表を確認。https://ir.martinmarietta.com/events-presentations",
+          "excerpt": "November 4, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "evidence_sha256": "f77949245fdd94c7b0b59a81db9fda426fdab90e99c8d21f979e7bbfcbe4c8a5",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
+        },
+        "review_packet_sha256": "426f8e55c60cb3b1ced266bc6187803b9a22c47c1cd0f3ea2b48802dcc3d4f3c",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-10T12:17:27.933787+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-11T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 494.34564900493694,
+        "target_price": 570.7475047304425,
+        "price_date": "2026-12-09",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    }
+  ],
   "audit": [
     {
       "symbol": "NUS",
@@ -135,11 +527,6 @@
     },
     {
       "symbol": "EQX",
-      "status": "BLOCKED",
-      "reason": "official guidance, decline and earnings evidence missing"
-    },
-    {
-      "symbol": "DRS",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
     },
@@ -314,11 +701,6 @@
       "reason": "official guidance, decline and earnings evidence missing"
     },
     {
-      "symbol": "MLM",
-      "status": "BLOCKED",
-      "reason": "official guidance, decline and earnings evidence missing"
-    },
-    {
       "symbol": "AMRZ",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
@@ -404,6 +786,6 @@
       "reason": "official guidance, decline and earnings evidence missing"
     }
   ],
-  "prepared_at": "2026-12-10T08:57:16.167404+09:00",
-  "sha256": "d43a8ad9954a3b8ea8c88a252536750992a84e866f66431bb967d0c81a9aa1fb"
+  "prepared_at": "2026-12-10T12:17:31.056465+09:00",
+  "sha256": "bf7b4474296b1c3989c1e363af3ed41e13d24d4b08b233116344c90b319e8021"
 }
