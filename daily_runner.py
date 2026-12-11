@@ -179,8 +179,14 @@ def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=Fa
                 md=research['market_data'][symbol]
                 if md['symbol']!=symbol or timestamp_ns(md['retrieved_at'])>timestamp_ns(now.isoformat()):
                     raise ValueError('daily bars provenance mismatch')
+                technical_source=f"{path}#daily-bars:{symbol}"
+                supplement=root/'bar_repairs'/day/(symbol+'.json')
+                if supplement.exists():
+                    from bar_repair import repaired_candidate
+                    row,md=repaired_candidate(row,md,research['snapshot_sha256'],supplement,at,now)
+                    technical_source=f"{path}#daily-bars:{symbol} + {supplement}"
                 plan=build_plan(row,md['bars'],research['financials'][symbol],review,at,
-                                now.isoformat(),f"{path}#daily-bars:{symbol}")
+                                now.isoformat(),technical_source)
                 report['plans'].append(plan)
             except (ValueError,KeyError,TypeError,OSError) as exc:
                 report['audit'].append({'symbol':symbol,'status':'BLOCKED','reason':str(exc)})

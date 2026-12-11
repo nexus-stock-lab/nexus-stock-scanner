@@ -6,7 +6,7 @@
       "symbol": "KMT",
       "signal": "反発初動",
       "decision_time_jst": "2026-12-11T23:45:00+09:00",
-      "prepared_at": "2026-12-11T20:34:04.276654+09:00",
+      "prepared_at": "2026-12-11T22:28:55.130898+09:00",
       "stop_price": 21.170000076293945,
       "target_price": 33.347475852245026,
       "checks": {
@@ -39,25 +39,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-11.json#daily-bars:KMT",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-11T20:34:04.276654+09:00"
+          "checked_at": "2026-12-11T22:28:55.130898+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-11.json#daily-bars:KMT",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-11T20:34:04.276654+09:00"
+          "checked_at": "2026-12-11T22:28:55.130898+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-11.json#daily-bars:KMT",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-11T20:34:04.276654+09:00"
+          "checked_at": "2026-12-11T22:28:55.130898+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-11.json#daily-bars:KMT",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-11T20:34:04.276654+09:00"
+          "checked_at": "2026-12-11T22:28:55.130898+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -260,7 +260,7 @@
     {
       "symbol": "DRS",
       "status": "BLOCKED",
-      "reason": "60 completed US sessions required; no missing bars"
+      "reason": "2026-12-10 日足補完済み: 出来高倍率1.2倍未満または不明 (出来高倍率 0.92)"
     },
     {
       "symbol": "KRMN",
@@ -325,7 +325,7 @@
     {
       "symbol": "CDNS",
       "status": "BLOCKED",
-      "reason": "60 completed US sessions required; no missing bars"
+      "reason": "2026-12-10 日足補完済み: 出来高倍率1.2倍未満または不明、反発シグナルなし (出来高倍率 0.71)"
     },
     {
       "symbol": "CCB",
@@ -378,6 +378,6 @@
       "reason": "official guidance, decline and earnings evidence missing"
     }
   ],
-  "prepared_at": "2026-12-11T20:34:05.008672+09:00",
-  "sha256": "cc9b6a34debec359bd71ca55a66e0735ef9f0f0d959793978941f032d6ef3c26"
+  "prepared_at": "2026-12-11T22:28:56.758644+09:00",
+  "sha256": "ca6cfd23f12b48eb38c132104d019eb5fff174b99e9413ac41051e4141ef0e4e"
 }

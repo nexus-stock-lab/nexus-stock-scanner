@@ -105,6 +105,10 @@ def evaluate(stock, prices):
                          for day, row in prices.iterrows()]}
     filename = hashlib.sha256(stock.symbol.encode()).hexdigest()+".json"
     (evidence / filename).write_text(json.dumps(envelope), encoding="utf-8")
+    return candidate_metrics(stock, prices)
+
+
+def candidate_metrics(stock, prices):
     close = prices["Close"].astype(float)
     volume = prices["Volume"].astype(float)
     last = float(close.iloc[-1])
