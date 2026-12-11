@@ -141,7 +141,7 @@ def verify_proof(record, financials, at, now, root):
 
 
 def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
-        clock=None, sleeper=time.sleep):
+        clock=None, sleeper=time.sleep, preparing=False):
     from entry_schedule import next_slot, session_date, session_slots
     root=Path(root);clock=clock or (lambda:datetime.now(now.tzinfo))
     at=next_slot(now);day=session_date(at)
@@ -175,9 +175,8 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
         return bundle, key
 
     # Keep existing priority and round-robin recovery; a verifier is no longer required.
-    from review_workflow import REVIEW_FOCUS_LIMIT, prior_unresolved, review_priority
+    from review_workflow import prior_unresolved, review_priority
     carry = prior_unresolved(root, day)
-    touched = set()
     candidates.sort(key=lambda symbol: review_priority(research, carry, symbol))
     after = state.get('last_symbol')
     if state.get('last_session', day) == day and after in candidates:
@@ -192,6 +191,9 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
     active_model = MODEL
     rate_retry_used = False
     for symbol in candidates:
+        if (root/'review_inbox'/day/(symbol+'.json')).is_file():
+            status['results'].append({'symbol':symbol,'status':'EXISTING_PACKET_FOR_INTAKE_VALIDATION'})
+            continue
         path=root/'source_assessments'/day/(symbol+'.json')
         existing=strict_json(path.read_text()) if path.exists() else {}
         if existing.get('reviewer_id') not in (None,'unassigned',REVIEWER):
@@ -215,10 +217,9 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                     else:
                         if requests_blocked:
                             raise ReviewBlocked(requests_blocked)
-                        if symbol not in touched and len(touched) >= REVIEW_FOCUS_LIMIT:
-                            raise ReviewBlocked('REVIEW_FOCUS_DEFERRED')
+                        if preparing and clock() >= at - timedelta(minutes=3):
+                            raise ReviewBlocked('CHECKPOINT_NEAR_DEFERRED')
                         reserve_request(root,clock(),digest({'request':key,'role':role}))
-                        touched.add(symbol)
                         try:
                             attempted_roles.append(role)
                             api_key = os.environ['GEMINI_API_KEY']

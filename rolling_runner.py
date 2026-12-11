@@ -56,6 +56,13 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                 report['entry_audit']=[row for row in outcome['entry_audit']
                                        if row.get('decision_time_jst')==at.isoformat() and row['symbol'] in priced]
                 report['registered']=sum(row['status']=='REGISTERED' for row in report['entry_audit'])
+        registered={row['symbol'] for row in report.get('entry_audit',[]) if row['status']=='REGISTERED'}
+        for check in report.get('disclosure_checks',[]):
+            check['sec_clear']=check.get('status')=='NO_NEW_SEC_FILINGS_OBSERVED'
+            check['registered']=check.get('symbol') in registered
+            check['may_register']=check['registered']
+        report['registered']=len(registered)
+        report['may_register']=bool(registered)
         retry_disclosures=any(item.get('status')=='BLOCKED_DISCLOSURE_ACQUISITION'
                               for item in report.get('disclosure_checks',[]))
         stale_reference = any(row.get('reason') == 'market price exceeds approved 20-minute delay or is in the future'

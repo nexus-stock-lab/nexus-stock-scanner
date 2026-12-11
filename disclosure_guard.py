@@ -19,7 +19,8 @@ def check_disclosures(submissions, cik, reviewed_at, decision_at):
         filings=accepted_filings(submissions,decision_at)
         newer=sorted(k for k,v in filings.items() if timestamp_ns(v['accepted_at'])>reviewed)
         return {'status':'BLOCKED_NEW_DISCLOSURES' if newer else 'NO_NEW_SEC_FILINGS_OBSERVED',
-                'new_accessions':newer,'may_register':False,'ir_coverage_verified':False}
+                'new_accessions':newer,'sec_clear':not newer,
+                **({'may_register':False} if newer else {}),'ir_coverage_verified':False}
     except (KeyError,TypeError,IndexError,ValueError,OverflowError):
         return {'status':'BLOCKED_INVALID_DISCLOSURE_EVIDENCE','new_accessions':[],
                 'may_register':False,'ir_coverage_verified':False}

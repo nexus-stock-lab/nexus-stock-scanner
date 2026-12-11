@@ -66,21 +66,38 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
     if collect_official and eligible:
         # A morning/manual run can still have only the penultimate session.
         # Do not freeze an unusable immutable snapshot and prevent a later retry.
-        ready=[]; rejected=[]
+        ready=[]; rejected=[]; refreshed=[]
         for row in eligible:
             symbol=row['symbol']
             try:
                 technical_levels(value['market_data'].get(symbol,{}).get('bars',[]),at)
                 ready.append(symbol)
             except ValueError as exc:
+                md=value['market_data'].get(symbol,{})
+                if row.get('price_date') and 'no missing bars' in str(exc):
+                    from bar_repair import refresh_missing
+                    try:
+                        updated, fresh=refresh_missing(row,md,at,now)
+                    except ValueError as failure:
+                        exc=failure
+                    else:
+                        row.update(updated)
+                        value['market_data'][symbol]=fresh
+                        refreshed.append({'symbol':symbol,'signal':row['signal'],'status':row['secondary_status']})
+                        if row['secondary_status']=='二次調査候補':
+                            ready.append(symbol)
+                        continue
                 rejected.append({'symbol':symbol,'reason':str(exc),
                     **daily_bar_gaps(value['market_data'].get(symbol,{}).get('bars',[]),at)})
         write_json(out/'preparation_status.json',{
             'decision_time_jst':at.isoformat(),
             'status':'BAR_HISTORY_READY' if ready else 'NO_COMPLETE_BAR_HISTORY_RETRY_REQUIRED',
-            'ready_symbols':ready,'rejected':rejected,
+            'ready_symbols':ready,'rejected':rejected,'refreshed':refreshed,
             'may_register':False})
-        if not ready:
+        if refreshed:
+            value['source_sha256']=digest(rows)
+            eligible=[row for row in eligible if row['secondary_status']=='二次調査候補']
+        if not ready and eligible:
             raise ValueError('no candidate has complete prior-session bars; research not frozen; rerun prepare after data is available')
     monitored=list(eligible)
     ledger_path=root/'trades.csv'
@@ -185,6 +202,23 @@ def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=Fa
                     from bar_repair import repaired_candidate
                     row,md=repaired_candidate(row,md,research['snapshot_sha256'],supplement,at,now)
                     technical_source=f"{path}#daily-bars:{symbol} + {supplement}"
+                elif rolling and row.get('price_date') and daily_bar_gaps(md['bars'],at)['missing_60_sessions']:
+                    from bar_repair import refresh_missing
+                    retry=root/'bar_refresh'/day/(symbol+'.json')
+                    if not retry.exists():
+                        updated,fresh=refresh_missing(row,md,at,now)
+                        write_json(retry,{'research_sha256':expected,'market_data':fresh})
+                    packet=json.loads(retry.read_text())
+                    from bar_repair import refreshed_row
+                    md=packet['market_data']
+                    row=refreshed_row(row,md,at)
+                    if (packet['research_sha256']!=expected or md['symbol']!=symbol or
+                        row['symbol']!=symbol or timestamp_ns(md['retrieved_at'])>timestamp_ns(datetime.now(JST).isoformat())
+                        or timestamp_ns(md['retrieved_at'])>timestamp_ns(at.isoformat())):
+                        raise ValueError('invalid refresh receipt')
+                    if row['secondary_status']!='二次調査候補':
+                        raise ValueError('refreshed signal blocked: '+row['risk_flags'])
+                    technical_source=str(retry)
                 plan=build_plan(row,md['bars'],research['financials'][symbol],review,at,
                                 now.isoformat(),technical_source)
                 report['plans'].append(plan)
@@ -662,7 +696,7 @@ def main():
         from review_workflow import connected_run
         from entry_schedule import session_date
         connected_run(Path('input/research')/(session_date(datetime.fromisoformat(research['decision_time_jst']))+'.json'),
-                      datetime.now(JST), collect=True, promote=True, allow_automated=False)
+                      datetime.now(JST), collect=True, promote=True, allow_automated=True, preparing=True)
         from gemini_review import shadow_reviews
         shadow_reviews(research,datetime.now(JST),Path('input'),Path('output'),
                        enabled=os.getenv('NEXUS_GEMINI_SHADOW_ENABLED')=='true')

@@ -261,6 +261,7 @@ def inventory(research, now, root=Path('input'), promote=False):
                       if row['status'] == 'INSUFFICIENT_EVIDENCE'),
                      key=lambda symbol: review_priority(research, carry, symbol))
     report['direct_review_focus'] = pending[:REVIEW_FOCUS_LIMIT]
+    report['pending_review_queue'] = pending
     return report
 
 
@@ -284,7 +285,7 @@ def run(research_path, now, root=Path('input'), promote=False, *, automated_revi
 
 
 def collect_assessments(research, now, root=Path('input'), *, sec_collector=None,
-                        ir_collector=None, clock=None, reference_only=False):
+                        ir_collector=None, clock=None, reference_only=False, intake_only=False):
     """Collect every financial PASS and publish an explicit four-item work queue.
 
     The Work reviewer supplies semantic decisions. Collection never claims to be
@@ -306,7 +307,11 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
     slots=session_slots(collection_at.astimezone(ZoneInfo('America/New_York')).date())
     deadline=slots[-1] if slots else at
     latest_path=root/'review_tasks'/(day+'.json')
-    try:prior={x['symbol']:x for x in read(latest_path).get('results',[])} if latest_path.exists() else {}
+    read_queue_sha=None
+    try:
+        previous=read(latest_path) if latest_path.exists() else {}
+        read_queue_sha=previous.get('research_sha256')
+        prior={x['symbol']:x for x in previous.get('results',[])}
     except (ValueError,OSError,KeyError,TypeError):prior={}
     queue = {'kind':'SOURCE_REVIEW_QUEUE', 'research_sha256':research['snapshot_sha256'],
              'decision_time_jst':at.isoformat(), 'started_at':now.isoformat(),
@@ -315,6 +320,15 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
     for symbol, financials in sorted(research.get('financials', {}).items()):
         if financials.get('quality', {}).get('pass') is not True:
             continue
+        if intake_only and symbol in prior and read_queue_sha==research['snapshot_sha256']:
+            assessment_path=root/'source_assessments'/day/(symbol+'.json')
+            try:
+                pending=assessment_path.exists() and read(assessment_path).get('reviewer_id')=='unassigned'
+            except (ValueError,OSError,AttributeError):
+                pending=False
+            if pending:
+                queue['results'].append(prior[symbol])
+                continue
         item = {'symbol':symbol, 'documents':[], 'errors':[]}
         queue['results'].append(item)
         current = clock()
@@ -393,25 +407,25 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
 
 def connected_run(research_path, now, root=Path('input'), out=Path('output'),
                   *, collect=False, promote=True, clock=None, reuse_research=False,
-                  allow_automated=True, **collectors):
+                  allow_automated=True, preparing=False, **collectors):
     """Review-only entry point; no prices, plan construction, fills or ledger writes."""
     research = read(Path(research_path))
     target_day=current_research_path(now,root).stem
     research_day=datetime.fromisoformat(research['decision_time_jst']).astimezone(ZoneInfo('America/New_York')).date().isoformat()
     reference_only=reuse_research and research_day != target_day
     if reference_only:promote=False
-    queue = collect_assessments(research,now,root,clock=clock,reference_only=reference_only,**collectors) if collect else None
     import os
     automatic=None
     # An assessment push runs the existing direct intake without waiting for Gemini.
     direct_intake = (os.getenv('GITHUB_EVENT_NAME') == 'push'
                      and os.getenv('GITHUB_WORKFLOW') == 'NEXUS Official Source Review')
+    queue = collect_assessments(research,now,root,clock=clock,reference_only=reference_only,intake_only=direct_intake,**collectors) if collect else None
     if allow_automated and not reference_only and not direct_intake and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
         from automated_review import run as automated_run
         if queue is None:
             saved_queue=Path(root)/'review_tasks'/(research_day+'.json')
             queue=read(saved_queue) if saved_queue.exists() else None
-        automatic=automated_run(research,now,root,queue=queue,clock=clock)
+        automatic=automated_run(research,now,root,queue=queue,clock=clock,preparing=preparing)
         write_verified(Path(out)/'automated_review_status.json',automatic)
     completed = clock() if clock else datetime.now(now.tzinfo)
     report = run(research_path,completed,root,promote,automated_review=automatic)
@@ -420,7 +434,7 @@ def connected_run(research_path, now, root=Path('input'), out=Path('output'),
               'research_mode':'PRIOR_RESEARCH_REFERENCE_ONLY' if reference_only else 'CURRENT_RESEARCH',
               'promotion_enabled':promote, 'target_session_date':target_day,
               'collection':queue, 'review':report,
-              'semantic_review':'AUTOMATED_SOURCE_ONLY_TWO_PASS' if automatic else 'EXPLICIT_WORK_REVIEWER_REQUIRED_FOR_PENDING_ITEMS',
+              'semantic_review':'AUTOMATED_SOURCE_ONLY_SINGLE_PASS' if automatic else 'EXPLICIT_WORK_REVIEWER_REQUIRED_FOR_PENDING_ITEMS',
               'automated_review':automatic,
               'ledger_writes':0, 'orders':0}
     write_verified(Path(out)/'source_review_status.json',status)

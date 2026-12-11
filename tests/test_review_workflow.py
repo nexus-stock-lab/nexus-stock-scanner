@@ -69,6 +69,7 @@ class WorkflowTests(unittest.TestCase):
         report = self.run_report()
         self.assertEqual(report['financial_pass_count'], 5)
         self.assertEqual(report['direct_review_focus'], ['DDD', 'AAA', 'BBB'])
+        self.assertEqual(report['pending_review_queue'], ['DDD','AAA','BBB','CCC','TEST'])
     def test_unknown_never_creates_an_approval(self):
         self.assessment(None);r=self.run_report(True)
         self.assertEqual(r['counts']['INSUFFICIENT_EVIDENCE'],1)

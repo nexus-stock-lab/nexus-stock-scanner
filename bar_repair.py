@@ -27,3 +27,76 @@ def repaired_candidate(row,md,snapshot,path,at,now):
     if current['signal']=='none':flags.append('反発シグナルなし')
     if flags:raise ValueError(f"{d} 日足補完済み: "+'、'.join(flags)+f" (出来高倍率 {current['volume_ratio']:.2f})")
     return {**row,**current},{**md,'bars':bars}
+
+
+def refresh_missing(row, md, at, now):
+    """Refetch just this issuer before freeze; never mix adjustment bases."""
+    import math
+    import requests
+    from scanner import completed_daily_prices, yf
+    from entry_schedule import NY
+    from datetime import datetime, timezone
+    symbol = row['symbol']
+    ticker = symbol.replace('.', '-')
+    errors = []
+    for host in ('yfinance', 'query2.finance.yahoo.com'):
+        try:
+            if host == 'yfinance':
+                frame = yf.download([ticker], period='1y', interval='1d', auto_adjust=True,
+                                    threads=False, progress=False, timeout=6)
+                if isinstance(frame.columns, pd.MultiIndex):
+                    frame = frame.xs(ticker, axis=1, level=1)
+            else:
+                url = f'https://{host}/v8/finance/chart/{ticker}'
+                response = requests.get(url, params={'range':'1y','interval':'1d',
+                    'includePrePost':'false'}, timeout=6)
+                response.raise_for_status()
+                result = response.json()['chart']['result'][0]
+                meta = result['meta']
+                if meta['symbol'] != ticker or meta['currency'] != 'USD' or meta['exchangeTimezoneName'] != 'America/New_York':
+                    raise ValueError('chart identity')
+                idx = pd.to_datetime(result['timestamp'],unit='s',utc=True).tz_convert(NY)
+                frame = pd.DataFrame(result['indicators']['quote'][0],index=idx).rename(columns=str.title)
+                factor = pd.Series(result['indicators']['adjclose'][0]['adjclose'],index=idx)/frame.Close
+                for key in ('High','Low','Close'):
+                    frame[key] *= factor
+            frame = completed_daily_prices(frame,now).dropna(subset=['High','Low','Close','Volume'])
+            if not frame.index.is_monotonic_increasing or len(frame)<max(240,len(md.get('bars',[]))-2):
+                raise ValueError('incomplete history')
+            if frame.index[-1].date() >= at.astimezone(NY).date():
+                raise ValueError('future candle')
+            if not all(math.isfinite(v) and v>=0 for v in frame.Volume):
+                raise ValueError('invalid volume')
+            bars = [dict(date=str(d.date()),low=float(b.Low),high=float(b.High),close=float(b.Close))
+                    for d,b in frame.iterrows()]
+            technical_levels(bars,at)
+            fresh = dict(symbol=symbol, source=host+' adjusted daily',bars=bars,
+                volumes=[float(v) for v in frame.Volume],
+                retrieved_at=datetime.now(timezone.utc).isoformat(), previous_price_date=row.get('price_date'))
+            return refreshed_row(row,fresh,at),fresh
+        except Exception as exc:
+            errors.append(host+':'+type(exc).__name__)
+    raise ValueError('daily refresh failed: '+','.join(errors))
+
+
+def refreshed_row(row, fresh, at):
+    import math
+    bars=fresh['bars']
+    levels=technical_levels(bars,at)
+    if (len(bars)<240 or levels['price_date']!=bars[-1]['date'] or
+        fresh['symbol']!=row['symbol'] or len(fresh['volumes'])!=len(bars) or
+        not all(math.isfinite(v) and v>=0 for v in fresh['volumes'])):
+        raise ValueError('invalid refreshed history')
+    frame=pd.DataFrame(bars).set_index('date').rename(columns=str.title)
+    frame.index=pd.to_datetime(frame.index)
+    if not frame.index.is_monotonic_increasing:
+        raise ValueError('unordered bars')
+    frame['Volume']=fresh['volumes']
+    metrics=candidate_metrics(SimpleNamespace(**row),frame)
+    flags=preliminary(metrics)
+    if metrics['signal']=='none':
+        flags.append('反発シグナルなし')
+    updated={**row, **{k:str(v) for k,v in metrics.items() if k in row}, 'risk_flags':'、'.join(flags)}
+    if flags:
+        updated['secondary_status']='要確認（注意あり）'
+    return updated
