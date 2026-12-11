@@ -1,0 +1,383 @@
+{
+  "decision_time_jst": "2026-12-12T05:45:00+09:00",
+  "rules_version": "nexus_rules_20261105_v3",
+  "plans": [
+    {
+      "symbol": "KMT",
+      "signal": "反発初動",
+      "decision_time_jst": "2026-12-12T05:45:00+09:00",
+      "prepared_at": "2026-12-12T04:46:15.691496+09:00",
+      "stop_price": 21.170000076293945,
+      "target_price": 33.347475852245026,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 54.263676416841044, 'operating_income': 379251000.0, 'prior_operating_income': 37559000.0}; 同年度売上予想据置をSEC決算添付資料と会社IRで照合。",
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "evidence_sha256": "f5b25544f991301596cc22e883a9b32d0083004b8bbd7ae79b57d1bbf117ef58"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt-20261104.htm",
+          "rationale": "会社IRの予定と最新発表を確認、次回決算の確定日未公表。https://investors.kennametal.com/news-events/presentations",
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "evidence_sha256": "a1a47eff848cc8ddb1b41e721fa3d2a869e101f92ec778bafaeb96ae65d40533",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-04",
+          "elapsed_calendar_days": 37,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm",
+          "rationale": "11/4終値13.92%安、翌日11.64%安。タングステン価格と原価転嫁のタイミング差、在庫資金負担に対する懸念が一因との判断。決算時報道 https://ca.investing.com/news/stock-market-news/earnings-call-transcript-kennametal-posts-q1-2026-eps-beat-shares-fall-93CH-4930993",
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "evidence_sha256": "83ecc96b3337c81e4cb6b14e4c69bd808d8fd8a229f18afc52061d0796e531ad"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-11.json#daily-bars:KMT",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-12T04:46:15.691496+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-11.json#daily-bars:KMT",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-12T04:46:15.691496+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-11.json#daily-bars:KMT",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-12T04:46:15.691496+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-11.json#daily-bars:KMT",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-12T04:46:15.691496+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "KMT",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 768193000,
+        "prior_revenue": 497974000,
+        "operating_income": 379251000,
+        "prior_operating_income": 37559000,
+        "revenue_tag": "Revenues",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 54.263676416841044,
+          "operating_income": 379251000.0,
+          "prior_operating_income": 37559000.0
+        },
+        "checked_at": "2026-12-11T11:49:55.157036+09:00",
+        "published_at": "2026-11-04T19:10:45.000Z",
+        "evidence_sha256": "711deea6257d46abc18b9a4bae6ceb8d19752f2493a1ebb106ad551fa275bce6",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001628280-26-069995"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "a1f4e45c2d111db751ea7ba488be7eaf1a531145b80a686179ae13ed29cf28a7",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000055242.json",
+        "cik": "0000055242",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt-20261104.htm",
+            "evidence_sha256": "a1a47eff848cc8ddb1b41e721fa3d2a869e101f92ec778bafaeb96ae65d40533",
+            "published_at": "2026-11-04T11:48:26.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026052896/kmt-20260805.htm",
+            "evidence_sha256": "153dc961cbf7b2a990660caf37793fe660e228a8a49b1aba2599a62946725a79",
+            "published_at": "2026-08-05T10:43:20.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm",
+            "evidence_sha256": "83ecc96b3337c81e4cb6b14e4c69bd808d8fd8a229f18afc52061d0796e531ad",
+            "published_at": "2026-11-04T19:10:45.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026056143/kmt-20260630.htm",
+            "evidence_sha256": "29fb4718a82b71874e58f3abc1a0d28d4ecd7662c684741b9e86ccb8d79793d6",
+            "published_at": "2026-08-12T19:36:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026068074/kmt-20261027.htm",
+            "evidence_sha256": "3d06d0d18d6d871f6097cad8c5b0c462a7b54a07ccc487c24e0c98cbd5dfbe65",
+            "published_at": "2026-10-29T14:18:58.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026057664/kmt-20260814.htm",
+            "evidence_sha256": "037ffc258552632213de272c1ba3c1539a169ebe1f6a7de36cc340a4ad10ce5a",
+            "published_at": "2026-08-18T20:21:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026057664/kmthicktonharshmanex991.htm",
+            "evidence_sha256": "63b24c8f82dc8658de5e8517bb096e5cdd5148c55788fff3a41c798a1404393e",
+            "published_at": "2026-08-18T20:21:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "KMT",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "711deea6257d46abc18b9a4bae6ceb8d19752f2493a1ebb106ad551fa275bce6",
+        "guidance_not_lowered": {
+          "value": true,
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "rationale": "同年度売上予想据置をSEC決算添付資料と会社IRで照合。",
+          "excerpt": "Reiterates FY27 full year sales Outlook and raises FY27 full year adjusted EPS",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt9302026exhibit991.htm",
+          "published_at": "2026-11-04T11:48:26.000Z",
+          "evidence_sha256": "f5b25544f991301596cc22e883a9b32d0083004b8bbd7ae79b57d1bbf117ef58"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "rationale": "11/4終値13.92%安、翌日11.64%安。タングステン価格と原価転嫁のタイミング差、在庫資金負担に対する懸念が一因との判断。決算時報道 https://ca.investing.com/news/stock-market-news/earnings-call-transcript-kennametal-posts-q1-2026-eps-beat-shares-fall-93CH-4930993",
+          "excerpt": "increase in inventories of $507.5 million resulting from rising tungsten prices",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm",
+          "published_at": "2026-11-04T19:10:45.000Z",
+          "evidence_sha256": "83ecc96b3337c81e4cb6b14e4c69bd808d8fd8a229f18afc52061d0796e531ad"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "rationale": "10-Qで12カ月の流動性を確認。営業黒字・通期売上維持。ただし原材料価格反転、先払い、利益率正常化を継続監視。",
+          "excerpt": "sufficient resources available to meet cash requirements for the next 12 months",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm",
+          "published_at": "2026-11-04T19:10:45.000Z",
+          "evidence_sha256": "83ecc96b3337c81e4cb6b14e4c69bd808d8fd8a229f18afc52061d0796e531ad"
+        },
+        "next_earnings": {
+          "value": true,
+          "checked_at": "2026-12-11T17:05:01.685799+09:00",
+          "rationale": "会社IRの予定と最新発表を確認、次回決算の確定日未公表。https://investors.kennametal.com/news-events/presentations",
+          "excerpt": "On November 4, 2026, Kennametal Inc.",
+          "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt-20261104.htm",
+          "published_at": "2026-11-04T11:48:26.000Z",
+          "evidence_sha256": "a1a47eff848cc8ddb1b41e721fa3d2a869e101f92ec778bafaeb96ae65d40533",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
+        },
+        "review_packet_sha256": "317027b6ebe45bfbbba85d10f1071e59335ddc6f99a74dcba2617c98b77e21d2",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-11T17:05:01.685799+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-12T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 21.170000076293945,
+        "target_price": 33.347475852245026,
+        "price_date": "2026-12-10",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "symbol": "GPI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CGNT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "SKYD",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "RWT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "LUMN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MDGL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AXON",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CASY",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FULC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BRC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FTAI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "HUBG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "DRS",
+      "status": "BLOCKED",
+      "reason": "2026-12-10 日足補完済み: 出来高倍率1.2倍未満または不明 (出来高倍率 0.92)"
+    },
+    {
+      "symbol": "KRMN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ORC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AZO",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "DEI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "NRIX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GPRE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "VSNT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CNL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CHRW",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "EYE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GLPI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "OC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CDNS",
+      "status": "BLOCKED",
+      "reason": "2026-12-10 日足補完済み: 出来高倍率1.2倍未満または不明、反発シグナルなし (出来高倍率 0.71)"
+    },
+    {
+      "symbol": "CCB",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "DRVN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CPRT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ABG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "LKQ",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GTX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PEGA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "UHS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "IMSR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MUSA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    }
+  ],
+  "prepared_at": "2026-12-12T04:46:16.287316+09:00",
+  "sha256": "e0604ec2e491a8b80699bebe5d4b2e4181de2e200bc5cfe8a1869f6886f23e2e"
+}
