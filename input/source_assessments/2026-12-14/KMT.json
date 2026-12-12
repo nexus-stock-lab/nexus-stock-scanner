@@ -1,0 +1,44 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "KMT",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
+  "financial_evidence_sha256": "7e3b810b03a905e0cc4fd5f4e904a650aef807578701e6bc3811b96849f5bc89",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-12T11:40:09.721889+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00",
+  "automated_evidence_sha256": "1a31b9c9b03de48f76873c034c750d0442af9134dc6ec8f8894b0a4bc72dff96",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The supplied documents do not contain explicit forward-looking full-year or future revenue guidance numbers or statements reaffirming or lowering revenue guidance."
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "There is no stock price decline documented or discussed in the provided filings to verify or evaluate a plausible cause for."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The latest Form 10-Q for the quarter ended September 30, 2026 shows strong operating performance with sales growing 54% to $768.2M, operating income increasing to $379.3M, and net income of $274.5M. The company states it has sufficient resources available to meet cash requirements for the next 12 months, remains in compliance with debt covenants with $850.0M of credit facility availability, has an investment-grade rating, and has no indications of bankruptcy or going-concern issues.",
+      "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069995/kmt-20260930.htm",
+      "evidence_sha256": "d31f1d4f404d321c8c98433cbb9e647bf1d6cc391084999e3eb9c9ac4ca6df21",
+      "excerpt": "We believe that our current financial position, liquidity and credit ratings provide us access to the capital markets. We believe that we have sufficient resources available to meet cash requirements for the next 12 months.",
+      "published_at": "2026-11-04T19:10:45.000Z",
+      "checked_at": "2026-12-12T11:40:09.721889+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "No future earnings announcement date is provided in the documents. However, the latest actual earnings release occurred on November 4, 2026 (when the company issued its fiscal 2027 first quarter earnings announcement), which is within 60 calendar days of the decision date of December 15, 2026.",
+      "source": "https://www.sec.gov/Archives/edgar/data/55242/000162828026069779/kmt-20261104.htm",
+      "evidence_sha256": "f7df2f9e4d58f0fe662fc35641fa115d8eca40d716f65248cd8c7c56622e2ec4",
+      "excerpt": "On November 4, 2026, Kennametal Inc. (Kennametal or the Company) issued an earnings announcement for its fiscal 2027 first quarter ended September 30, 2026.",
+      "published_at": "2026-11-04T11:48:26.000Z",
+      "checked_at": "2026-12-12T11:40:09.721889+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
+    }
+  }
+}

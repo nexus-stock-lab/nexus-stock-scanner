@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "symbol": "KMT",
+    "assertions": [
+      {
+        "name": "guidance_not_lowered",
+        "verdict": "UNKNOWN",
+        "rationale": "The supplied documents do not contain explicit forward-looking full-year or future revenue guidance numbers or statements reaffirming or lowering revenue guidance.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "decline_explanation_verified",
+        "verdict": "UNKNOWN",
+        "rationale": "There is no stock price decline documented or discussed in the provided filings to verify or evaluate a plausible cause for.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "no_material_business_impairment",
+        "verdict": "SUPPORTED",
+        "rationale": "The latest Form 10-Q for the quarter ended September 30, 2026 shows strong operating performance with sales growing 54% to $768.2M, operating income increasing to $379.3M, and net income of $274.5M. The company states it has sufficient resources available to meet cash requirements for the next 12 months, remains in compliance with debt covenants with $850.0M of credit facility availability, has an investment-grade rating, and has no indications of bankruptcy or going-concern issues.",
+        "date": "",
+        "citations": [
+          {
+            "document_id": "d31f1d4f404d321c8c98433cbb9e647bf1d6cc391084999e3eb9c9ac4ca6df21",
+            "excerpt": "We believe that our current financial position, liquidity and credit ratings provide us access to the capital markets. We believe that we have sufficient resources available to meet cash requirements for the next 12 months."
+          },
+          {
+            "document_id": "d31f1d4f404d321c8c98433cbb9e647bf1d6cc391084999e3eb9c9ac4ca6df21",
+            "excerpt": "As of September 30, 2026, we were in compliance with all the covenants of the Credit Agreement, and there were no borrowings outstanding and $ 850.0 million of additional availability."
+          }
+        ]
+      },
+      {
+        "name": "next_earnings",
+        "verdict": "SUPPORTED",
+        "rationale": "No future earnings announcement date is provided in the documents. However, the latest actual earnings release occurred on November 4, 2026 (when the company issued its fiscal 2027 first quarter earnings announcement), which is within 60 calendar days of the decision date of December 15, 2026.",
+        "date": "2026-11-04",
+        "citations": [
+          {
+            "document_id": "f7df2f9e4d58f0fe662fc35641fa115d8eca40d716f65248cd8c7c56622e2ec4",
+            "excerpt": "On November 4, 2026, Kennametal Inc. (Kennametal or the Company) issued an earnings announcement for its fiscal 2027 first quarter ended September 30, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  "provider_response_sha256": "9dfdefc56e4482498ea06e5cff2c71145ad57ee9bb15f8f1bfff16e9a7561606",
+  "model": "gemini-3.8-flash"
+}
