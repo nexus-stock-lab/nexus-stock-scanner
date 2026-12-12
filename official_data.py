@@ -461,7 +461,9 @@ def collect_documents(submissions, cik, at, now, root, symbol=None, clock=None, 
                 for row in self.rows:row[1].append(self.links[-1][0])
             if tag=='tr' and self.rows:
                 text,links=self.rows.pop()
-                if re.search(r'(?<![\d.])99\s*[.\-]\s*0?1(?!\d)', ' '.join(text)):
+                label=' '.join(text).strip()
+                if (re.search(r'(?<![\d.])99\s*[.\-]\s*0?1(?!\d)', label) or
+                        re.match(r'^(?:Exhibit\s+)?99\s+(?:Press\s+Release|Earnings\s+Release)\b',label,re.I)):
                     self.exhibit_links.extend(links)
         def handle_data(self,data):
             if not self.skip:

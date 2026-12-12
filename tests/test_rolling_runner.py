@@ -75,6 +75,16 @@ class RollingTests(unittest.TestCase):
         return approve(key,'fixture-owner',self.f.now,self.root)
     def plan(self,at):
         return prepare_plans(self.f.now,self.root,self.out,at=at,rolling=True)
+    def test_open_position_skips_entry_without_revoking_source_approval(self):
+        self.approve()
+        ledger=self.root/'trades.csv'
+        ledger.write_text('symbol,status\nTEST,OPEN\n')
+        report=self.plan(AT)
+        self.assertFalse(report['plans'])
+        self.assertEqual(report['audit'][0]['status'],'ALREADY_OPEN')
+        self.assertEqual(ledger.read_text(),'symbol,status\nTEST,OPEN\n')
+        ledger.write_text('symbol,status\nTEST,CLOSED\n')
+        self.assertEqual(len(self.plan(AT)['plans']),1)
     def test_explicit_daily_approval_survives_jst_midnight_but_not_next_session(self):
         self.approve();at=AT+timedelta(hours=1)
         report=self.plan(at)

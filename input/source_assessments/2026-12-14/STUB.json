@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "financial_evidence_sha256": "926ebb49ea60aec96a7a2b4c5b7f56fa1f979460488a6caea8cd690a98eb1806",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
   "generated_at": "2026-12-12T11:39:12.352568+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "GMS引上げとEBITDA維持は売上据置とは別。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "借換えと11/12安の関係は不明。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "10-Qに開示統制無効・重要な不備。",
+      "excerpt": "disclosure controls and procedures were not effective",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072878/stub-20260930.htm",
+      "published_at": "2026-11-10T22:52:32.000Z",
+      "evidence_sha256": "2867bbabe249753265a838c503c10fa2db58e2eda70c165bf6b1c4aef4ab23d6"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。",
+      "excerpt": "November 10, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337634/000162828026072769/q32026stubhubearningsrelea.htm",
+      "published_at": "2026-11-10T21:24:38.000Z",
+      "evidence_sha256": "6db07b80babe2a0ebef0f96f44a80ae3f605dcf90bdb7cb8afe20a614ad36b1c",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-10"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00"
 }

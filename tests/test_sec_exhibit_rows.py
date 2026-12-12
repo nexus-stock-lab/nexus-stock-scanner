@@ -49,6 +49,15 @@ class SecExhibitRowsTests(unittest.TestCase):
         self.assertEqual(len(docs), 2)
         self.assertTrue(all(x['status'] == 'ARCHIVED_NOT_REVIEWED' for x in result))
 
+    def test_plain_exhibit_99_release_only(self):
+        html = b'''<tr><td>Exhibit 99</td><td><a href="q3.htm">Press release dated Nov 4</a></td></tr>
+        <tr><td>99.2</td><td><a href="other.htm">Press release</a></td></tr>
+        <tr><td>99</td><td><a href="unrelated.htm">Agreement</a></td></tr>'''
+        calls, _, docs = self.collect(html, {'q3.htm': b'<p>Quarterly results</p>'})
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(calls[1].endswith('/q3.htm'))
+        self.assertEqual(len(docs), 2)
+
     def test_complete_document_over_old_four_megabyte_limit_is_archived(self):
         body = b'<p>' + b'x' * 4_150_000 + b' verified ending</p>'
         _, result, docs = self.collect(body)

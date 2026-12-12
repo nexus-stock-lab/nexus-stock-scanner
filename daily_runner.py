@@ -182,10 +182,18 @@ def prepare_plans(now, root=Path('input'), out=Path('output'),at=None,rolling=Fa
         run_source_reviews(path,now,root,promote=True)
         reviews_path=root/'official_reviews.json'
         reviews=json.loads(reviews_path.read_text()) if reviews_path.exists() else {}
+        held=set()
+        if (root/'trades.csv').exists():
+            with (root/'trades.csv').open(encoding='utf-8-sig',newline='') as ledger:
+                held={trade['symbol'] for trade in csv.DictReader(ledger) if trade['status']=='OPEN'}
         for row in research['rows']:
             if row.get('secondary_status')!='二次調査候補':
                 continue
             symbol=row['symbol']
+            if symbol in held:
+                report['audit'].append({'symbol':symbol,'status':'ALREADY_OPEN',
+                                        'reason':'Open paper position; no new entry plan'})
+                continue
             try:
                 review=load_confirmed_review(symbol,research['financials'].get(symbol,{}),at,now,root,session_scope=rolling)
                 if review is None and not rolling:

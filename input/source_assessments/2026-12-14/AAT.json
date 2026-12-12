@@ -4,25 +4,36 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "financial_evidence_sha256": "e8214f33e5df6db36f5c92f21a34ad9afcb057490480069d8818213297e37a52",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
   "generated_at": "2026-12-12T11:37:24.662610+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "FFO増額のみでは売上据置を判定できない。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "金利負担増と12/1安の関連を確認できない。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "統制有効、営業黒字も資産売却影響と売上見通しの確認不足。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。",
+      "excerpt": "October 27, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1500217/000150021726000049/aat-20261027.htm",
+      "published_at": "2026-10-27T20:16:27.000Z",
+      "evidence_sha256": "81b1f610020e618e696c0698d73a13e649a0234a498eca247ad32633b47c794b",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-27"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00"
 }

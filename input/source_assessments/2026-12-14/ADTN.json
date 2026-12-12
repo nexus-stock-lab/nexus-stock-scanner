@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "financial_evidence_sha256": "75445ea0102cf65f31f91953c2f1d672c8642e053ac26ce54f03462ccf6d6258",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
   "generated_at": "2026-12-12T11:37:31.433443+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q4売上272–292百万ドルは前期と対象期間が異なる。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "11/2発表翌日−19.4%。供給制約による未達懸念と推論。",
+      "excerpt": "challenging supply environment",
+      "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526444397/adtn-ex99_1.htm",
+      "published_at": "2026-11-03T13:11:00.000Z",
+      "evidence_sha256": "1f3f07f51013bd77b42789c4b5bfd3884a0fd7c8af493025efd5d84d89a63e74"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "10-Qで重要な不備が残り開示統制無効。",
+      "excerpt": "disclosure controls and procedures were not effective",
+      "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526449723/adtn-20260930.htm",
+      "published_at": "2026-11-05T21:02:11.000Z",
+      "evidence_sha256": "01b5a455f4bb30aa558e380a6abdf683ce9e98dee9e97fbf7a8a813c8b7503e4"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。",
+      "excerpt": "November 2, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/926282/000119312526444397/adtn-ex99_1.htm",
+      "published_at": "2026-11-03T13:11:00.000Z",
+      "evidence_sha256": "1f3f07f51013bd77b42789c4b5bfd3884a0fd7c8af493025efd5d84d89a63e74",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-02"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00"
 }

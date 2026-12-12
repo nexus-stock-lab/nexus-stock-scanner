@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "financial_evidence_sha256": "a830b5eddb99a5a94bd4c09e0275e989e8f00ff0dff07aa9912b128b33479be2",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
   "generated_at": "2026-12-12T11:38:24.728144+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "調整EBITDA黒字見込みは売上予想ではない。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "顧客設備定修に伴う数量減が11/10急落に寄与と推論。",
+      "excerpt": "volume declined 27% on a year-over-year basis due to turnaround activity",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774926035901/ex_1010021.htm",
+      "published_at": "2026-11-09T21:21:37.000Z",
+      "evidence_sha256": "5b542166ea9c954076501b874c22de57eb457b9e5f9a73ad3f6e9bfcb3e8f59d"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "営業赤字継続、定修後の採算回復を未確認。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。",
+      "excerpt": "November 9, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774926035901/ex_1010021.htm",
+      "published_at": "2026-11-09T21:21:37.000Z",
+      "evidence_sha256": "5b542166ea9c954076501b874c22de57eb457b9e5f9a73ad3f6e9bfcb3e8f59d",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00"
 }

@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "financial_evidence_sha256": "0a95b87a589ca90fc1743d41c4666041ed305b9c5f06b55175823b900058f37b",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
   "generated_at": "2026-12-12T11:37:50.847967+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "既存店売上増加率の改善は確認したが連結売上予想とは異なる。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "生鮮食材への一時的懸念と出店費用増が利益率を圧迫したと推論。",
+      "excerpt": "impact of Cyclospora and broader concerns around fresh produce consumption",
+      "source": "https://www.sec.gov/Archives/edgar/data/1639438/000162828026070159/earningsrelease2026q3.htm",
+      "published_at": "2026-11-04T21:13:56.000Z",
+      "evidence_sha256": "c30c57fd87d973915210ef19a71634b6b55ac6c521fb72096aadd5761714e81c"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "店舗利益率上限引下げ・開業費用増の持続性未確定。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-13T08:31:55.610733+09:00",
+      "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。",
+      "excerpt": "November 4, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1639438/000162828026070159/earningsrelease2026q3.htm",
+      "published_at": "2026-11-04T21:13:56.000Z",
+      "evidence_sha256": "c30c57fd87d973915210ef19a71634b6b55ac6c521fb72096aadd5761714e81c",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-15T05:45:00+09:00"
 }
