@@ -6,7 +6,7 @@
       "symbol": "XPER",
       "signal": "反発初動",
       "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
+      "prepared_at": "2026-12-15T00:02:38.832445+09:00",
       "stop_price": 5.119999885559082,
       "target_price": 6.204999923706055,
       "checks": {
@@ -39,25 +39,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:XPER",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:XPER",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:XPER",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:XPER",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -197,392 +197,10 @@
       }
     },
     {
-      "symbol": "CAL",
-      "signal": "反発初動",
-      "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
-      "stop_price": 8.380000114440918,
-      "target_price": 15.0,
-      "checks": {
-        "fundamentals": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-ex99d1.htm",
-          "rationale": "{'pass': True, 'revenue_growth_pct': 0.27061544128164083, 'operating_income': 23288000.0, 'prior_operating_income': 11968000.0}; Q2会社IRとQ3のFY26連結売上成長レンジが一致。Q4慎重化と通期を区別。https://investor.caleres.com/news/news-details/2026/Caleres-Reports-Second-Quarter-2026-Results/default.aspx",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "ccb6a24b6351f11626aec7396da591e17b5d0e8bd35d12e5dbd10fbd7b1f4ebd"
-        },
-        "earnings": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-20261203x8k.htm",
-          "rationale": "12/14用に出典原文を照合。既存根拠：The next earnings date has not been announced; the latest actual earnings release date in the supplied filings is December 3, 2026, which occurred within the preceding 60 calendar days of the decision date.",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "55b523c2de2aacd214f66ab42ff6b9caf1054387d71f423b33dd0cb9167ad821",
-          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
-          "last_earnings_date": "2026-12-03",
-          "elapsed_calendar_days": 11,
-          "next_earnings_date": null
-        },
-        "decline_cause": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000178/cal-20261031x10q.htm",
-          "rationale": "12/14用に出典原文を照合。既存根拠：The company's disclosures state that macroeconomic conditions such as persistent inflation, elevated interest rates, Middle East conflict driving higher oil and transportation costs, and tariff volatility have pressured consumer discretionary spending and reduced consumer traffic at Famous Footwear stores.",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "b11d5206bca47f9df9df537021828357538af3dfcea53a1dea91a3518b1c39ad"
-        },
-        "liquidity": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CAL",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "signal": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CAL",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "stop": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CAL",
-          "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "target": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CAL",
-          "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        }
-      },
-      "rules_version": "nexus_rules_20261105_v3",
-      "financials": {
-        "symbol": "CAL",
-        "period_end": "2026-10-31",
-        "prior_period_end": "2025-11-01",
-        "revenue": 792189000,
-        "prior_revenue": 790051000,
-        "operating_income": 23288000,
-        "prior_operating_income": 11968000,
-        "revenue_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
-        "quality": {
-          "pass": true,
-          "revenue_growth_pct": 0.27061544128164083,
-          "operating_income": 23288000.0,
-          "prior_operating_income": 11968000.0
-        },
-        "checked_at": "2026-12-12T11:33:46.170139+09:00",
-        "published_at": "2026-12-08T21:13:35.000Z",
-        "evidence_sha256": "deec36a58a91b488e75e2fec87d3339f26830e69efbef6260a653b958e5aebd7",
-        "comparison_basis": "SAME_LATEST_FILING",
-        "comparison_accessions": [
-          "0000014707-26-000178"
-        ],
-        "rules_version": "nexus_rules_20261105_v3",
-        "submissions_sha256": "edbdde992929ad210657d3036820571127c13ac6aa643787d899a5c50d72c214",
-        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014707.json",
-        "cik": "0000014707",
-        "official_documents": [
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-20261203x8k.htm",
-            "evidence_sha256": "55b523c2de2aacd214f66ab42ff6b9caf1054387d71f423b33dd0cb9167ad821",
-            "published_at": "2026-12-03T14:00:26.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-ex99d1.htm",
-            "evidence_sha256": "ccb6a24b6351f11626aec7396da591e17b5d0e8bd35d12e5dbd10fbd7b1f4ebd",
-            "published_at": "2026-12-03T14:00:26.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000110465926130237/cal-20261119x8k.htm",
-            "evidence_sha256": "aacd6c14f2d940b803079000311c1b5187fb61cf8acca4f7b719889b808ca9c6",
-            "published_at": "2026-11-19T22:24:08.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000110465926130237/cal-ex99d1.htm",
-            "evidence_sha256": "e2894bd832007c910c786e4fd8c7ed3f90e22d1af8160a935fff4153f19cb234",
-            "published_at": "2026-11-19T22:24:08.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000178/cal-20261031x10q.htm",
-            "evidence_sha256": "b11d5206bca47f9df9df537021828357538af3dfcea53a1dea91a3518b1c39ad",
-            "published_at": "2026-12-08T21:13:35.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000144/cal-20260801x10q.htm",
-            "evidence_sha256": "ea9689526f19bca4175392ba22d290562261eec0765964dccc144e492d9a1ea7",
-            "published_at": "2026-09-10T11:48:26.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000070/cal-20260528x8k.htm",
-            "evidence_sha256": "f0ac7ce3414af19cda82ab6b034c133f4beb22f42fb9b6ddd21f2daffbe2f6e7",
-            "published_at": "2026-05-28T21:22:24.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000062/cal-20260520x8k.htm",
-            "evidence_sha256": "2031cf6532170b6b4eeb70d63622bf344a56af11853d11f620c4818a51b5ff9e",
-            "published_at": "2026-05-20T11:55:10.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          }
-        ]
-      },
-      "official_review": {
-        "symbol": "CAL",
-        "rules_version": "nexus_rules_20261105_v3",
-        "financial_evidence_sha256": "deec36a58a91b488e75e2fec87d3339f26830e69efbef6260a653b958e5aebd7",
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "Q2会社IRとQ3のFY26連結売上成長レンジが一致。Q4慎重化と通期を区別。https://investor.caleres.com/news/news-details/2026/Caleres-Reports-Second-Quarter-2026-Results/default.aspx",
-          "excerpt": "consolidated net sales to increase low-to-mid-single digits",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-ex99d1.htm",
-          "published_at": "2026-12-03T14:00:26.000Z",
-          "evidence_sha256": "ccb6a24b6351f11626aec7396da591e17b5d0e8bd35d12e5dbd10fbd7b1f4ebd"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "12/14用に出典原文を照合。既存根拠：The company's disclosures state that macroeconomic conditions such as persistent inflation, elevated interest rates, Middle East conflict driving higher oil and transportation costs, and tariff volatility have pressured consumer discretionary spending and reduced consumer traffic at Famous Footwear stores.",
-          "excerpt": "Macroeconomic conditions continued to weigh on consumer discretionary spending and our financial results during the third quarter of 2026. Consumers remain impacted by elevated interest rates and persistent inflation, which have increased pressure on discretionary spending. In addition, heightened geopolitical volatility has adversely affected the global economy. More recently, conflict throughout the Middle East, particularly the war in Iran, has increased oil prices, resulting in higher product and transportation costs, and further compounded pressures on consumer sentiment and discretionary spending. As a result, we continued to experience lower consumer traffic in our Famous Footwear retail stores during the quarter.",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000178/cal-20261031x10q.htm",
-          "published_at": "2026-12-08T21:13:35.000Z",
-          "evidence_sha256": "b11d5206bca47f9df9df537021828357538af3dfcea53a1dea91a3518b1c39ad"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "12/14用に出典原文を照合。既存根拠：Caleres reported net earnings attributable to the company of $15.4 million for Q3 2026 and $88.4 million for the thirty-nine weeks ended October 31, 2026. Available borrowing capacity under the credit revolver was $329.0 million, and management confirmed compliance with all covenants. Disclosures show disclosure controls and procedures were effective at the reasonable assurance level, ordinary legal matters are not expected to have a material adverse effect, and no going-concern issues or bankruptcy risks were reported.",
-          "excerpt": "At October 31, 2026, the Company had $ 266.4 million of borrowings outstanding and $ 7.6 million in letters of credit outstanding under the Credit Agreement. Total additional borrowing availability was $ 329.0 million as of October 31, 2026. The Company was in compliance with all covenants and restrictions under the Credit Agreement as of October 31, 2026.",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000178/cal-20261031x10q.htm",
-          "published_at": "2026-12-08T21:13:35.000Z",
-          "evidence_sha256": "b11d5206bca47f9df9df537021828357538af3dfcea53a1dea91a3518b1c39ad"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "12/14用に出典原文を照合。既存根拠：The next earnings date has not been announced; the latest actual earnings release date in the supplied filings is December 3, 2026, which occurred within the preceding 60 calendar days of the decision date.",
-          "excerpt": "On December 3, 2026, Caleres, Inc. (the \"Company\") issued a press release (the \"Press Release\") announcing, among other things, its results of operations for the quarter ended October 31, 2026.",
-          "source": "https://www.sec.gov/Archives/edgar/data/14707/000001470726000172/cal-20261203x8k.htm",
-          "published_at": "2026-12-03T14:00:26.000Z",
-          "evidence_sha256": "55b523c2de2aacd214f66ab42ff6b9caf1054387d71f423b33dd0cb9167ad821",
-          "date": "",
-          "last_earnings_date": "2026-12-03",
-          "next_date_unannounced": true
-        },
-        "review_packet_sha256": "b92d330f87dfc35f9b63bb3d732bdffffce78d8986c8b8ca8ef809c0ae292533",
-        "reviewer_id": "codex-delegated",
-        "reviewed_at": "2026-12-13T08:29:54.009077+09:00",
-        "approval_scope": "US_REGULAR_SESSION",
-        "approval_expires_at": "2026-12-15T05:45:00+09:00",
-        "review_kind": "DELEGATED_SOURCE_REVIEW",
-        "delegation_id": "owner_20261107_paper_only"
-      },
-      "technical_levels": {
-        "stop_price": 8.380000114440918,
-        "target_price": 15.0,
-        "price_date": "2026-12-11",
-        "rules_version": "nexus_rules_20261105_v3"
-      }
-    },
-    {
-      "symbol": "CPS",
-      "signal": "反発初動",
-      "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
-      "stop_price": 16.40999984741211,
-      "target_price": 24.3700008392334,
-      "checks": {
-        "fundamentals": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000138/q32026earningsrelease.htm",
-          "rationale": "{'pass': True, 'revenue_growth_pct': 1.8819500159596991, 'operating_income': 10384000.0, 'prior_operating_income': 26464000.0}; SEC Exhibit 99と会社IRでFY26の売上中心28億ドル維持。上限・下限が接近。調整EBITDAは下方修正。",
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "evidence_sha256": "2fea035fff0bac778955d0de4f38eb2c5bf1269d6443e3694d0541db45d55240"
-        },
-        "earnings": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000138/cps-20261104.htm",
-          "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。https://ir.cooperstandard.com/events",
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "evidence_sha256": "c15abacddfdf978ebc6c69b4122e61aaef326f241adb7bd878a4b4dfc597a82a",
-          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
-          "last_earnings_date": "2026-11-04",
-          "elapsed_calendar_days": 40,
-          "next_earnings_date": null
-        },
-        "decline_cause": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000142/cps-20260930.htm",
-          "rationale": "11/4発表翌日−19%。原料費高騰、価格転嫁遅れによる調整EBITDA減額が寄与したと推論。",
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "evidence_sha256": "469743dca556c56119065f12f140995b4756a3eada29fd35c41c4ba68aa7a074"
-        },
-        "liquidity": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CPS",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "signal": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CPS",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "stop": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CPS",
-          "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "target": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:CPS",
-          "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        }
-      },
-      "rules_version": "nexus_rules_20261105_v3",
-      "financials": {
-        "symbol": "CPS",
-        "period_end": "2026-09-30",
-        "prior_period_end": "2025-09-30",
-        "revenue": 708591000,
-        "prior_revenue": 695502000,
-        "operating_income": 10384000,
-        "prior_operating_income": 26464000,
-        "revenue_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
-        "quality": {
-          "pass": true,
-          "revenue_growth_pct": 1.8819500159596991,
-          "operating_income": 10384000.0,
-          "prior_operating_income": 26464000.0
-        },
-        "checked_at": "2026-12-12T11:34:49.497180+09:00",
-        "published_at": "2026-11-05T21:05:33.000Z",
-        "evidence_sha256": "674183b692f198742546ff3104ae5abe404a9c135f4534400bb2c78d020dd521",
-        "comparison_basis": "SAME_LATEST_FILING",
-        "comparison_accessions": [
-          "0001320461-26-000142"
-        ],
-        "rules_version": "nexus_rules_20261105_v3",
-        "submissions_sha256": "d8a85e04d90dda8e77f1d0238722d7e5b114fdab14a1709a14e73770c1ce8cd7",
-        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001320461.json",
-        "cik": "0001320461",
-        "official_documents": [
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000138/cps-20261104.htm",
-            "evidence_sha256": "c15abacddfdf978ebc6c69b4122e61aaef326f241adb7bd878a4b4dfc597a82a",
-            "published_at": "2026-11-05T12:09:09.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000110/cps-20260805.htm",
-            "evidence_sha256": "e242c5a4a50bc704320dcdfee640daabd9b172d2567dc1dcb29fc3a171bb8764",
-            "published_at": "2026-08-06T11:02:54.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000142/cps-20260930.htm",
-            "evidence_sha256": "469743dca556c56119065f12f140995b4756a3eada29fd35c41c4ba68aa7a074",
-            "published_at": "2026-11-05T21:05:33.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000114/cps-20260630.htm",
-            "evidence_sha256": "eba635645a08edf2075592ed6c8a254cbf5076eea9c6eaab623519d5e6d9bd4a",
-            "published_at": "2026-08-06T20:03:53.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000132/cps-20261102.htm",
-            "evidence_sha256": "85a47e2519fa74a4b3e8af7064c7819eca0c25c5ee9a9c0e096cc200cadd0e58",
-            "published_at": "2026-11-02T21:38:44.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000132/exhibit991cps-pressrelease.htm",
-            "evidence_sha256": "d1bfc1b7c049ed35e749abb096f82e929445c6372979df45db739a6c9c8b5a19",
-            "published_at": "2026-11-02T21:38:44.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000119/cps-20260903.htm",
-            "evidence_sha256": "83ad0d54269fb0f7a4a28979b64c64199d9d638b155b09afaa87ee35bd65e9be",
-            "published_at": "2026-09-10T10:21:19.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          }
-        ]
-      },
-      "official_review": {
-        "symbol": "CPS",
-        "rules_version": "nexus_rules_20261105_v3",
-        "financial_evidence_sha256": "674183b692f198742546ff3104ae5abe404a9c135f4534400bb2c78d020dd521",
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "rationale": "SEC Exhibit 99と会社IRでFY26の売上中心28億ドル維持。上限・下限が接近。調整EBITDAは下方修正。",
-          "excerpt": "Sales  ||| $2.7 - $2.9 billion  ||| $2.75 - $2.85 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000138/q32026earningsrelease.htm",
-          "published_at": "2026-11-05T12:09:09.000Z",
-          "evidence_sha256": "2fea035fff0bac778955d0de4f38eb2c5bf1269d6443e3694d0541db45d55240"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "rationale": "11/4発表翌日−19%。原料費高騰、価格転嫁遅れによる調整EBITDA減額が寄与したと推論。",
-          "excerpt": "significantly higher raw material costs",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000142/cps-20260930.htm",
-          "published_at": "2026-11-05T21:05:33.000Z",
-          "evidence_sha256": "469743dca556c56119065f12f140995b4756a3eada29fd35c41c4ba68aa7a074"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "rationale": "10-Q統制有効、営業黒字。Exhibit 99で流動性305.4百万ドルと継続資金充足を確認。FCF流出10.8百万ドルと利益予想引下げは要監視。",
-          "excerpt": "disclosure controls and procedures were effective at a reasonable assurance level",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000142/cps-20260930.htm",
-          "published_at": "2026-11-05T21:05:33.000Z",
-          "evidence_sha256": "469743dca556c56119065f12f140995b4756a3eada29fd35c41c4ba68aa7a074"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-13T08:31:55.610733+09:00",
-          "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。https://ir.cooperstandard.com/events",
-          "excerpt": "November 4, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1320461/000132046126000138/cps-20261104.htm",
-          "published_at": "2026-11-05T12:09:09.000Z",
-          "evidence_sha256": "c15abacddfdf978ebc6c69b4122e61aaef326f241adb7bd878a4b4dfc597a82a",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-04"
-        },
-        "review_packet_sha256": "f98d5eef142b82ead39a4bba1f83ef390db8e9598066eab97caffed03609b271",
-        "reviewer_id": "codex-delegated",
-        "reviewed_at": "2026-12-13T08:31:55.610733+09:00",
-        "approval_scope": "US_REGULAR_SESSION",
-        "approval_expires_at": "2026-12-15T05:45:00+09:00",
-        "review_kind": "DELEGATED_SOURCE_REVIEW",
-        "delegation_id": "owner_20261107_paper_only"
-      },
-      "technical_levels": {
-        "stop_price": 16.40999984741211,
-        "target_price": 24.3700008392334,
-        "price_date": "2026-12-11",
-        "rules_version": "nexus_rules_20261105_v3"
-      }
-    },
-    {
       "symbol": "MLM",
       "signal": "反発確認",
       "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
+      "prepared_at": "2026-12-15T00:02:38.832445+09:00",
       "stop_price": 494.34564900493694,
       "target_price": 570.7475047304425,
       "checks": {
@@ -615,25 +233,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:MLM",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:MLM",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:MLM",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:MLM",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -773,207 +391,10 @@
       }
     },
     {
-      "symbol": "GDDY",
-      "signal": "反発初動",
-      "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
-      "stop_price": 96.97000122070312,
-      "target_price": 123.29000091552734,
-      "checks": {
-        "fundamentals": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
-          "rationale": "{'pass': True, 'revenue_growth_pct': 6.045996996759673, 'operating_income': 362500000.0, 'prior_operating_income': 296700000.0}; 7/30のFY26売上レンジを10/29に維持し上側を想定。",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "99963ec978bcf00e2195a0d2721b003a031fc9330fe7e49d60f0fa3ca8b38078"
-        },
-        "earnings": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
-          "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。https://investors.godaddy.net/investor-relations/overview/default.aspx",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "99963ec978bcf00e2195a0d2721b003a031fc9330fe7e49d60f0fa3ca8b38078",
-          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
-          "last_earnings_date": "2026-10-29",
-          "elapsed_calendar_days": 46,
-          "next_earnings_date": null
-        },
-        "decline_cause": {
-          "status": "PASS",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/ex991projectdomain-launchpr.htm",
-          "rationale": "12/10転換社債発行完了の8-Kと会社のヘッジ需給説明。12/10−2.55%、翌日+3.37%。一時的な需給・希薄化懸念が一因と推論。12/3安の説明には用いない。",
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "evidence_sha256": "7101fc09e6d74570b050453cfba2b870b710756044c906d75101b8509dfd384f"
-        },
-        "liquidity": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:GDDY",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "signal": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:GDDY",
-          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "stop": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:GDDY",
-          "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        },
-        "target": {
-          "status": "PASS",
-          "source": "input/research/2026-12-14.json#daily-bars:GDDY",
-          "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
-        }
-      },
-      "rules_version": "nexus_rules_20261105_v3",
-      "financials": {
-        "symbol": "GDDY",
-        "period_end": "2026-09-30",
-        "prior_period_end": "2025-09-30",
-        "revenue": 1341800000,
-        "prior_revenue": 1265300000,
-        "operating_income": 362500000,
-        "prior_operating_income": 296700000,
-        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-        "quality": {
-          "pass": true,
-          "revenue_growth_pct": 6.045996996759673,
-          "operating_income": 362500000.0,
-          "prior_operating_income": 296700000.0
-        },
-        "checked_at": "2026-12-12T11:35:43.147216+09:00",
-        "published_at": "2026-10-29T21:50:11.000Z",
-        "evidence_sha256": "d47ab791e7df82ed8db946615bd46a6ba4c591e945cbec5d4a27bb64202b1e9f",
-        "comparison_basis": "SAME_LATEST_FILING",
-        "comparison_accessions": [
-          "0001609711-26-000120"
-        ],
-        "rules_version": "nexus_rules_20261105_v3",
-        "submissions_sha256": "254e35c7acf5d299569fcce3e99aea233f2068a704af48f8c9b4c64aebaaee4a",
-        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001609711.json",
-        "cik": "0001609711",
-        "official_documents": [
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddy-20261029.htm",
-            "evidence_sha256": "9d41fdf8ef9c068b93f6c53f59dfda1445d4f62e48c1b8f36468c378815ecddf",
-            "published_at": "2026-10-29T20:11:41.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
-            "evidence_sha256": "99963ec978bcf00e2195a0d2721b003a031fc9330fe7e49d60f0fa3ca8b38078",
-            "published_at": "2026-10-29T20:11:41.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000087/gddy-20260730.htm",
-            "evidence_sha256": "4b928744496ded2a32c2d218a1b48fdd4c53cd558e533d600c586163aad2ef39",
-            "published_at": "2026-07-30T20:10:41.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000087/gddyex991-20260630xq2earni.htm",
-            "evidence_sha256": "a439904c13cb3a28b3c88a9eacfdc8938a801e06a4e4364487bba3a297119aa9",
-            "published_at": "2026-07-30T20:10:41.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000120/gddy-20260930.htm",
-            "evidence_sha256": "f1a1e56bd090b1fd910617c0b4d7cfb613c65e864cdbde403688fe69e51cb18d",
-            "published_at": "2026-10-29T21:50:11.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000088/gddy-20260630.htm",
-            "evidence_sha256": "6959f6e5f05da3dc7ca9a4d0c92446c253ddc8dab8ed34345bd38bcbcb0ea849",
-            "published_at": "2026-07-30T22:16:34.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/gddy-20261207.htm",
-            "evidence_sha256": "a23e124050ddf5ac695aab7850bd87fdeaf796c3ca375041e00a1e9ded02e1cf",
-            "published_at": "2026-12-10T22:47:24.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/ex991projectdomain-launchpr.htm",
-            "evidence_sha256": "7101fc09e6d74570b050453cfba2b870b710756044c906d75101b8509dfd384f",
-            "published_at": "2026-12-10T22:47:24.000Z",
-            "status": "ARCHIVED_NOT_REVIEWED"
-          },
-          {
-            "status": "DEFERRED_SOURCE_BUDGET"
-          }
-        ]
-      },
-      "official_review": {
-        "symbol": "GDDY",
-        "rules_version": "nexus_rules_20261105_v3",
-        "financial_evidence_sha256": "d47ab791e7df82ed8db946615bd46a6ba4c591e945cbec5d4a27bb64202b1e9f",
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "7/30のFY26売上レンジを10/29に維持し上側を想定。",
-          "excerpt": "higher end of its revenue range of $5.215 billion to $5.255 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
-          "published_at": "2026-10-29T20:11:41.000Z",
-          "evidence_sha256": "99963ec978bcf00e2195a0d2721b003a031fc9330fe7e49d60f0fa3ca8b38078"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "12/10転換社債発行完了の8-Kと会社のヘッジ需給説明。12/10−2.55%、翌日+3.37%。一時的な需給・希薄化懸念が一因と推論。12/3安の説明には用いない。",
-          "excerpt": "may modify their hedge positions",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000141/ex991projectdomain-launchpr.htm",
-          "published_at": "2026-12-10T22:47:24.000Z",
-          "evidence_sha256": "7101fc09e6d74570b050453cfba2b870b710756044c906d75101b8509dfd384f"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "10-Qの流動性・統制有効、営業増益、通期維持。12/10増額発行の債務と希薄化リスクを残すが重大な事業毀損は認めず。",
-          "excerpt": "sufficient to meet our anticipated operating cash needs for at least the next 12 months",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000120/gddy-20260930.htm",
-          "published_at": "2026-10-29T21:50:11.000Z",
-          "evidence_sha256": "f1a1e56bd090b1fd910617c0b4d7cfb613c65e864cdbde403688fe69e51cb18d"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-13T08:29:54.009077+09:00",
-          "rationale": "直近実績の公表日。確認範囲で次回正式日未公表。https://investors.godaddy.net/investor-relations/overview/default.aspx",
-          "excerpt": "October 29, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
-          "published_at": "2026-10-29T20:11:41.000Z",
-          "evidence_sha256": "99963ec978bcf00e2195a0d2721b003a031fc9330fe7e49d60f0fa3ca8b38078",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-29"
-        },
-        "review_packet_sha256": "e9d839a3ecb86c34be4cd0ddbfd5de2b90ceb299fc5bb445b7f729b003db5c88",
-        "reviewer_id": "codex-delegated",
-        "reviewed_at": "2026-12-13T08:29:54.009077+09:00",
-        "approval_scope": "US_REGULAR_SESSION",
-        "approval_expires_at": "2026-12-15T05:45:00+09:00",
-        "review_kind": "DELEGATED_SOURCE_REVIEW",
-        "delegation_id": "owner_20261107_paper_only"
-      },
-      "technical_levels": {
-        "stop_price": 96.97000122070312,
-        "target_price": 123.29000091552734,
-        "price_date": "2026-12-11",
-        "rules_version": "nexus_rules_20261105_v3"
-      }
-    },
-    {
       "symbol": "HWM",
       "signal": "反発確認",
       "decision_time_jst": "2026-12-15T00:45:00+09:00",
-      "prepared_at": "2026-12-14T23:46:51.382408+09:00",
+      "prepared_at": "2026-12-15T00:02:38.832445+09:00",
       "stop_price": 203.0,
       "target_price": 236.30999755859375,
       "checks": {
@@ -1006,25 +427,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:HWM",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:HWM",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:HWM",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-14.json#daily-bars:HWM",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-14T23:46:51.382408+09:00"
+          "checked_at": "2026-12-15T00:02:38.832445+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -1189,6 +610,11 @@
       "reason": "official guidance, decline and earnings evidence missing"
     },
     {
+      "symbol": "CAL",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
       "symbol": "AZO",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
@@ -1279,6 +705,11 @@
       "reason": "official guidance, decline and earnings evidence missing"
     },
     {
+      "symbol": "CPS",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
       "symbol": "CPNG",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
@@ -1349,6 +780,11 @@
       "reason": "official guidance, decline and earnings evidence missing"
     },
     {
+      "symbol": "GDDY",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
       "symbol": "CAVA",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
@@ -1384,6 +820,6 @@
       "reason": "official guidance, decline and earnings evidence missing"
     }
   ],
-  "prepared_at": "2026-12-14T23:46:52.839985+09:00",
-  "sha256": "83906a2d1253d4332e164eac9355bb5454fce0ea566be1a58582e9e6c960bca3"
+  "prepared_at": "2026-12-15T00:02:39.522765+09:00",
+  "sha256": "265daf479e1e6e27126d08d8b38c07cf7ad5d7bb3bf3368f32dbcb55f1ebd32e"
 }
