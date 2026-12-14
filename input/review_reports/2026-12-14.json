@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "9f3391dc7dc591837149e725472c7a9776c2374d31747435f81e9367c50306e8",
   "decision_time_jst": "2026-12-14T23:45:00+09:00",
-  "observed_at": "2026-12-14T17:13:59.091405+09:00",
+  "observed_at": "2026-12-14T18:58:39.120862+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -2927,173 +2927,117 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-12T11:37:18.876204+09:00",
+    "observed_at": "2026-12-14T18:56:55.577159+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
-        "symbol": "CW",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "KMT",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "XPER",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "CAL",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "PKE",
-        "status": "HELD",
-        "reason": "QUOTE_NOT_IN_VERIFIED_DOCUMENT",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "input_tokens": 52858
-        }
-      },
-      {
         "symbol": "AAT",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 38
-        }
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "UAL",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "ALK",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "CPS",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "LAD",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "FF",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "STUB",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "MLM",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "CVNA",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "GDDY",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "CAVA",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "ADTN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "HWM",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "MPTI",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "PRLB",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "CDNS",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "COLL",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "GTES",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "IPGP",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "LINC",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "PLOW",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "TKR",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "CW",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "KMT",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "XPER",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "CAL",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "PKE",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       }
     ],
     "may_register": false,
