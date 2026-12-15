@@ -2,57 +2,17 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "116be44fe49da485a91166e91b9d30982277dc99578543edc2671d4e90235178",
   "decision_time_jst": "2026-12-15T23:45:00+09:00",
-  "observed_at": "2026-12-16T05:04:56.907991+09:00",
+  "observed_at": "2026-12-16T05:48:33.773990+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
       "symbol": "ACAD",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "cab08c2352d69172defe4184b48c759675fbe030a25f4fe1b75242477e15457e",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "FY26上限は5百万ドル縮小だが下限25百万ドル・中心10百万ドル上昇。レンジ絞込みで中心値下方修正なし。",
-          "excerpt": "Total revenues revised to a range of $1.265 to $1.295 billion, compared with a previous range of $1.24 to $1.30 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
-          "published_at": "2026-11-04T21:13:54.000Z",
-          "evidence_sha256": "eae627101f7c4655cb2902a239c42806a2ee86d6999f27ab4bd54af77558f8e5"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "償還依存で不確実性あり。12/10研究対象49社中42社下落、当社−5.32%も12/14に19ドルと下落前18.80を回復。売上見通し改善と併せ広範な売りの影響を推定。償還悪化の発生や直接原因とは断定しない。",
-          "excerpt": "adequate reimbursement from third-party payors are critical to product acceptance",
-          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/acad-20260930.htm",
-          "published_at": "2026-11-04T23:16:04.000Z",
-          "evidence_sha256": "dddeecae7e391d44d68e61430751572192506f55d090c4588e69cf95c6f5ad7c"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "10-Qで12か月超の資金と有効な開示統制を確認。増収22.85%、営業益増加。重大な事業毀損は認めず。",
-          "excerpt": "sufficient to fund our planned operations through and beyond the next 12 months",
-          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/acad-20260930.htm",
-          "published_at": "2026-11-04T23:16:04.000Z",
-          "evidence_sha256": "dddeecae7e391d44d68e61430751572192506f55d090c4588e69cf95c6f5ad7c"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://ir.acadia.com/events-and-presentations/default.aspx",
-          "excerpt": "November 4, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
-          "published_at": "2026-11-04T21:13:54.000Z",
-          "evidence_sha256": "eae627101f7c4655cb2902a239c42806a2ee86d6999f27ab4bd54af77558f8e5",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-04"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-20261104.htm",
@@ -112,8 +72,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "c73446b137ecc61196111e138e24263168792d089610641d30e65891efebe378"
+      }
     },
     {
       "symbol": "ADTN",
@@ -893,52 +852,12 @@
     },
     {
       "symbol": "FWRG",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "4386aba9c14b1c34703f378bcde37241f12472e5638c9a1789b8f0b569711755",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "FY26売上成長率はQ2の12.5–14.0%（中心13.25%）から約13.5%。上限は縮小、中心は上昇。買収寄与約1ポイントを含む。",
-          "excerpt": "Total revenue growth of ~13.5%",
-          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
-          "published_at": "2026-11-03T13:08:14.000Z",
-          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "既存店客数減と店舗利益率低下を確認。11/19の−8.77%は研究対象43/49社安と重なる。客数懸念と広範な売りが寄与した可能性。12/11の退任後の顧問契約終了は後発。",
-          "excerpt": "Same-Restaurant Traffic Growth of negative 1.9%",
-          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
-          "published_at": "2026-11-03T13:08:14.000Z",
-          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "10-Qは流動性十分、開示統制有効。客数軟化も売上10.71%増、営業増益。12/11の8-Kは元CFOの顧問職に関するもので事業毀損の証拠なし。",
-          "excerpt": "total available liquidity is sufficient to meet our short-term and long-term liquidity requirements",
-          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000100/fwrg-20260927.htm",
-          "published_at": "2026-11-03T13:11:26.000Z",
-          "evidence_sha256": "724ec73ec4e35a1bd9b6a5bbc00d6990d550d22949f6268b829fba3803beff66"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://investors.firstwatch.com/news-and-events/events",
-          "excerpt": "November 3, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
-          "published_at": "2026-11-03T13:08:14.000Z",
-          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-03"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/fwrg-20261103.htm",
@@ -998,8 +917,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "d42caf19ba93eef6a763b5a767bfd5bd3a070d717c1fc79b4abd6d3502d908c5"
+      }
     },
     {
       "symbol": "GDDY",
@@ -1282,52 +1200,12 @@
     },
     {
       "symbol": "HXL",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "ad6c1c2b22f897088b82672da0f333e1dde51e2b2e51ddab41e94c65d4cb19ef",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "2026年売上と調整EPSの従来レンジ維持を明記。",
-          "excerpt": "reaffirming our 2026 guidance and expect full year results to be within the sales and adjusted EPS ranges previously provided",
-          "source": "https://www.sec.gov/Archives/edgar/data/717605/000119312526427875/hxl-ex99_1.htm",
-          "published_at": "2026-10-21T20:25:14.000Z",
-          "evidence_sha256": "236423586631b7c6e44c9a413928d069d49c28fbbbe11ad1749d21bc5f3b6ef0"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "採用・訓練の短期費用増に加え12/10当日標本42/49社安。−4.67%後2日反発、短期費用への警戒と広範な売りが寄与と推定。",
-          "excerpt": "near-term cost headwinds from accelerated hiring and training",
-          "source": "https://www.sec.gov/Archives/edgar/data/717605/000119312526427875/hxl-ex99_1.htm",
-          "published_at": "2026-10-21T20:25:14.000Z",
-          "evidence_sha256": "236423586631b7c6e44c9a413928d069d49c28fbbbe11ad1749d21bc5f3b6ef0"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "開示統制有効。防衛等の減収に非中核事業売却が影響。全体8.81%増収、営業増益・通期維持で重大な事業毀損を認めず。",
-          "excerpt": "disclosure controls and procedures were effective to ensure that information required",
-          "source": "https://www.sec.gov/Archives/edgar/data/717605/000119312526427907/hxl-20260930.htm",
-          "published_at": "2026-10-21T20:35:36.000Z",
-          "evidence_sha256": "6482dc6043f7f2ef7a9b4add770d34484d3d6d91b8dbeebdb5f6e15652d79438"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-15T23:13:20.278348+09:00",
-          "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://ir.hexcel.com/",
-          "excerpt": "October 21, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/717605/000119312526427875/hxl-ex99_1.htm",
-          "published_at": "2026-10-21T20:25:14.000Z",
-          "evidence_sha256": "236423586631b7c6e44c9a413928d069d49c28fbbbe11ad1749d21bc5f3b6ef0",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-21"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/717605/000119312526427875/hxl-20261021.htm",
@@ -1390,8 +1268,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "3a90c8b57ecb3f0672b114e9afe104f7d6b6d56e7dfe847d8c1604139dc387a1"
+      }
     },
     {
       "symbol": "IPGP",
@@ -1890,52 +1767,12 @@
     },
     {
       "symbol": "MLM",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "168a2de85a5828e0c5b4f5dc6c78cfbcba6d5beed277dbb461f90b415b1d804d",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "rationale": "In the press release dated November 4, 2026 (Exhibit 99.1 to Form 8-K), Martin Marietta updated its full-year 2026 revenue guidance midpoint to $7.80 billion (range of $7,750 million to $7,850 million) compared to the previous guidance midpoint of $7.30 billion (range of $7,200 million to $7,400 million) reported on July 30, 2026. Because the latest revenue guidance was raised rather than lowered, the assertion is supported.",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
-          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482",
-          "excerpt": "With the closing of LNA, we have updated the midpoints of our full-year 2026 Revenue and Adjusted EBITDA guidance to $7.80 billion and $2.48 billion, respectively, as acquisition contributions are anticipated to more than offset lower near-term expectations for our heritage operations.",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "checked_at": "2026-12-15T15:41:02.680020+09:00"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "rationale": "Documents explicitly reference market/sector headwinds, expanding inflationary pressures, softer interest rate-sensitive private construction markets, dynamic macroeconomic environment, and softer heritage demand affecting performance and earnings.",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
-          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482",
-          "excerpt": "Martin Marietta delivered record quarterly revenues of $2.37 billion and Adjusted EBITDA from continuing operations of $808 million, representing increases of 28% and 21%, respectively, over the prior year third quarter, as strong performance from recent acquisitions more than offset the effects of expanding inflationary pressures and a dynamic macroeconomic environment.",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "checked_at": "2026-12-15T15:41:02.680020+09:00"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "rationale": "The company's Form 10-Q for the quarter ended September 30, 2026, and earnings releases show ongoing compliance with debt covenants, $1.4 billion of unused borrowing capacity, positive cash flows from operations ($896 million for the first nine months of 2026), and no disclosures indicating going-concern risks, bankruptcy, or major accounting impairments.",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
-          "evidence_sha256": "944e6922f66c13c0c3847559017b2866ea794cd03b1a54f8b9c4333ed143a002",
-          "excerpt": "The Company was in compliance with the Leverage Ratio at September 30, 2026.",
-          "published_at": "2026-11-04T21:30:59.000Z",
-          "checked_at": "2026-12-15T15:41:02.680020+09:00"
-        },
-        "next_earnings": {
-          "value": true,
-          "rationale": "The next earnings release date is unannounced in the provided documents. The latest actual earnings release date within 60 calendar days of the decision time (2026-12-16) is November 4, 2026, on which the company announced its Q3 2026 financial results via Form 8-K and press release.",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
-          "evidence_sha256": "f6708a09ec7eea2553e5f55d4485cd6e1db546cfbf92c84dfeecc955378bf5c8",
-          "excerpt": "On November 4, 2026, the Company announced financial results for the third quarter ended September 30, 2026.",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "checked_at": "2026-12-15T15:41:02.680020+09:00",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-04"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
@@ -1995,8 +1832,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "3d9840fcc22c90e3eefb14ca08018b8d243220a828e3322199fd66a756c4a608"
+      }
     },
     {
       "symbol": "NXRT",
@@ -2666,12 +2502,15 @@
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 4,
+    "PASS": 0,
     "FAIL": 2,
-    "INSUFFICIENT_EVIDENCE": 21
+    "INSUFFICIENT_EVIDENCE": 25
   },
   "financial_pass_count": 27,
-  "unreviewed_unheld": [],
+  "unreviewed_unheld": [
+    "MLM",
+    "FWRG"
+  ],
   "reviewed_unheld_holds": [
     "KRMN",
     "NXRT",
@@ -2682,6 +2521,8 @@
     "FIGR"
   ],
   "held_pending": [
+    "ACAD",
+    "HXL",
     "CDNS",
     "PRLB",
     "COLL",
@@ -2697,14 +2538,21 @@
     "KMT",
     "XPER"
   ],
-  "direct_review_focus": [],
+  "direct_review_focus": [
+    "MLM",
+    "FWRG"
+  ],
   "pending_review_queue": [
+    "MLM",
+    "ACAD",
     "KRMN",
     "NXRT",
+    "HXL",
     "LGN",
     "GTY",
     "PINE",
     "BFS",
+    "FWRG",
     "FIGR",
     "CDNS",
     "PRLB",
