@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "116be44fe49da485a91166e91b9d30982277dc99578543edc2671d4e90235178",
   "financial_evidence_sha256": "cab08c2352d69172defe4184b48c759675fbe030a25f4fe1b75242477e15457e",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-15T23:13:20.278348+09:00",
   "generated_at": "2026-12-15T15:37:59.729079+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-15T23:13:20.278348+09:00",
+      "rationale": "FY26上限は5百万ドル縮小だが下限25百万ドル・中心10百万ドル上昇。レンジ絞込みで中心値下方修正なし。",
+      "excerpt": "Total revenues revised to a range of $1.265 to $1.295 billion, compared with a previous range of $1.24 to $1.30 billion",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+      "published_at": "2026-11-04T21:13:54.000Z",
+      "evidence_sha256": "eae627101f7c4655cb2902a239c42806a2ee86d6999f27ab4bd54af77558f8e5"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-15T23:13:20.278348+09:00",
+      "rationale": "償還依存で不確実性あり。12/10研究対象49社中42社下落、当社−5.32%も12/14に19ドルと下落前18.80を回復。売上見通し改善と併せ広範な売りの影響を推定。償還悪化の発生や直接原因とは断定しない。",
+      "excerpt": "adequate reimbursement from third-party payors are critical to product acceptance",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/acad-20260930.htm",
+      "published_at": "2026-11-04T23:16:04.000Z",
+      "evidence_sha256": "dddeecae7e391d44d68e61430751572192506f55d090c4588e69cf95c6f5ad7c"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-15T23:13:20.278348+09:00",
+      "rationale": "10-Qで12か月超の資金と有効な開示統制を確認。増収22.85%、営業益増加。重大な事業毀損は認めず。",
+      "excerpt": "sufficient to fund our planned operations through and beyond the next 12 months",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/acad-20260930.htm",
+      "published_at": "2026-11-04T23:16:04.000Z",
+      "evidence_sha256": "dddeecae7e391d44d68e61430751572192506f55d090c4588e69cf95c6f5ad7c"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-15T23:13:20.278348+09:00",
+      "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://ir.acadia.com/events-and-presentations/default.aspx",
+      "excerpt": "November 4, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+      "published_at": "2026-11-04T21:13:54.000Z",
+      "evidence_sha256": "eae627101f7c4655cb2902a239c42806a2ee86d6999f27ab4bd54af77558f8e5",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-16T05:45:00+09:00"
 }

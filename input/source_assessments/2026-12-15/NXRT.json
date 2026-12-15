@@ -4,25 +4,36 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "116be44fe49da485a91166e91b9d30982277dc99578543edc2671d4e90235178",
   "financial_evidence_sha256": "dcc03eab91bab5ca338a5b341519b4695778ecc7e8597a5ef8848d522fec3fac",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-15T23:14:11.759837+09:00",
   "generated_at": "2026-12-15T15:39:36.536001+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "既存物件NOIの見通し修正は連結売上比較に使えない。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/7の安値とNOI減少の関係は不明。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "NOI低下と純損失拡大の持続性未確認。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-15T23:14:11.759837+09:00",
+      "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。",
+      "excerpt": "November 3, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1620393/000119312526444451/nxrt-ex99_1.htm",
+      "published_at": "2026-11-03T13:32:57.000Z",
+      "evidence_sha256": "43bbfc0c57a5518cb736aa16935857f849d8e9e9aee90ec7209f3ef34b6d67f5",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-16T05:45:00+09:00"
 }
