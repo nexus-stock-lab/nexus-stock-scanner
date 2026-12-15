@@ -2,9 +2,10 @@
 
 SOURCE_ASSESSMENT files are explicit reviewer attestations, not AI shadow output.
 Unknown/invalid issuers are isolated. Only the existing intake can clear a pass.
-This module never calls prices, plans, orders, schedules or the trade ledger.
+This module never calls prices, plans, orders, schedules or ledger writes. Holdings are read only for routing.
 """
 import argparse
+import csv
 import json
 import re
 import tempfile
@@ -116,6 +117,7 @@ def inventory(research, now, root=Path('input'), promote=False):
               'rules_version':VERSION, 'results':[], 'saved_count':0,
               'local_readback_count':0, 'remote_verified_count':0,
               'remote_verification':'NOT_PERFORMED_BY_THIS_LOCAL_PROCESS'}
+    reviewed_holds = set()
     for symbol, financials in sorted(research.get('financials', {}).items()):
         if financials.get('quality', {}).get('pass') is not True:
             continue
@@ -214,6 +216,7 @@ def inventory(research, now, root=Path('input'), promote=False):
                 result.update(status='FAIL', reasons=rejected+unknown)
                 continue
             if unknown:
+                reviewed_holds.add(symbol)
                 result['reasons'] = unknown
                 continue
             # Reuse the exact LINC packet schema, without generating timestamps,
@@ -260,7 +263,18 @@ def inventory(research, now, root=Path('input'), promote=False):
     pending = sorted((row['symbol'] for row in report['results']
                       if row['status'] == 'INSUFFICIENT_EVIDENCE'),
                      key=lambda symbol: review_priority(research, carry, symbol))
-    report['direct_review_focus'] = pending[:REVIEW_FOCUS_LIMIT]
+    # Route work separately from eligibility: neither existing holdings nor
+    # explicitly reviewed holds should consume the next unreviewed batch.
+    ledger = root/'trades.csv'
+    held = set()
+    if ledger.exists():
+        with ledger.open(encoding='utf-8-sig', newline='') as stream:
+            held = {row['symbol'] for row in csv.DictReader(stream) if row['status']=='OPEN'}
+    unreviewed = [s for s in pending if s not in held and s not in reviewed_holds]
+    report['unreviewed_unheld'] = unreviewed
+    report['reviewed_unheld_holds'] = [s for s in pending if s in reviewed_holds and s not in held]
+    report['held_pending'] = [s for s in pending if s in held]
+    report['direct_review_focus'] = unreviewed[:REVIEW_FOCUS_LIMIT]
     report['pending_review_queue'] = pending
     return report
 

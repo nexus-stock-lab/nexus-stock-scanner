@@ -70,6 +70,21 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(report['financial_pass_count'], 5)
         self.assertEqual(report['direct_review_focus'], ['DDD', 'AAA', 'BBB'])
         self.assertEqual(report['pending_review_queue'], ['DDD','AAA','BBB','CCC','TEST'])
+    def test_resume_skips_held_and_reviewed_holds_without_dropping_inventory(self):
+        for symbol in ('AAA','ZZZ'):
+            self.research['financials'][symbol] = dict(self.financials, symbol=symbol)
+        self.seal()
+        ledger = self.root/'trades.csv'
+        ledger.write_text('symbol,status\nAAA,OPEN\nZZZ,CLOSED\n')
+        self.assessment(None)
+        report = self.run_report()
+        self.assertEqual(report['direct_review_focus'], ['ZZZ'])
+        self.assertEqual(report['reviewed_unheld_holds'], ['TEST'])
+        self.assertEqual(report['held_pending'], ['AAA'])
+        self.assertEqual(len(report['pending_review_queue']), 3)
+        ledger.write_text('symbol,status\nAAA,OPEN\nZZZ,OPEN\n')
+        self.assertEqual(self.run_report()['unreviewed_unheld'], [])
+
     def test_unknown_never_creates_an_approval(self):
         self.assessment(None);r=self.run_report(True)
         self.assertEqual(r['counts']['INSUFFICIENT_EVIDENCE'],1)
