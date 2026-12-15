@@ -1,0 +1,633 @@
+{
+  "decision_time_jst": "2026-12-16T04:45:00+09:00",
+  "rules_version": "nexus_rules_20261105_v3",
+  "plans": [
+    {
+      "symbol": "MLM",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-16T04:45:00+09:00",
+      "prepared_at": "2026-12-16T03:46:30.375659+09:00",
+      "stop_price": 494.34564900493694,
+      "target_price": 570.7475047304425,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 28.331527627302265, 'operating_income': 438000000.0, 'prior_operating_income': 505000000.0}; In the press release dated November 4, 2026 (Exhibit 99.1 to Form 8-K), Martin Marietta updated its full-year 2026 revenue guidance midpoint to $7.80 billion (range of $7,750 million to $7,850 million) compared to the previous guidance midpoint of $7.30 billion (range of $7,200 million to $7,400 million) reported on July 30, 2026. Because the latest revenue guidance was raised rather than lowered, the assertion is supported.",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00",
+          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
+          "rationale": "The next earnings release date is unannounced in the provided documents. The latest actual earnings release date within 60 calendar days of the decision time (2026-12-16) is November 4, 2026, on which the company announced its Q3 2026 financial results via Form 8-K and press release.",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00",
+          "evidence_sha256": "f6708a09ec7eea2553e5f55d4485cd6e1db546cfbf92c84dfeecc955378bf5c8",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-04",
+          "elapsed_calendar_days": 41,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "rationale": "Documents explicitly reference market/sector headwinds, expanding inflationary pressures, softer interest rate-sensitive private construction markets, dynamic macroeconomic environment, and softer heritage demand affecting performance and earnings.",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00",
+          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:MLM",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:MLM",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:MLM",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:MLM",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MLM",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 2369000000,
+        "prior_revenue": 1846000000,
+        "operating_income": 438000000,
+        "prior_operating_income": 505000000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 28.331527627302265,
+          "operating_income": 438000000.0,
+          "prior_operating_income": 505000000.0
+        },
+        "checked_at": "2026-12-15T15:34:54.995672+09:00",
+        "published_at": "2026-11-04T21:30:59.000Z",
+        "evidence_sha256": "168a2de85a5828e0c5b4f5dc6c78cfbcba6d5beed277dbb461f90b415b1d804d",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001193125-26-447418"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "edf86505889d1339dcae06623b87f881786c5e596d5b08e2f102c5b15cb91b24",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000916076.json",
+        "cik": "0000916076",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
+            "evidence_sha256": "f6708a09ec7eea2553e5f55d4485cd6e1db546cfbf92c84dfeecc955378bf5c8",
+            "published_at": "2026-11-04T12:01:04.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+            "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482",
+            "published_at": "2026-11-04T12:01:04.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526324863/mlm-20260730.htm",
+            "evidence_sha256": "c6e73d9e817b783447781aeaab11ef84d6c0f02a009c2cd80d4b3af525dcdbc0",
+            "published_at": "2026-07-30T11:03:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526324863/mlm-ex99_1.htm",
+            "evidence_sha256": "dcf4f53bfcbed60f6c203f225c74983c098991143b4a61f67d0a4421570aea7d",
+            "published_at": "2026-07-30T11:03:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+            "evidence_sha256": "944e6922f66c13c0c3847559017b2866ea794cd03b1a54f8b9c4333ed143a002",
+            "published_at": "2026-11-04T21:30:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526326001/mlm-20260630.htm",
+            "evidence_sha256": "c79230a5a5f33f3379e0a1be16a67eb44799928b0d636532ae144cb6ab81e70a",
+            "published_at": "2026-07-30T19:35:50.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000095015726001024/form8-k.htm",
+            "evidence_sha256": "45e2e1bbd390d29b1569a0f6b9ca8e557a77d92a1cb0dcd979a46bbc3291c894",
+            "published_at": "2026-09-16T20:11:22.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/916076/000095015726000946/form8-k.htm",
+            "evidence_sha256": "fb3453d6454c520616c17f8a959b7b9146b323dac5991a296e331656ebeca395",
+            "published_at": "2026-08-24T11:33:53.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MLM",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "168a2de85a5828e0c5b4f5dc6c78cfbcba6d5beed277dbb461f90b415b1d804d",
+        "guidance_not_lowered": {
+          "value": true,
+          "rationale": "In the press release dated November 4, 2026 (Exhibit 99.1 to Form 8-K), Martin Marietta updated its full-year 2026 revenue guidance midpoint to $7.80 billion (range of $7,750 million to $7,850 million) compared to the previous guidance midpoint of $7.30 billion (range of $7,200 million to $7,400 million) reported on July 30, 2026. Because the latest revenue guidance was raised rather than lowered, the assertion is supported.",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482",
+          "excerpt": "With the closing of LNA, we have updated the midpoints of our full-year 2026 Revenue and Adjusted EBITDA guidance to $7.80 billion and $2.48 billion, respectively, as acquisition contributions are anticipated to more than offset lower near-term expectations for our heritage operations.",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "rationale": "Documents explicitly reference market/sector headwinds, expanding inflationary pressures, softer interest rate-sensitive private construction markets, dynamic macroeconomic environment, and softer heritage demand affecting performance and earnings.",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+          "evidence_sha256": "445f4b1ff73baa97784fb44472f5d853a05c5ca548914217aaa5a7611830a482",
+          "excerpt": "Martin Marietta delivered record quarterly revenues of $2.37 billion and Adjusted EBITDA from continuing operations of $808 million, representing increases of 28% and 21%, respectively, over the prior year third quarter, as strong performance from recent acquisitions more than offset the effects of expanding inflationary pressures and a dynamic macroeconomic environment.",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "rationale": "The company's Form 10-Q for the quarter ended September 30, 2026, and earnings releases show ongoing compliance with debt covenants, $1.4 billion of unused borrowing capacity, positive cash flows from operations ($896 million for the first nine months of 2026), and no disclosures indicating going-concern risks, bankruptcy, or major accounting impairments.",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+          "evidence_sha256": "944e6922f66c13c0c3847559017b2866ea794cd03b1a54f8b9c4333ed143a002",
+          "excerpt": "The Company was in compliance with the Leverage Ratio at September 30, 2026.",
+          "published_at": "2026-11-04T21:30:59.000Z",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00"
+        },
+        "next_earnings": {
+          "value": true,
+          "rationale": "The next earnings release date is unannounced in the provided documents. The latest actual earnings release date within 60 calendar days of the decision time (2026-12-16) is November 4, 2026, on which the company announced its Q3 2026 financial results via Form 8-K and press release.",
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
+          "evidence_sha256": "f6708a09ec7eea2553e5f55d4485cd6e1db546cfbf92c84dfeecc955378bf5c8",
+          "excerpt": "On November 4, 2026, the Company announced financial results for the third quarter ended September 30, 2026.",
+          "published_at": "2026-11-04T12:01:04.000Z",
+          "checked_at": "2026-12-15T15:41:02.680020+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
+        },
+        "review_packet_sha256": "3d9840fcc22c90e3eefb14ca08018b8d243220a828e3322199fd66a756c4a608",
+        "reviewer_id": "gemini-delegated",
+        "reviewed_at": "2026-12-15T15:41:02.680020+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-16T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261120_official_paper_automation"
+      },
+      "technical_levels": {
+        "stop_price": 494.34564900493694,
+        "target_price": 570.7475047304425,
+        "price_date": "2026-12-14",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "FWRG",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-16T04:45:00+09:00",
+      "prepared_at": "2026-12-16T03:46:30.375659+09:00",
+      "stop_price": 11.430000305175781,
+      "target_price": 14.1850004196167,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 10.707798824132485, 'operating_income': 11048000.0, 'prior_operating_income': 10050000.0}; FY26売上成長率はQ2の12.5–14.0%（中心13.25%）から約13.5%。上限は縮小、中心は上昇。買収寄与約1ポイントを含む。",
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://investors.firstwatch.com/news-and-events/events",
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-03",
+          "elapsed_calendar_days": 42,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "rationale": "既存店客数減と店舗利益率低下を確認。11/19の−8.77%は研究対象43/49社安と重なる。客数懸念と広範な売りが寄与した可能性。12/11の退任後の顧問契約終了は後発。",
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:FWRG",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:FWRG",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:FWRG",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-15.json#daily-bars:FWRG",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-16T03:46:30.375659+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "FWRG",
+        "period_end": "2026-09-27",
+        "prior_period_end": "2025-09-28",
+        "revenue": 349861000,
+        "prior_revenue": 316022000,
+        "operating_income": 11048000,
+        "prior_operating_income": 10050000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 10.707798824132485,
+          "operating_income": 11048000.0,
+          "prior_operating_income": 10050000.0
+        },
+        "checked_at": "2026-12-15T15:35:59.506316+09:00",
+        "published_at": "2026-11-03T13:11:26.000Z",
+        "evidence_sha256": "4386aba9c14b1c34703f378bcde37241f12472e5638c9a1789b8f0b569711755",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001789940-26-000100"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "3fa5569a18f715aad063d0bb9124dee55ffc4a44a510d1b79cc1571835ad939d",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001789940.json",
+        "cik": "0001789940",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/fwrg-20261103.htm",
+            "evidence_sha256": "38b9875cab41e40b23d0a8b275e8a791e710338ade144d075458b3e045b67fff",
+            "published_at": "2026-11-03T13:08:14.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+            "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd",
+            "published_at": "2026-11-03T13:08:14.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000089/fwrg-20260804.htm",
+            "evidence_sha256": "f59415a40c0c43570de90f04691bfe51d4aa2c15f134190902ffd19d7b8f4aa7",
+            "published_at": "2026-08-04T11:02:14.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000089/exhibit991q22026.htm",
+            "evidence_sha256": "eedad45a0ca2bf5fe7dec491dc4c713fe67a2e87816ab60b0fd62ca182e0a8c4",
+            "published_at": "2026-08-04T11:02:14.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000100/fwrg-20260927.htm",
+            "evidence_sha256": "724ec73ec4e35a1bd9b6a5bbc00d6990d550d22949f6268b829fba3803beff66",
+            "published_at": "2026-11-03T13:11:26.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000090/fwrg-20260628.htm",
+            "evidence_sha256": "552e13eed1ff20d72432a8017d67468064d66846cdbbf0420c759f0dd191a082",
+            "published_at": "2026-08-04T11:03:39.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000106/fwrg-20261211.htm",
+            "evidence_sha256": "bcf8f39da62e9c386b39b49d4d102315f971e619d9da1e385c6ec8c996944b2a",
+            "published_at": "2026-12-11T22:21:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000104/fwrg-20261109.htm",
+            "evidence_sha256": "cfd1e98c48e129ba49ffc5d2ea4bcd915428d0623d338a1978fddd8d46c48261",
+            "published_at": "2026-11-12T12:51:39.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "FWRG",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "4386aba9c14b1c34703f378bcde37241f12472e5638c9a1789b8f0b569711755",
+        "guidance_not_lowered": {
+          "value": true,
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "rationale": "FY26売上成長率はQ2の12.5–14.0%（中心13.25%）から約13.5%。上限は縮小、中心は上昇。買収寄与約1ポイントを含む。",
+          "excerpt": "Total revenue growth of ~13.5%",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "rationale": "既存店客数減と店舗利益率低下を確認。11/19の−8.77%は研究対象43/49社安と重なる。客数懸念と広範な売りが寄与した可能性。12/11の退任後の顧問契約終了は後発。",
+          "excerpt": "Same-Restaurant Traffic Growth of negative 1.9%",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "rationale": "10-Qは流動性十分、開示統制有効。客数軟化も売上10.71%増、営業増益。12/11の8-Kは元CFOの顧問職に関するもので事業毀損の証拠なし。",
+          "excerpt": "total available liquidity is sufficient to meet our short-term and long-term liquidity requirements",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000100/fwrg-20260927.htm",
+          "published_at": "2026-11-03T13:11:26.000Z",
+          "evidence_sha256": "724ec73ec4e35a1bd9b6a5bbc00d6990d550d22949f6268b829fba3803beff66"
+        },
+        "next_earnings": {
+          "value": true,
+          "checked_at": "2026-12-15T23:13:20.278348+09:00",
+          "rationale": "直近決算の開示日。取得した会社開示で次回決算正式日未確認。https://investors.firstwatch.com/news-and-events/events",
+          "excerpt": "November 3, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "evidence_sha256": "46513b7341fc64e835efb51184dcedea0c432436b8884a3ca57497f625db29cd",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
+        },
+        "review_packet_sha256": "d42caf19ba93eef6a763b5a767bfd5bd3a070d717c1fc79b4abd6d3502d908c5",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-15T23:13:20.278348+09:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-16T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 11.430000305175781,
+        "target_price": 14.1850004196167,
+        "price_date": "2026-12-14",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "symbol": "KODK",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "SSTK",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ONL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "SKYD",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "XPON",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ACAD",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "MBLY",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ILPT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "KRMN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MATW",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "LUMN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ORCL",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "OSS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "APEI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TKC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ARTV",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "XXI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "NXRT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MITT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TRTX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "HXL",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "DSGN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "LGN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TEO",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "OFIX",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "STRT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ARE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "SVC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PFLT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AFYA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GTY",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PINE",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "GLPI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BFS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "JBTM",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PCG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "IBKR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ABEO",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ESRT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TATT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ALG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CRMD",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "DYN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FIGR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FAC",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ADTN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "EFXT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    }
+  ],
+  "prepared_at": "2026-12-16T03:46:30.802471+09:00",
+  "sha256": "e774cc3eca9bfa8b706ddb55506d11dac01d13e724268c34003effbd439e7107"
+}
