@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "decision_time_jst": "2026-12-16T23:45:00+09:00",
-  "observed_at": "2026-12-17T05:04:59.816562+09:00",
+  "observed_at": "2026-12-17T05:48:53.527301+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -799,52 +799,12 @@
     },
     {
       "symbol": "DRS",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "3a3874db22c0f2c6f7defc6c25581c781ac8042861ef2a8b0aee6b7d51c5fc43",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:02.506Z",
-          "rationale": "FY26売上予想を明示的に上方修正。",
-          "excerpt": "Raises 2026 guidance for Revenue",
-          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
-          "published_at": "2026-10-29T11:29:55.000Z",
-          "evidence_sha256": "5f3d832ee421e79eed880b6cb73710a773fec66e127b9f15bc30129cf172feb8"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:02.506Z",
-          "rationale": "11/20は対象42中38銘柄安、同社は4.6%安。受注残の増加と対比し共通の売りが一因と推定。",
-          "excerpt": "Record Funded Backlog: $5.6 billion, up 21% year-over-year",
-          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
-          "published_at": "2026-10-29T11:29:55.000Z",
-          "evidence_sha256": "5f3d832ee421e79eed880b6cb73710a773fec66e127b9f15bc30129cf172feb8"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:02.506Z",
-          "rationale": "短長期資金の充足見通しと増収増益を確認。11/30のRaft取得完了後の統合リスクは残る。",
-          "excerpt": "will be sufficient to meet our short and long-term liquidity needs",
-          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000044/drs-20260930.htm",
-          "published_at": "2026-10-29T21:19:29.000Z",
-          "evidence_sha256": "1c4c6b58624139c308914aaf039d1f8b7332f2317e1cc5938c6482849d16d4c6"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:02.506Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "October 29, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/drs-20261029.htm",
-          "published_at": "2026-10-29T11:29:55.000Z",
-          "evidence_sha256": "d05972e59c441331dc2c5dcf93b4bea94c7bf410a22bd2d1789e7718292f0535",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-29"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/drs-20261029.htm",
@@ -907,8 +867,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "bb04b0a94a7f9ce67e5fea6eb35ac6db620eea052c5f6040f10ce45c2d429cdd"
+      }
     },
     {
       "symbol": "FF",
@@ -1015,52 +974,12 @@
     },
     {
       "symbol": "FLEX",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "a63168a8500ba1a74de82c003a10f8760405e08f368ca8d2eea604a5db8e6437",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:19:40.345Z",
-          "rationale": "FY27は前回337–352億ドルから349–359億ドルに上方修正。分離前ベース。",
-          "excerpt": "Net Sales: $34.9 billion to $35.9 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000039/flexex991-9252026.htm",
-          "published_at": "2026-10-28T11:10:19.000Z",
-          "evidence_sha256": "063e423bb3fe5f2cd77d23ed68d787acf2dbbfc08850bde894b7b8289475934f"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:19:40.345Z",
-          "rationale": "11/20は対象42中38銘柄安。同社10.8%安には共通の売りと計画中の分離による評価の不確かさが影響した可能性。",
-          "excerpt": "does not give effect to the planned spin-off of the Cloud and Power Infrastructure segment",
-          "source": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000039/flexex991-9252026.htm",
-          "published_at": "2026-10-28T11:10:19.000Z",
-          "evidence_sha256": "063e423bb3fe5f2cd77d23ed68d787acf2dbbfc08850bde894b7b8289475934f"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:19:40.345Z",
-          "rationale": "資金余力と営業増益を確認。12/15分離関連の資金調達開示あり。分離時に再確認が必要。",
-          "excerpt": "will be sufficient to fund our operations through at least the next twelve-month period",
-          "source": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000042/flex-20260925.htm",
-          "published_at": "2026-10-30T20:35:27.000Z",
-          "evidence_sha256": "7a4d90ec6bd3ed825b2cd88b934798f3af99ffad3ed3f6ba3a05b69a446f91c7"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:19:40.345Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "October 28, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000039/flex-20261028.htm",
-          "published_at": "2026-10-28T11:10:19.000Z",
-          "evidence_sha256": "e71796267ab64c0da12d5334e47c86df406c1589fc851aa0e1ae2e776f819103",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-28"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000039/flex-20261028.htm",
@@ -1120,8 +1039,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "eb8663df43f2deb52cf73bcd9c92ad4f31a8c2916d2015927ba329cc94e65b92"
+      }
     },
     {
       "symbol": "GDDY",
@@ -1519,52 +1437,12 @@
     },
     {
       "symbol": "GVA",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "e18c3bcbf9e214845583bf41a2fde05c7a8664bc7e1c4f4d4c0661a87625e1b7",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.632Z",
-          "rationale": "通期売上下限を1億ドル引き上げ。",
-          "excerpt": "Revenue in a range of $5.4 billion to $5.5 billion from a range of $5.3 billion to $5.5 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000040/gva-20260930xexx991.htm",
-          "published_at": "2026-10-29T10:45:09.000Z",
-          "evidence_sha256": "f8c3f31fb955989a626c1b51595346b983c1bce8fe17231ef575d9cf9f504429"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.632Z",
-          "rationale": "11/19は対象42中39銘柄安。季節的な天候懸念と共通の売りが5.4%安の一因と推定。",
-          "excerpt": "Our operations are typically affected more by weather conditions during the first and fourth quarters",
-          "source": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000042/gva-20260930.htm",
-          "published_at": "2026-10-29T21:14:22.000Z",
-          "evidence_sha256": "23e4cda5ef02cdc0ce976b70cc3d11e7ca52778f15fa440f4ad2c5ca6e114f3f"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.632Z",
-          "rationale": "12か月分の資金充足見込み、売上予想増額。11月の役員関連開示も確認。",
-          "excerpt": "We believe our primary sources of liquidity will be sufficient to meet our expected working capital needs",
-          "source": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000042/gva-20260930.htm",
-          "published_at": "2026-10-29T21:14:22.000Z",
-          "evidence_sha256": "23e4cda5ef02cdc0ce976b70cc3d11e7ca52778f15fa440f4ad2c5ca6e114f3f"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.632Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "October 29, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000040/gva-20261029.htm",
-          "published_at": "2026-10-29T10:45:09.000Z",
-          "evidence_sha256": "fc0fe7a8379a0d1acbf865578dbb1d954328c5be96c5b602baf5c2a5512384ea",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-29"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/861459/000086145926000040/gva-20261029.htm",
@@ -1624,57 +1502,16 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "7a5870d41aa673f4b5ba38d07321219dba7a4ef4dff38ce0b31daf69e128cbb2"
+      }
     },
     {
       "symbol": "HWM",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "7800cdf10352636b2f3be9bf690aa317203d4f60efb25d0eeab523dfeceddc46",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.615Z",
-          "rationale": "FY26売上基準値を100.5億から103億ドルへ引き上げ。",
-          "excerpt": "$ 10,290 $ 10,300 $ 10,310 Baseline Change +$250",
-          "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm",
-          "published_at": "2026-10-29T11:05:34.000Z",
-          "evidence_sha256": "4c0df49c721f51ecb03131e7098cfda90ba20fa48b40979ca6504211e88422ba"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.615Z",
-          "rationale": "12/10に対象42中34銘柄安。部門の買収後採算懸念と共通の売りが同社4.8%安の一因と推定。",
-          "excerpt": "margin decreased approximately 140 basis points year over year to 29.4%, reflecting impact from the CAM acquisition",
-          "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm",
-          "published_at": "2026-10-29T11:05:34.000Z",
-          "evidence_sha256": "4c0df49c721f51ecb03131e7098cfda90ba20fa48b40979ca6504211e88422ba"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.615Z",
-          "rationale": "営業・資本配分の資金見通しと通期予想増額を確認。部門採算の低下は要監視。",
-          "excerpt": "will continue to be sufficient to fund our operating and capital allocation activities",
-          "source": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000036/hwm-20260930.htm",
-          "published_at": "2026-10-29T20:40:31.000Z",
-          "evidence_sha256": "21ccf208332a158e95ce6820390b23341c39b3840d18592e80e2b3cb0626e36d"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.615Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "October 29, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_8k.htm",
-          "published_at": "2026-10-29T11:05:34.000Z",
-          "evidence_sha256": "d6b89bb21ec9941c412b1a27dc572eb43c03681e71b64610973d76056b5837d7",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-29"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_8k.htm",
@@ -1737,8 +1574,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "4520807cd83a90a53379bd3630470647a698ce72407561151b43bbb53bf86eb6"
+      }
     },
     {
       "symbol": "HXL",
@@ -2376,52 +2212,12 @@
     },
     {
       "symbol": "MLM",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "283e499679a7ba6a13f0f211a4504a8ba80cf5634b0b67279583ed2e0e845065",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.623Z",
-          "rationale": "26年売上予想は7月の72–74億ドルから78億ドル。買収寄与あり。",
-          "excerpt": "Revenue and Adjusted EBITDA guidance to $7.80 billion and $2.48 billion",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "evidence_sha256": "74132d3901289221bbbc6400955b8e1a622b38f506690f056be291cee8b01eb1"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.623Z",
-          "rationale": "原価上昇と12/7の対象42中35銘柄安が3.1%下落の一因と推定。",
-          "excerpt": "expanding inflationary pressures and a dynamic macroeconomic environment",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "evidence_sha256": "74132d3901289221bbbc6400955b8e1a622b38f506690f056be291cee8b01eb1"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.623Z",
-          "rationale": "資本調達余力と売上予想増額を確認。既存事業のコスト負担と統合リスクは残る。",
-          "excerpt": "is expected to remain sufficient to provide the capital resources necessary",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
-          "published_at": "2026-11-04T21:30:59.000Z",
-          "evidence_sha256": "eb947704548cde488cb917b195dc789785c1442541d2115cf32c43c3fa73531e"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:34.623Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "November 4, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
-          "published_at": "2026-11-04T12:01:04.000Z",
-          "evidence_sha256": "74132d3901289221bbbc6400955b8e1a622b38f506690f056be291cee8b01eb1",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-11-04"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-20261104.htm",
@@ -2481,8 +2277,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "6940403ab952324027f2a2c8c0f241128db12d192a94759db221feb48c394d66"
+      }
     },
     {
       "symbol": "MPTI",
@@ -2585,52 +2380,12 @@
     },
     {
       "symbol": "ORCL",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "b1a86b0f30a4a0ec2948f77e41524f5734be74a36966c9811fb3615f8c1f6961",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:20:25.064Z",
-          "rationale": "12/14にInvestor Dayの中期見通しとFY30売上2250億ドル以上を明示的に維持。Q3増収率予想は米ドル36–40%で前四半期実績とは比較しない。",
-          "excerpt": "Oracle continues to expect total revenue of $225 billion or more in fiscal year 2030",
-          "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
-          "published_at": "2026-12-14T21:15:02.000Z",
-          "evidence_sha256": "839d8802efb052b90d38f70ffcd9429a883b601ba9d527d83948f39d7ef1dc92"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:20:25.064Z",
-          "rationale": "12/4の下落に設備資金懸念が寄与した可能性。12/14説明は支出前倒しで通期設備予算据置。事後の説明で因果は未確定。",
-          "excerpt": "Free cash flow for the quarter was negative $24.4 billion reflecting the accelerated capital expenditures",
-          "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
-          "published_at": "2026-12-14T21:15:02.000Z",
-          "evidence_sha256": "839d8802efb052b90d38f70ffcd9429a883b601ba9d527d83948f39d7ef1dc92"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:20:25.064Z",
-          "rationale": "12/15付10-Qで資金充足見通し、売上38%増。増資と負債・FCF赤字は引き続きリスク。",
-          "excerpt": "will be sufficient to meet our working capital, committed capital expenditures and contractual obligations for at least the next twelve months",
-          "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
-          "published_at": "2026-12-15T21:10:12.000Z",
-          "evidence_sha256": "1e33e4df550f1fc2316c8668c677ba0918bd1bf4603d359ee1baaad470f58440"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:20:25.064Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "December 14, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
-          "published_at": "2026-12-14T21:15:02.000Z",
-          "evidence_sha256": "ca985b570ee4a3dbccd9e4485d8f03662794e3577e14b455c44cae2a79e056bf",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-12-14"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-20261214.htm",
@@ -2690,57 +2445,16 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "e5772c43a6457bcc951029930fe2b644570d4a91a547dc0c7fb872bd997c50ed"
+      }
     },
     {
       "symbol": "PHAT",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "fb6f5278374086f50b199427d0471cd559af57564256feaa1d089b43eb6ece8c",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: no future checkpoint in this session"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:55.828Z",
-          "rationale": "通期純売上予想は前回と同じ310–325百万ドル。",
-          "excerpt": "Reaffirmed full-year 2026 financial guidance",
-          "source": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526436959/d180192dex991.htm",
-          "published_at": "2026-10-29T11:05:08.000Z",
-          "evidence_sha256": "ac6c78b5fa6a49cbe50dc91a4a9f25a8ffa18ee40febbd1b515a78e2191efc10"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:55.828Z",
-          "rationale": "12/7の8.4%安は対象42中35銘柄安と重なる。営業CF改善と比較し共通要因の寄与を推定。個別要因は残る。",
-          "excerpt": "Generated positive operating cash flow for the second consecutive quarter",
-          "source": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526436959/d180192dex991.htm",
-          "published_at": "2026-10-29T11:05:08.000Z",
-          "evidence_sha256": "ac6c78b5fa6a49cbe50dc91a4a9f25a8ffa18ee40febbd1b515a78e2191efc10"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:55.828Z",
-          "rationale": "継続企業の重大疑義なしと明記、向こう12か月の資金見通しも確認。希薄化は要注意。",
-          "excerpt": "there is no substantial doubt as to our ability to continue as a going concern",
-          "source": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526436961/phat-20260930.htm",
-          "published_at": "2026-10-29T11:05:34.000Z",
-          "evidence_sha256": "e1bf4a8a6031196108436980f6530643958ce334ae15e746d98efa2b4bb362e7"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-16T12:17:55.828Z",
-          "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
-          "excerpt": "October 29, 2026",
-          "source": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526436959/d180192d8k.htm",
-          "published_at": "2026-10-29T11:05:08.000Z",
-          "evidence_sha256": "b6a70232ebbe8e84afb4626d3d251c60eea2d5e24a10459bef1a0bd8d775089d",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-29"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526436959/d180192d8k.htm",
@@ -2800,8 +2514,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "56b32698babf0f132045eb1d1455ded0bf5efe95f6d4e6537c917a907303a27d"
+      }
     },
     {
       "symbol": "PLOW",
@@ -3489,13 +3202,17 @@
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 7,
+    "PASS": 0,
     "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 27
+    "INSUFFICIENT_EVIDENCE": 34
   },
   "financial_pass_count": 35,
   "unreviewed_unheld": [
+    "MLM",
+    "GVA",
     "JBL",
+    "DRS",
+    "HWM",
     "CPS",
     "PLOW"
   ],
@@ -3512,6 +3229,9 @@
     "GPRE"
   ],
   "held_pending": [
+    "ORCL",
+    "PHAT",
+    "FLEX",
     "IPGP",
     "PRLB",
     "ACAD",
@@ -3528,20 +3248,27 @@
     "XPER"
   ],
   "direct_review_focus": [
-    "JBL",
-    "CPS",
-    "PLOW"
+    "MLM",
+    "GVA",
+    "JBL"
   ],
   "pending_review_queue": [
     "GTY",
+    "MLM",
+    "ORCL",
     "FF",
     "RBC",
+    "PHAT",
+    "GVA",
     "UTI",
     "CPRT",
     "JBL",
     "LRN",
+    "FLEX",
     "UHS",
+    "DRS",
     "MPTI",
+    "HWM",
     "IRM",
     "GPRE",
     "IPGP",
