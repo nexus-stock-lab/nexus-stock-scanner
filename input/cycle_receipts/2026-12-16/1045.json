@@ -1,0 +1,348 @@
+{
+  "decision_time_jst": "2026-12-17T00:45:00+09:00",
+  "plan_sha256": "759bdaf92f7e02e12bc08f051468292fc3ed38b3cdd6c4163da98a2f2645fa6b",
+  "observed_at": "2026-12-17T01:02:54.737187+09:00",
+  "report": {
+    "decision_time_jst": "2026-12-17T00:45:00+09:00",
+    "paper_only": true,
+    "pending_evidence": [
+      "Official guidance/decline-cause review where evidence is missing"
+    ],
+    "prices": [
+      {
+        "symbol": "GVA",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/a3ca89e3621db6c634aec9fd2850d957a9ddbd27cc0bde7b3175a8cf4c9bb2ad.json",
+        "price": 130.11,
+        "market_time": "2026-12-16T15:57:34+00:00",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/GVA",
+        "retrieved_at": "2026-12-17T01:02:57.439617+09:00",
+        "reference_age_seconds": 323.439617,
+        "provider_verified": true,
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "MLM",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/f0561d1613ec780ef87477f9c88304113e4a31e23db9d5778f7effa592231135.json",
+        "price": 546.44,
+        "market_time": "2026-12-16T15:44:46.54930709Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-17T01:02:57.967790+09:00",
+        "reference_age_seconds": 13.45069291,
+        "provider_verified": true,
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "DRS",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/22bc12cc1c24ccf4aafc3c31c3e4d87817c47dd4abe175c2bf4b4df02a2a442d.json",
+        "price": 35.75,
+        "market_time": "2026-12-16T15:44:44.116717143Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-17T01:02:58.419359+09:00",
+        "reference_age_seconds": 15.883282857,
+        "provider_verified": true,
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "HWM",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/753b5cce15ce52a7891d47c80f4c647df07a29c5aa514eb2207c7f716cebec5d.json",
+        "price": 233.58,
+        "market_time": "2026-12-16T15:44:40.178757752Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-17T01:02:58.935542+09:00",
+        "reference_age_seconds": 19.821242248,
+        "provider_verified": true,
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      }
+    ],
+    "registered": 0,
+    "session": {
+      "open": true,
+      "session": "2026-12-16",
+      "market_open": "2026-12-16T14:30:00+00:00",
+      "market_close": "2026-12-16T21:00:00+00:00",
+      "source": "exchange_calendars XNYS",
+      "version": "4.13.4"
+    },
+    "research_candidates": 42,
+    "plan_audit": [
+      {
+        "symbol": "KODK",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "TKC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "SKYD",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PLAY",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ORCL",
+        "status": "ALREADY_OPEN",
+        "reason": "Open paper position; no new entry plan"
+      },
+      {
+        "symbol": "FF",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "XXI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "KYTX",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PAM",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "RBC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ARTV",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "MNRO",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PHAT",
+        "status": "ALREADY_OPEN",
+        "reason": "Open paper position; no new entry plan"
+      },
+      {
+        "symbol": "SRAD",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "UTI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ATEC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "TGS",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "CPRT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "JBL",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "OCUL",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "BCSF",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ATS",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "GTY",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "CDP",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PCG",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "FR",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "LRN",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ARE",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "FLEX",
+        "status": "ALREADY_OPEN",
+        "reason": "Open paper position; no new entry plan"
+      },
+      {
+        "symbol": "CEG",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "UHS",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "AFYA",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "MPTI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PPC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "BEPC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "IRM",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "GPRE",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ITRN",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      }
+    ],
+    "disclosure_checks": [
+      {
+        "symbol": "GVA",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0000861459.json",
+        "evidence_sha256": "d45dff5422243351d4e193c74e4d81f87bf70dc5cbcb14997178b95e1b268c40",
+        "retrieved_at": "2026-12-17T01:02:55.368056+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "MLM",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0000916076.json",
+        "evidence_sha256": "ca6c977194dfb4774918248c034e117dd0383530e0838d7a331727b69e0460e9",
+        "retrieved_at": "2026-12-17T01:02:55.869141+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "DRS",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001833756.json",
+        "evidence_sha256": "ce45a5d13409fe18eb4551c4ae2d62f1de53da0a36bb58c997aae450ad002faf",
+        "retrieved_at": "2026-12-17T01:02:56.340205+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "HWM",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0000004281.json",
+        "evidence_sha256": "317cf128373d83a68eb9eb7f210a7729956e4d8e36ff9f56ddf877a54143d605",
+        "retrieved_at": "2026-12-17T01:02:56.898762+09:00",
+        "registered": false,
+        "may_register": false
+      }
+    ],
+    "price_diagnostics_deferred": 38,
+    "status": "VERIFIED_INPUT_READY",
+    "entry_audit": [
+      {
+        "symbol": "GVA",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-17T00:45:00+09:00",
+        "rr": 0.18414731785428307
+      },
+      {
+        "symbol": "MLM",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-17T00:45:00+09:00",
+        "rr": 0.4666026871401134
+      },
+      {
+        "symbol": "DRS",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-17T00:45:00+09:00",
+        "rr": 0.9733759318423855
+      },
+      {
+        "symbol": "HWM",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-17T00:45:00+09:00",
+        "rr": 0.25539568345323643
+      }
+    ],
+    "may_register": false
+  },
+  "sha256": "6f96caabbecd3de5f74969f65e5b27db07971f3b88e37eec75faba2ab45794e8"
+}
