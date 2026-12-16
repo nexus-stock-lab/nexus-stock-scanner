@@ -51,7 +51,7 @@ def histories(symbols, at, now):
     close = xcals.get_calendar('XNYS', start=str(dates[0]), end=str(dates[-1])).session_close(str(dates[-1]))
     if now < close + timedelta(minutes=16):
         return
-    names = sorted({s for s in symbols if SYMBOL.fullmatch(s)})
+    names = sorted({s for s in symbols if isinstance(s, str) and SYMBOL.fullmatch(s)})
     for offset in range(0, len(names), 36):
         block = names[offset:offset+36]
         params = dict(symbols=','.join(block), timeframe='1Day', adjustment='all',
