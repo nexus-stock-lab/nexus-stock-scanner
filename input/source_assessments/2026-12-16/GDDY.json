@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "7cd3d2bbaf363cfa805420791568c0b1f17b9f691e788467a851c3ca1d83a5b3",
-  "reviewed_at": null,
-  "generated_at": "2026-12-16T21:08:17.985752+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-17T04:35:48.423702+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00",
+  "automated_evidence_sha256": "9f53f912d681c3c15959424a14d07e3f87eb661180fc2eb6d4783fd3e8efde78",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "In the latest financial disclosure (Q3 2026 press release dated October 29, 2026), GoDaddy expected to finish toward the higher end of its full-year revenue range of $5.215 billion to $5.255 billion. In the prior quarter (Q2 2026 press release dated July 30, 2026), full-year revenue guidance was narrowed to $5.215 billion to $5.255 billion.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
+      "evidence_sha256": "7d5384814b75704152de1ba62265765595619d9658af9357fb3db679206d8cb9",
+      "excerpt": "For the full year ending December 31, 2026, GoDaddy expects to finish toward the higher end of its revenue range of $5.215 billion to $5.255 billion.",
+      "published_at": "2026-10-29T20:11:41.000Z",
+      "checked_at": "2026-12-17T04:35:48.423702+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "The provided documents do not contain information or stock price data indicating a specific stock decline or verifying market/sector or temporary factors causing a stock decline."
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The latest disclosures (Q3 2026 8-K/10-Q and subsequent Form 8-K filings through December 2026) report profitable growth, solid cash and cash equivalents ($1.1 billion as of September 30, 2026), strong operating cash flow ($1.4 billion YTD), and no disclosures of going-concern, bankruptcy, or major accounting problems.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
+      "evidence_sha256": "7d5384814b75704152de1ba62265765595619d9658af9357fb3db679206d8cb9",
+      "excerpt": "We delivered solid revenue growth, expanded profitability and strong free cash flow, which, alongside our disciplined capital allocation framework, support continued shareholder returns as we pursue our strategic objectives.",
+      "published_at": "2026-10-29T20:11:41.000Z",
+      "checked_at": "2026-12-17T04:35:48.423702+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The latest actual earnings release occurred on October 29, 2026 (announcing third quarter 2026 financial results), which falls within 60 calendar days prior to the decision time of December 17, 2026. No unannounced future earnings date is provided in the text.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddy-20261029.htm",
+      "evidence_sha256": "d7e636b2aeb68810f479d6cdc97c3f61ec5faf03e75ef1d5db09b210b7c67a1a",
+      "excerpt": "On October 29, 2026, GoDaddy Inc. issued a press release announcing its financial results for the quarter ended September 30, 2026.",
+      "published_at": "2026-10-29T20:11:41.000Z",
+      "checked_at": "2026-12-17T04:35:48.423702+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
   }
 }

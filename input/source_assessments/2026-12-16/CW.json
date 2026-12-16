@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "9ffd3392aca48b61c41dc03298892a334be6b338e774fcdb15ed813317394d5a",
-  "reviewed_at": null,
-  "generated_at": "2026-12-16T21:07:43.601490+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-17T04:35:29.494409+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00",
+  "automated_evidence_sha256": "dde8e9f7c173d2869fb9b921194cda0b1f81e13f55b77d2a6de73bad52ee86c8",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "In the latest third quarter 2026 disclosures (November 4, 2026), full-year 2026 Adjusted Total Sales guidance was raised from a prior range of $3,768 - $3,813 million (8% to 9% growth) to a new range of $3,795 - $3,840 million (8% to 10% growth).",
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "63a0e904977743b14762ef5a420eca70960dc5fe96ecfec1b66b426189c25bc6",
+      "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%), reflecting continued strong growth in the Aerospace & Defense (A&D) and Commercial end markets;",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "checked_at": "2026-12-17T04:35:29.494409+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "The provided documents do not mention or provide details regarding a stock price decline for CW, nor do they explain specific external market or temporary causes for a stock price drop."
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The latest disclosures (Form 10-Q for Q3 ended September 30, 2026, filed November 5, 2026, and earnings press release dated November 4, 2026) report positive sales growth, raised full-year 2026 financial guidance across major metrics, strong order book, solid cash flow generation, compliance with all debt covenants, and no going-concern or material adverse legal/business impairment issues.",
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+      "evidence_sha256": "63a0e904977743b14762ef5a420eca70960dc5fe96ecfec1b66b426189c25bc6",
+      "excerpt": "Based on our strong year-to-date performance, we have raised our full-year guidance for all major financial metrics.",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "checked_at": "2026-12-17T04:35:29.494409+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The latest actual earnings results for the third quarter ended September 30, 2026 were announced via Form 8-K and press release on November 4, 2026, which is within 60 calendar days prior to the decision time of December 17, 2026. No future earnings release date is announced in the text.",
+      "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/cw-20261104.htm",
+      "evidence_sha256": "fd3f046485140994c4e80ee93b94c080daa5d068b05815402fce916b9c033214",
+      "excerpt": "On Wednesday, November 4, 2026 Curtiss-Wright Corporation (the \"Company\") issued a press release announcing financial results for the third quarter ended September 30, 2026.",
+      "published_at": "2026-11-05T12:30:18.000Z",
+      "checked_at": "2026-12-17T04:35:29.494409+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
   }
 }

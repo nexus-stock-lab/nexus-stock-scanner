@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "1355b4e1501801b560395a83f528e7ad7219b2a1f3f0405333e1affb1d1c2747",
-  "reviewed_at": null,
-  "generated_at": "2026-12-16T21:10:27.165819+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-17T04:28:29.840898+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00",
+  "automated_evidence_sha256": "7930223730ffedb8b7085374d472679eb11a89450f37e99ecd9045b905b852fc",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "In the latest financial results announcement for Q3 2026 (published October 29, 2026), Protolabs raised its full-year 2026 revenue growth guidance from 8% - 10% to 10% - 11%, indicating that latest revenue guidance has not been lowered.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029xexx991.htm",
+      "evidence_sha256": "7216857cbdf583a2281cf25d31a247e63b907531d275e585024e594ba7575016",
+      "excerpt": "Raising Full Year 2026 Revenue Growth Guidance from 8% - 10% to 10% - 11%",
+      "published_at": "2026-10-29T10:06:27.000Z",
+      "checked_at": "2026-12-17T04:28:29.840898+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "The provided documents do not contain information or context regarding a decline in the company's stock price."
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "Latest disclosures show record quarterly revenue, positive GAAP and non-GAAP net income, strong operating cash flows, and raised full-year 2026 revenue growth guidance, with no indications of going-concern, bankruptcy, or major accounting problems.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029xexx991.htm",
+      "evidence_sha256": "7216857cbdf583a2281cf25d31a247e63b907531d275e585024e594ba7575016",
+      "excerpt": "Record Quarterly Revenue of $154.3 Million, a 14.0% Increase Year-Over-Year GAAP Earnings Per Share of $0.48, up 61% YoY; Non-GAAP Earnings Per Share of $0.63, up 33% YoY Raising Full Year 2026 Revenue Growth Guidance from 8% - 10% to 10% - 11%",
+      "published_at": "2026-10-29T10:06:27.000Z",
+      "checked_at": "2026-12-17T04:28:29.840898+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The next future earnings date is unannounced in the provided documents. The latest actual earnings release date disclosed within 60 calendar days of the decision time (2026-12-17 JST) is October 29, 2026, when Q3 2026 financial results were issued.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029.htm",
+      "evidence_sha256": "2d65edd980a25f9181481c34d37b3ba3133ee2b546fe8da1da3a240f5adaef94",
+      "excerpt": "On October 29, 2026, Proto Labs, Inc. issued a press release announcing its third quarter 2026 financial results.",
+      "published_at": "2026-10-29T10:06:27.000Z",
+      "checked_at": "2026-12-17T04:28:29.840898+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
   }
 }

@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "decision_time_jst": "2026-12-16T23:45:00+09:00",
-  "observed_at": "2026-12-17T04:04:28.294658+09:00",
+  "observed_at": "2026-12-17T04:39:02.667545+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -10,27 +10,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "a3f043815433ccba4f1b568f5886d42606bfe2206b0e34529b6dc83ea27e8974",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: The supplied documents do not contain market price data or verified explanations of a stock price decline."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "In its latest financial results release for Q3 2026 on November 4, 2026, Acadia revised its full-year 2026 total revenue guidance to $1.265 to $1.295 billion from the previous range of $1.24 to $1.30 billion, raising the lower bound and midpoint of total revenue guidance while narrowing the range.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+          "evidence_sha256": "2ab83ad3ebbc08c082541dac7fd99ad77b0c05c43316f77c0f52b6383a038659",
+          "excerpt": "Total revenues revised to a range of $1.265 to $1.295 billion, compared with a previous range of $1.24 to $1.30 billion.",
+          "published_at": "2026-11-04T21:13:54.000Z",
+          "checked_at": "2026-12-17T04:29:32.659431+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The supplied documents do not contain market price data or verified explanations of a stock price decline."
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The latest Q3 2026 disclosures show continued business operations with profitable operations (net income of $53.5 million for Q3 2026 and $88.7 million for nine months ended September 30, 2026), strong liquidity ($976.4 million in cash, cash equivalents, and investment securities as of September 30, 2026), and raised/narrowed revenue guidance with no disclosures of going concern, bankruptcy, or major accounting issues.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+          "evidence_sha256": "2ab83ad3ebbc08c082541dac7fd99ad77b0c05c43316f77c0f52b6383a038659",
+          "excerpt": "For the third quarter of 2026, Acadia reported net income of $54 million, or $0.31 per diluted share, as compared to net income of $72 million, or $0.42 per diluted share, for the same period of 2025.",
+          "published_at": "2026-11-04T21:13:54.000Z",
+          "checked_at": "2026-12-17T04:29:32.659431+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "No future earnings date is announced in the provided documents. The date 2026-11-04 represents the latest actual earnings release date for Q3 2026, which took place within 60 calendar days of the decision time of 2026-12-17 JST.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-20261104.htm",
+          "evidence_sha256": "3608663c86e19abc1f1b96207e7bff96cdb7a0f701ea19fb2b303d55196693fc",
+          "excerpt": "On November 4, 2026, Acadia Pharmaceuticals Inc. issued a press release announcing its financial results for the nine months ended September 30, 2026.",
+          "published_at": "2026-11-04T21:13:54.000Z",
+          "checked_at": "2026-12-17T04:29:32.659431+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -680,27 +695,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "9ffd3392aca48b61c41dc03298892a334be6b338e774fcdb15ed813317394d5a",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: The provided documents do not mention or provide details regarding a stock price decline for CW, nor do they explain specific external market or temporary causes for a stock price drop."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "In the latest third quarter 2026 disclosures (November 4, 2026), full-year 2026 Adjusted Total Sales guidance was raised from a prior range of $3,768 - $3,813 million (8% to 9% growth) to a new range of $3,795 - $3,840 million (8% to 10% growth).",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "evidence_sha256": "63a0e904977743b14762ef5a420eca70960dc5fe96ecfec1b66b426189c25bc6",
+          "excerpt": "Sales increased to new range of 8% to 10% growth (previously 8% to 9%), reflecting continued strong growth in the Aerospace & Defense (A&D) and Commercial end markets;",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "checked_at": "2026-12-17T04:35:29.494409+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The provided documents do not mention or provide details regarding a stock price decline for CW, nor do they explain specific external market or temporary causes for a stock price drop."
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The latest disclosures (Form 10-Q for Q3 ended September 30, 2026, filed November 5, 2026, and earnings press release dated November 4, 2026) report positive sales growth, raised full-year 2026 financial guidance across major metrics, strong order book, solid cash flow generation, compliance with all debt covenants, and no going-concern or material adverse legal/business impairment issues.",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/ex991_cwxq326xearnings.htm",
+          "evidence_sha256": "63a0e904977743b14762ef5a420eca70960dc5fe96ecfec1b66b426189c25bc6",
+          "excerpt": "Based on our strong year-to-date performance, we have raised our full-year guidance for all major financial metrics.",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "checked_at": "2026-12-17T04:35:29.494409+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The latest actual earnings results for the third quarter ended September 30, 2026 were announced via Form 8-K and press release on November 4, 2026, which is within 60 calendar days prior to the decision time of December 17, 2026. No future earnings release date is announced in the text.",
+          "source": "https://www.sec.gov/Archives/edgar/data/26324/000162828026070580/cw-20261104.htm",
+          "evidence_sha256": "fd3f046485140994c4e80ee93b94c080daa5d068b05815402fce916b9c033214",
+          "excerpt": "On Wednesday, November 4, 2026 Curtiss-Wright Corporation (the \"Company\") issued a press release announcing financial results for the third quarter ended September 30, 2026.",
+          "published_at": "2026-11-05T12:30:18.000Z",
+          "checked_at": "2026-12-17T04:35:29.494409+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -1098,27 +1128,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "7cd3d2bbaf363cfa805420791568c0b1f17b9f691e788467a851c3ca1d83a5b3",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: The provided documents do not contain information or stock price data indicating a specific stock decline or verifying market/sector or temporary factors causing a stock decline."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "In the latest financial disclosure (Q3 2026 press release dated October 29, 2026), GoDaddy expected to finish toward the higher end of its full-year revenue range of $5.215 billion to $5.255 billion. In the prior quarter (Q2 2026 press release dated July 30, 2026), full-year revenue guidance was narrowed to $5.215 billion to $5.255 billion.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
+          "evidence_sha256": "7d5384814b75704152de1ba62265765595619d9658af9357fb3db679206d8cb9",
+          "excerpt": "For the full year ending December 31, 2026, GoDaddy expects to finish toward the higher end of its revenue range of $5.215 billion to $5.255 billion.",
+          "published_at": "2026-10-29T20:11:41.000Z",
+          "checked_at": "2026-12-17T04:35:48.423702+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The provided documents do not contain information or stock price data indicating a specific stock decline or verifying market/sector or temporary factors causing a stock decline."
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The latest disclosures (Q3 2026 8-K/10-Q and subsequent Form 8-K filings through December 2026) report profitable growth, solid cash and cash equivalents ($1.1 billion as of September 30, 2026), strong operating cash flow ($1.4 billion YTD), and no disclosures of going-concern, bankruptcy, or major accounting problems.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddyex991-20260930xq3earni.htm",
+          "evidence_sha256": "7d5384814b75704152de1ba62265765595619d9658af9357fb3db679206d8cb9",
+          "excerpt": "We delivered solid revenue growth, expanded profitability and strong free cash flow, which, alongside our disciplined capital allocation framework, support continued shareholder returns as we pursue our strategic objectives.",
+          "published_at": "2026-10-29T20:11:41.000Z",
+          "checked_at": "2026-12-17T04:35:48.423702+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The latest actual earnings release occurred on October 29, 2026 (announcing third quarter 2026 financial results), which falls within 60 calendar days prior to the decision time of December 17, 2026. No unannounced future earnings date is provided in the text.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000117/gddy-20261029.htm",
+          "evidence_sha256": "d7e636b2aeb68810f479d6cdc97c3f61ec5faf03e75ef1d5db09b210b7c67a1a",
+          "excerpt": "On October 29, 2026, GoDaddy Inc. issued a press release announcing its financial results for the quarter ended September 30, 2026.",
+          "published_at": "2026-10-29T20:11:41.000Z",
+          "checked_at": "2026-12-17T04:35:48.423702+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-29"
         }
       },
       "official_documents": [
@@ -2855,27 +2900,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "1355b4e1501801b560395a83f528e7ad7219b2a1f3f0405333e1affb1d1c2747",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: The provided documents do not contain information or context regarding a decline in the company's stock price."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "In the latest financial results announcement for Q3 2026 (published October 29, 2026), Protolabs raised its full-year 2026 revenue growth guidance from 8% - 10% to 10% - 11%, indicating that latest revenue guidance has not been lowered.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029xexx991.htm",
+          "evidence_sha256": "7216857cbdf583a2281cf25d31a247e63b907531d275e585024e594ba7575016",
+          "excerpt": "Raising Full Year 2026 Revenue Growth Guidance from 8% - 10% to 10% - 11%",
+          "published_at": "2026-10-29T10:06:27.000Z",
+          "checked_at": "2026-12-17T04:28:29.840898+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "The provided documents do not contain information or context regarding a decline in the company's stock price."
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Latest disclosures show record quarterly revenue, positive GAAP and non-GAAP net income, strong operating cash flows, and raised full-year 2026 revenue growth guidance, with no indications of going-concern, bankruptcy, or major accounting problems.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029xexx991.htm",
+          "evidence_sha256": "7216857cbdf583a2281cf25d31a247e63b907531d275e585024e594ba7575016",
+          "excerpt": "Record Quarterly Revenue of $154.3 Million, a 14.0% Increase Year-Over-Year GAAP Earnings Per Share of $0.48, up 61% YoY; Non-GAAP Earnings Per Share of $0.63, up 33% YoY Raising Full Year 2026 Revenue Growth Guidance from 8% - 10% to 10% - 11%",
+          "published_at": "2026-10-29T10:06:27.000Z",
+          "checked_at": "2026-12-17T04:28:29.840898+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The next future earnings date is unannounced in the provided documents. The latest actual earnings release date disclosed within 60 calendar days of the decision time (2026-12-17 JST) is October 29, 2026, when Q3 2026 financial results were issued.",
+          "source": "https://www.sec.gov/Archives/edgar/data/1443669/000144366926000043/prlb-20261029.htm",
+          "evidence_sha256": "2d65edd980a25f9181481c34d37b3ba3133ee2b546fe8da1da3a240f5adaef94",
+          "excerpt": "On October 29, 2026, Proto Labs, Inc. issued a press release announcing its third quarter 2026 financial results.",
+          "published_at": "2026-10-29T10:06:27.000Z",
+          "checked_at": "2026-12-17T04:28:29.840898+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-29"
         }
       },
       "official_documents": [
@@ -3500,5 +3560,202 @@
     "PLOW",
     "TKR",
     "XPER"
-  ]
+  ],
+  "automated_review": {
+    "kind": "AUTOMATED_SEMANTIC_REVIEW",
+    "observed_at": "2026-12-17T04:19:30.901603+09:00",
+    "reviewer_id": "gemini-delegated",
+    "model": "gemini-3.8-flash",
+    "results": [
+      {
+        "symbol": "GTY",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "MLM",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "ORCL",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "FF",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "RBC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "PHAT",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "GVA",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "UTI",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "ATEC",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "CPRT",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "JBL",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "LRN",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "FLEX",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "UHS",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "DRS",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "MPTI",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "HWM",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "IRM",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "GPRE",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "IPGP",
+        "status": "HELD",
+        "reason": "GEMINI_NETWORK_UNVERIFIED",
+        "attempted_roles": [
+          "primary",
+          "primary"
+        ]
+      },
+      {
+        "symbol": "PRLB",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "ACAD",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "CAL",
+        "status": "HELD",
+        "reason": "EARNINGS_DATE_NOT_IN_QUOTE",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "input_tokens": 146318
+        }
+      },
+      {
+        "symbol": "CDNS",
+        "status": "HELD",
+        "reason": "QUOTE_NOT_IN_VERIFIED_DOCUMENT",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "input_tokens": 137283
+        }
+      },
+      {
+        "symbol": "COLL",
+        "status": "HELD",
+        "reason": "QUOTE_NOT_IN_VERIFIED_DOCUMENT",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "input_tokens": 186055
+        }
+      },
+      {
+        "symbol": "CPS",
+        "status": "HELD",
+        "reason": "GEMINI_HTTP_503",
+        "attempted_roles": [
+          "primary"
+        ],
+        "provider_diagnostics": {
+          "retry_after_seconds": 30
+        }
+      },
+      {
+        "symbol": "CW",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "GDDY",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "GTES",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "HXL",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KMT",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LINC",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PLOW",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TKR",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "XPER",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      }
+    ],
+    "may_register": false,
+    "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
+  }
 }

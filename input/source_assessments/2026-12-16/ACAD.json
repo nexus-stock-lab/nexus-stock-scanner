@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "a3f043815433ccba4f1b568f5886d42606bfe2206b0e34529b6dc83ea27e8974",
-  "reviewed_at": null,
-  "generated_at": "2026-12-16T21:07:07.785226+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-17T04:29:32.659431+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00",
+  "automated_evidence_sha256": "e0533699b00f9da736984f22fdcd0a8c4221312ae95fd645d4f3f4d463b02e33",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "In its latest financial results release for Q3 2026 on November 4, 2026, Acadia revised its full-year 2026 total revenue guidance to $1.265 to $1.295 billion from the previous range of $1.24 to $1.30 billion, raising the lower bound and midpoint of total revenue guidance while narrowing the range.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+      "evidence_sha256": "2ab83ad3ebbc08c082541dac7fd99ad77b0c05c43316f77c0f52b6383a038659",
+      "excerpt": "Total revenues revised to a range of $1.265 to $1.295 billion, compared with a previous range of $1.24 to $1.30 billion.",
+      "published_at": "2026-11-04T21:13:54.000Z",
+      "checked_at": "2026-12-17T04:29:32.659431+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "The supplied documents do not contain market price data or verified explanations of a stock price decline."
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "The latest Q3 2026 disclosures show continued business operations with profitable operations (net income of $53.5 million for Q3 2026 and $88.7 million for nine months ended September 30, 2026), strong liquidity ($976.4 million in cash, cash equivalents, and investment securities as of September 30, 2026), and raised/narrowed revenue guidance with no disclosures of going concern, bankruptcy, or major accounting issues.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-ex99_1.htm",
+      "evidence_sha256": "2ab83ad3ebbc08c082541dac7fd99ad77b0c05c43316f77c0f52b6383a038659",
+      "excerpt": "For the third quarter of 2026, Acadia reported net income of $54 million, or $0.31 per diluted share, as compared to net income of $72 million, or $0.42 per diluted share, for the same period of 2025.",
+      "published_at": "2026-11-04T21:13:54.000Z",
+      "checked_at": "2026-12-17T04:29:32.659431+09:00"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "No future earnings date is announced in the provided documents. The date 2026-11-04 represents the latest actual earnings release date for Q3 2026, which took place within 60 calendar days of the decision time of 2026-12-17 JST.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447276/acad-20261104.htm",
+      "evidence_sha256": "3608663c86e19abc1f1b96207e7bff96cdb7a0f701ea19fb2b303d55196693fc",
+      "excerpt": "On November 4, 2026, Acadia Pharmaceuticals Inc. issued a press release announcing its financial results for the nine months ended September 30, 2026.",
+      "published_at": "2026-11-04T21:13:54.000Z",
+      "checked_at": "2026-12-17T04:29:32.659431+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
   }
 }
