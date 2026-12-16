@@ -124,7 +124,7 @@ def trade_plan(row):
             'plan_status': 'R:R暫定合格（要チャート確認）' if rr >= 1.5 else 'R:R不足'}
 
 
-def main():
+def main(*, inspect=True):
     df = pd.read_csv(OUT / 'candidates.csv')
     if 'signal' in df:
         df['signal'] = df['signal'].map(normalized_signal)
@@ -144,7 +144,7 @@ def main():
     df['fundamentals_status'] = '未確認'
     # Avoid thousands of slow/rate-limited requests; investigate only top triage candidates.
     eligible_indices = df.index[df['secondary_status'] == '二次調査候補'][:MAX_FUNDAMENTALS]
-    for i in eligible_indices:
+    for i in (eligible_indices if inspect else []):
         details = inspect_fundamentals(df.at[i, 'symbol'])
         for key, value in details.items():
             df.at[i, key] = value

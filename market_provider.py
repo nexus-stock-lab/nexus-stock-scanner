@@ -17,8 +17,13 @@ NY = ZoneInfo('America/New_York')
 def get_json(path, params, key, secret):
     allowed = path == '/v1/corporate-actions' or (path.startswith('/v2/stocks/') and
               path.endswith('/trades') and SYMBOL.fullmatch(path[len('/v2/stocks/'):-len('/trades')]))
+    if path == '/v2/stocks/bars':
+        symbols = params.get('symbols', '').split(',')
+        allowed = (params.get('timeframe') == '1Day' and params.get('feed') == 'sip'
+                   and params.get('adjustment') == 'all' and len(symbols) <= 36
+                   and all(SYMBOL.fullmatch(s) for s in symbols))
     if not allowed:
-        raise ValueError('only historical trades and corporate-action data GETs allowed')
+        raise ValueError('unsupported historical data GET')
     if not key or not secret:
         raise ValueError('Alpaca data credentials missing')
     class NoRedirect(HTTPRedirectHandler):
