@@ -44,6 +44,21 @@ def freeze_research(now, root=Path('input'), out=Path('output'), collect_officia
     path = root/'research'/f'{date}.json'
     if path.exists():
         return json.loads(path.read_text())
+    if collect_official and out == Path('output') and (out/'all_scored.csv').exists() and (out/'universe.csv').exists():
+        from daily_fallback import configured
+        if configured():
+            import pandas as pd
+            import scanner, review
+            stocks = pd.read_csv(out/'universe.csv', keep_default_na=False)
+            scored = pd.read_csv(out/'all_scored.csv', keep_default_na=False).to_dict('records')
+            current, restored = scanner.restore_histories(stocks, scored, at, now)
+            if not current and not scored:
+                raise ValueError('no completed prior-session prices; research not frozen')
+            if restored:
+                data = pd.DataFrame(current)
+                data[(data.signal != 'none') & data.liquidity_flag & data.price_flag].sort_values(
+                    'priority', ascending=False).to_csv(out/'candidates.csv', index=False)
+                review.main(inspect=False)
     with (out/'secondary_review.csv').open(encoding='utf-8-sig', newline='') as src:
         rows = list(csv.DictReader(src))
     seen = set()

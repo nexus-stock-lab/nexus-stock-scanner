@@ -39,9 +39,12 @@ def refresh_missing(row, md, at, now):
     symbol = row['symbol']
     ticker = symbol.replace('.', '-')
     errors = []
-    for host in ('yfinance', 'query2.finance.yahoo.com'):
+    from daily_fallback import histories, SOURCE
+    for host in (SOURCE, 'yfinance', 'query2.finance.yahoo.com'):
         try:
-            if host == 'yfinance':
+            if host == SOURCE:
+                frame = next(frame for _, frame in histories([symbol], at, now))
+            elif host == 'yfinance':
                 frame = yf.download([ticker], period='1y', interval='1d', auto_adjust=True,
                                     threads=False, progress=False, timeout=6)
                 if isinstance(frame.columns, pd.MultiIndex):

@@ -89,7 +89,7 @@ def completed_daily_prices(prices, now):
     return prices.loc[[day.date()<ny_today or (include_today and day.date()==ny_today) for day in dates]]
 
 
-def evaluate(stock, prices):
+def evaluate(stock, prices, source="Yahoo Finance via yfinance; auto_adjust=True"):
     # Partial daily candles never become research or an entry price.
     prices = completed_daily_prices(prices, datetime.now(timezone.utc))
     prices = prices.dropna(subset=["Close", "Low", "High", "Volume"])
@@ -98,7 +98,7 @@ def evaluate(stock, prices):
     # Preserve the exact prior-session prices used for the approved 20/60 rule.
     evidence = OUT / "daily_bars"
     evidence.mkdir(exist_ok=True)
-    envelope = {"symbol": stock.symbol, "source": "Yahoo Finance via yfinance; auto_adjust=True",
+    envelope = {"symbol": stock.symbol, "source": source,
                 "retrieved_at": datetime.now(timezone.utc).isoformat(),
                 "bars": [{"date": str(day.date()), "low": float(row["Low"]),
                           "high": float(row["High"]), "close": float(row["Close"])}
@@ -170,12 +170,39 @@ def fetch_prices(tickers):
     raise ValueError("download_failed:" + error)
 
 
+def restore_histories(stocks, scored, at, now):
+    """Re-screen stale or missing symbols before reducing the universe."""
+    from daily_fallback import histories, prior_dates, SOURCE
+    last = str(prior_dates(at.astimezone(ZoneInfo("America/New_York")).date())[-1])
+    current = {r['symbol']: r for r in scored if r['price_date'] == last}
+    missing = {x.symbol: x for x in stocks.itertuples(index=False) if x.symbol not in current}
+    restored = 0
+    for symbol, frame in histories(missing, at, now):
+        try:
+            current[symbol] = evaluate(missing[symbol], frame, SOURCE)
+            restored += 1
+        except ValueError:
+            continue
+    logging.info("Daily restore: needed=%d restored=%d current=%d", len(missing), restored, len(current))
+    return list(current.values()), restored
+
+
 def main():
     started = datetime.now(timezone.utc)
     stocks, counts = universe()
     scored, failed = [], []
+    from daily_fallback import configured, prior_dates
+    from entry_schedule import next_slot, NY
+    at = next_slot(started)
+    # A cycle recovery already has the read-only data credentials. Detect a
+    # stale provider on the first block instead of repeating thousands of calls.
+    recovered_symbols = set()
     for index in range(0, len(stocks), BATCH):
         block = stocks.iloc[index:index + BATCH]
+        if recovered_symbols:
+            block = block[~block.symbol.isin(recovered_symbols)]
+            if block.empty:
+                continue
         try:
             batch = fetch_prices(block["yf_symbol"].tolist())
         except Exception as exc:
@@ -197,6 +224,14 @@ def main():
                 failed.append({"symbol": stock.symbol, "reason": str(exc)[:120]})
         logging.info("Attempted %d/%d usable=%d unavailable=%d",
                      min(index + BATCH, len(stocks)), len(stocks), len(scored), len(failed))
+        if index == 0 and configured():
+            last = str(prior_dates(at.astimezone(NY).date())[-1])
+            if not any(r["price_date"] == last for r in scored):
+                recovered, count = restore_histories(stocks, scored, at, started)
+                if count:
+                    recovered_symbols = {r['symbol'] for r in recovered}
+                    scored = recovered + [r for r in scored if r['symbol'] not in recovered_symbols]
+                    failed = [r for r in failed if r['symbol'] not in recovered_symbols]
         time.sleep(SLEEP)
 
     data = pd.DataFrame(scored, columns=COLUMNS)
@@ -222,7 +257,7 @@ def main():
     }
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if not scored:
+    if not scored and not (os.getenv("PHASE") == "prepare" and len(stocks)):
         raise RuntimeError("No usable price series")
 
 
