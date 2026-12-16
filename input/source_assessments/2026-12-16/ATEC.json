@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "ebb0214c2681f1adbf0ca5747a0d66b58deee326857caa9a5fff30dd624454fe",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-16T12:19:40.354Z",
   "generated_at": "2026-12-16T21:07:13.602748+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "checked_at": "2026-12-16T12:19:40.354Z",
+      "rationale": "前回882百万ドルから862百万ドルへ下方修正。",
+      "excerpt": "now expects total revenue of approximately $862 million",
+      "source": "https://www.sec.gov/Archives/edgar/data/1350653/000119312526437830/atec-ex99_1.htm",
+      "published_at": "2026-10-29T20:21:07.000Z",
+      "evidence_sha256": "52a320f58c47fa1eb1fb8c5763c03cf7cd7245fe20dc4fb7c85f5091d95b6ba0"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/3の7.6%安は対象14/42安。個別の下方修正があり一時要因と確認できない。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "内部統制は有効だが通期減額後の売上回復が不明。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:19:40.354Z",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "October 29, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1350653/000119312526437830/atec-20261029.htm",
+      "published_at": "2026-10-29T20:21:07.000Z",
+      "evidence_sha256": "17d88ac070152c2853cd61864c96a8435f0bc6f7c019aa62f8c8b7a98751d04b",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00"
 }

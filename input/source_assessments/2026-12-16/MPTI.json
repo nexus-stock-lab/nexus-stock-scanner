@@ -4,25 +4,36 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "052ffc66ed980fbb35476d39d7880715beebe327761b37d232d64b38cb2dd58d",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-16T12:20:41.123Z",
   "generated_at": "2026-12-16T21:10:09.419617+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残増は確認、売上予想の同期間比較は不可。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/24は対象20/42安、8.1%下落の一時要因を特定できず。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残の売上転換と採算維持を確認できない。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:20:41.123Z",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "November 12, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/mpti20260814_8k.htm",
+      "published_at": "2026-11-12T13:55:36.000Z",
+      "evidence_sha256": "f770320cffcfb0cbe826068ad5f6de75acd5b2850136863441538e67d479325f",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-12"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00"
 }

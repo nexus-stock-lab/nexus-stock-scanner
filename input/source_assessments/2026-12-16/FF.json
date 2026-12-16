@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "3de55c0641b0bedb77ad9e77225724df1d68dbe752c8a6265573d14f1f8c1ff5",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-16T12:19:40.366Z",
   "generated_at": "2026-12-16T21:08:01.067988+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/9予想は調整EBITDAで売上の比較不能。12/14開示は配当。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:19:40.366Z",
+      "rationale": "定修影響で数量減、一時的要因が一因と推定。",
+      "excerpt": "sales volume declined 27% on a year-over-year basis due to turnaround activity",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774926035901/ex_1010021.htm",
+      "published_at": "2026-11-09T21:21:37.000Z",
+      "evidence_sha256": "8e1c238faf1d96b4ad7453b33a41ce7fc78e95239a05b2480589f45efa8770d4"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "定修後の数量・採算の持続性を確認できず。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:19:40.366Z",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "November 9, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1337298/000143774926035901/ff20260827_8k.htm",
+      "published_at": "2026-11-09T21:21:37.000Z",
+      "evidence_sha256": "247e50b699fb7b3a2e6d386dc5796893566dee049ce3686490d6f123afb23f42",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00"
 }

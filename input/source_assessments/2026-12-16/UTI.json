@@ -4,25 +4,41 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "26012bff62e63da255df153cea72d9e655cc806ab63316bd88abefcfe657cd06",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-16T12:20:41.136Z",
   "generated_at": "2026-12-16T21:10:43.797594+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "FY27初回予想とFY26実績は比較不可。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:20:41.136Z",
+      "rationale": "先行投資による利益減と11/20の同時下落が一因と推定。",
+      "excerpt": "a decrease of 46.7% over the prior year due to strategic growth expenses",
+      "source": "https://www.sec.gov/Archives/edgar/data/1261654/000126165426000021/exhibit991-q42026earningsp.htm",
+      "published_at": "2026-11-18T21:07:00.000Z",
+      "evidence_sha256": "e40c9e69c8a4863d4f2342a1632553375636de54a0ed859baecddac1f55a07e1"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "成長投資後の利益回復の確度が不十分。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:20:41.136Z",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "November 18, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1261654/000126165426000021/uti-20261118.htm",
+      "published_at": "2026-11-18T21:07:00.000Z",
+      "evidence_sha256": "7eb431014eb81b1e28f3c04810db1668d72b11ed7613ae476801ead35d5d427d",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-18"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00"
 }

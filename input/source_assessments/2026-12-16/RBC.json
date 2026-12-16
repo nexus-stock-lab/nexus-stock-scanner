@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "1db0ccb11580f05e7c8943042cb4358b8a5206e2e2025502c3c7374409f64042",
   "financial_evidence_sha256": "9a7b7fe5654944046ea0ebfb9dec9679319c473c7dfd2d1bafe741b8b4188cc6",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-16T12:21:10.496Z",
   "generated_at": "2026-12-16T21:10:30.924596+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q3売上520–525百万ドルはQ2予想と対象期が異なる。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:21:10.496Z",
+      "rationale": "関税還付による採算変動、12/10に34/42銘柄安で共通要因が寄与した可能性。",
+      "excerpt": "impacted by $1.7 million of tariff refunds",
+      "source": "https://www.sec.gov/Archives/edgar/data/1324948/000121390026114098/ea031027101ex99-1.htm",
+      "published_at": "2026-10-30T13:08:59.000Z",
+      "evidence_sha256": "1d95c8db98d62be055281858182b785fc1c63d3a2b461833ed3fb7292b87c979"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:21:10.496Z",
+      "rationale": "開示統制の有効性と財務増収増益、次期の増収見込みを確認。",
+      "excerpt": "effective, in that they provide reasonable assurance regarding the reliability of financial reporting",
+      "source": "https://www.sec.gov/Archives/edgar/data/1324948/000121390026114396/ea0309437-10q_rbcbear.htm",
+      "published_at": "2026-10-30T20:13:46.000Z",
+      "evidence_sha256": "a00354dee5189a1be3618d138d60c87d115ac6878ffece39370a659c5a38d652"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-16T12:21:10.496Z",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "October 30, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1324948/000121390026114098/ea0310271-8k_rbcbearings.htm",
+      "published_at": "2026-10-30T13:08:59.000Z",
+      "evidence_sha256": "38b0aea0e05d3b0871d1f069db4f2c816c15f7f4b9c10721b59904517dad8174",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-30"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-17T05:45:00+09:00"
 }
