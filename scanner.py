@@ -44,7 +44,7 @@ def universe():
     for market, url in SOURCES.items():
         response = requests.get(url, timeout=45, headers={"User-Agent": "Mozilla/5.0"})
         response.raise_for_status()
-        df = pd.read_csv(io.StringIO(response.text), sep="|", dtype=str)
+        df = pd.read_csv(io.StringIO(response.text), sep="|", dtype=str, keep_default_na=False)
         df = df[~df.iloc[:, 0].str.contains("File Creation Time", na=False)]
         counts[market + "_raw"] = len(df)
         df = df[(df["Test Issue"] == "N") & (df["ETF"] == "N")]
@@ -57,6 +57,7 @@ def universe():
             df["exchange"] = df["Exchange"].map({"N": "NYSE", "A": "NYSE American"})
         frames.append(df[["symbol", "name", "exchange"]])
     df = pd.concat(frames, ignore_index=True).drop_duplicates("symbol")
+    df = df[df["symbol"].str.strip().ne("")].copy()
     excluded = df["name"].fillna("").map(lambda name: bool(NON_COMMON.search(name)))
     counts["excluded_by_name"] = int(excluded.sum())
     df = df[~excluded].copy()

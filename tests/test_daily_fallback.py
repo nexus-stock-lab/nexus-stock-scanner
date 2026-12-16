@@ -23,7 +23,7 @@ class DailyFallback(unittest.TestCase):
         self.rows[-1].update(c=10.3, v=650000)
 
     def test_refresh_before_selection_and_preserve_fresh(self):
-        stocks = pd.DataFrame([dict(symbol=s, name='Sample', exchange='NASDAQ') for s in ['AAA','BBB','CCC']])
+        stocks = pd.DataFrame([dict(symbol=s, name='Sample', exchange='NASDAQ') for s in ['AAA','BBB','CCC',float('nan'),None]])
         fresh = dict(symbol='AAA',price_date='2026-12-15')
         stale = dict(symbol='BBB',price_date='2026-12-14')
         pages = [dict(bars={'BBB':self.rows[:-1]},next_page_token='next'),
@@ -38,6 +38,16 @@ class DailyFallback(unittest.TestCase):
             md=json.loads(next(Path(folder).glob('daily_bars/*.json')).read_text())
             self.assertEqual(md['source'],SOURCE)
             self.assertEqual(technical_levels(md['bars'],self.at)['price_date'],'2026-12-15')
+
+    def test_literal_na_ticker_is_not_a_float(self):
+        from unittest.mock import Mock
+        header = "Symbol|Security Name|Test Issue|ETF\n"
+        other = "ACT Symbol|Security Name|Test Issue|ETF|Exchange\n"
+        with TemporaryDirectory() as folder, patch.object(scanner,'OUT',Path(folder)), patch(
+                'scanner.requests.get', side_effect=[Mock(text=header+'NA|Example|N|N\n'),
+                                                     Mock(text=other+'XYZ|Other|N|N|N\n')]):
+            frame, _ = scanner.universe()
+            self.assertEqual(list(frame.symbol), ['NA','XYZ'])
 
     def test_no_partial_or_mixed_history(self):
         for rows in [self.rows[:-1],self.rows[:-2]+self.rows[-1:],self.rows+self.rows[-1:],

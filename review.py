@@ -125,7 +125,7 @@ def trade_plan(row):
 
 
 def main(*, inspect=True):
-    df = pd.read_csv(OUT / 'candidates.csv')
+    df = pd.read_csv(OUT / 'candidates.csv', keep_default_na=False)
     if 'signal' in df:
         df['signal'] = df['signal'].map(normalized_signal)
     if df.empty:
