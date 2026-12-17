@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "7e63ce4ed09ddddbfcb6e6dcc8911ad24dcfd2a2353b7ace4a5c87bf6836b179",
   "decision_time_jst": "2026-12-17T23:45:00+09:00",
-  "observed_at": "2026-12-18T00:04:57.057524+09:00",
+  "observed_at": "2026-12-18T00:44:53.894054+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -3497,125 +3497,105 @@
   ],
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-17T17:43:24.288728+09:00",
+    "observed_at": "2026-12-18T00:40:22.921747+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
+        "symbol": "UHS",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
+      },
+      {
+        "symbol": "RBC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
         "symbol": "DRS",
         "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "CPRT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
       },
       {
         "symbol": "MLM",
         "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
-        "symbol": "LRN",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "UHS",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 59
-        }
-      },
-      {
-        "symbol": "RBC",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CPRT",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
         "symbol": "CTRI",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "TRMB",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BSX",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CLS",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FICO",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AORT",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FWRG",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "AUPH",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TPB",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "EYE",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HRMY",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NTCT",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "LRN",
+        "status": "EXPLICIT_REVIEW_PRESERVED"
       },
       {
         "symbol": "ORCL",
@@ -3624,13 +3604,55 @@
       {
         "symbol": "CAL",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XPER",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KMT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "IPGP",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PRLB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ACAD",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CDNS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "COLL",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CW",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
@@ -3638,79 +3660,37 @@
         "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
-        "symbol": "PHAT",
-        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
-      },
-      {
-        "symbol": "KMT",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "IPGP",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PRLB",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ACAD",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CDNS",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "COLL",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CW",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
-        "attempted_roles": []
-      },
-      {
         "symbol": "GDDY",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GTES",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HXL",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LINC",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "PHAT",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "TKR",
         "status": "HELD",
-        "reason": "GEMINI_HTTP_429",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       }
     ],
