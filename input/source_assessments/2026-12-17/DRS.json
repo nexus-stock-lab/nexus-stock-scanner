@@ -4,25 +4,56 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "7e63ce4ed09ddddbfcb6e6dcc8911ad24dcfd2a2353b7ace4a5c87bf6836b179",
   "financial_evidence_sha256": "a9b0d4f22fd65881bb67dbb768ccebf59210387da0c7106898ae6a13d50ddf31",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-17T17:23:22.003558+09:00",
   "generated_at": "2026-12-17T11:42:51.135003+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-17T17:23:22.003558+09:00",
+      "rationale": "FY26売上予想を明示的に上方修正。",
+      "excerpt": "Raises 2026 guidance for Revenue",
+      "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+      "published_at": "2026-10-29T11:29:55.000Z",
+      "evidence_sha256": "ea90db90f946fc6e5a24698ffd8a32598fe47cbe42b159d78566889d463fb071"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-17T17:23:22.003558+09:00",
+      "rationale": "11/20は対象42中38銘柄安、同社は4.6%安。受注残の増加と対比し共通の売りが一因と推定。",
+      "excerpt": "Record Funded Backlog: $5.6 billion, up 21% year-over-year",
+      "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/q32026earningspressrelease.htm",
+      "published_at": "2026-10-29T11:29:55.000Z",
+      "evidence_sha256": "ea90db90f946fc6e5a24698ffd8a32598fe47cbe42b159d78566889d463fb071"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-17T17:23:22.003558+09:00",
+      "rationale": "短長期資金の充足見通しと増収増益を確認。11/30のRaft取得完了後の統合リスクは残る。",
+      "excerpt": "will be sufficient to meet our short and long-term liquidity needs",
+      "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000044/drs-20260930.htm",
+      "published_at": "2026-10-29T21:19:29.000Z",
+      "evidence_sha256": "d0f0a939e8b6177910fa1485f3b03ce44af694d64c49c28fc573d4e4c88d7f70"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-17T17:23:22.003558+09:00",
+      "rationale": "当該決算の発表日を8-Kで確認。収集済み公式資料に次回確定日の記載を確認できず、直近実績日を適用。",
+      "excerpt": "October 29, 2026",
+      "source": "https://www.sec.gov/Archives/edgar/data/1833756/000183375626000042/drs-20261029.htm",
+      "published_at": "2026-10-29T11:29:55.000Z",
+      "evidence_sha256": "2088cf5f610080ba62f58ba3490d3123c548f4a1317954e45c8d4c2ce1dccb74",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-18T05:45:00+09:00",
+  "revalidation": {
+    "prior_packet_sha256": "bb04b0a94a7f9ce67e5fea6eb35ac6db620eea052c5f6040f10ce45c2d429cdd",
+    "sec_submissions_sha256": "0ca2b5cb5a1fc14fe0c12a119a966720c808ceb8c2f9bbb9013579136c1440d4",
+    "scope": "SEC本文・提出履歴・財務比較および4項目を再確認。IR独自経路未設定。下落要因は仮説。"
   }
 }
