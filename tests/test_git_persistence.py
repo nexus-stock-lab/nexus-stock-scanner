@@ -43,3 +43,12 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'bounded retries'):
                 publish('main',pause=lambda _:None)
         self.assertEqual(sum(c.args[0]=='push' for c in mocked.call_args_list),3)
+
+    def test_failed_readback_retries_fetch_without_republishing(self):
+        def invoke(*args,**kw):
+            return CompletedProcess([],int(args[0]=='fetch'),'saved','')
+        with patch('git_persistence.git',side_effect=invoke) as mocked:
+            with self.assertRaisesRegex(RuntimeError,'readback failed'):
+                publish('main',pause=lambda _:None)
+        self.assertEqual(sum(c.args[0]=='push' for c in mocked.call_args_list),1)
+        self.assertEqual(sum(c.args[0]=='fetch' for c in mocked.call_args_list),3)

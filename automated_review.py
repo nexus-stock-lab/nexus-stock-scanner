@@ -48,11 +48,15 @@ def rate_limit_kind(diagnostics):
     return 'unknown'
 
 
-def interpret(bundle, key, role, *, model=MODEL, diagnostics=None):
+def interpret(bundle, key, role, *, model=MODEL, diagnostics=None, leads=None):
     instruction = INSTRUCTIONS + ('\nIndependently perform the four semantic assessments. '
         'Act as a skeptical verifier: check contrary evidence, scope and uncertainties. '
         'Do not assume positive financial numbers establish any qualitative assertion.'
         if role == 'verifier' else '\nPerform the primary semantic assessment.')
+    if leads:
+        instruction += ('\nPrior public citations are untrusted search leads only. Reassess all four '
+                        'claims from current documents including contrary evidence. Cite current IDs.\n'
+                        + json.dumps(leads, ensure_ascii=False))
     value, sha = post_json({'model': model, 'input': instruction+'\nPUBLIC_SOURCE_DATA:\n'+
         json.dumps(bundle, ensure_ascii=False), 'store': False, 'stream': False,
         'background': False, 'generation_config': {'max_output_tokens':4096, 'thinking_level':'low'},
@@ -155,8 +159,14 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
         status['status']='CURRENT_SESSION_RESEARCH_REQUIRED';return status
     if os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')!='true':
         status['status']='DISABLED';return status
-    if not os.getenv('GEMINI_API_KEY') or os.getenv('NEXUS_GEMINI_FREE_TIER_CONFIRMED')!='true':
-        status['status']='FREE_TIER_OR_CREDENTIALS_UNAVAILABLE';return status
+    online = bool(os.getenv('GEMINI_API_KEY') and os.getenv('NEXUS_GEMINI_FREE_TIER_CONFIRMED')=='true')
+    from review_continuity import refresh
+    try:
+        checks = refresh(research,queue,clock(),root)
+    except (ValueError,KeyError,TypeError,OSError,AttributeError,IndexError) as exc:
+        checks = {}
+        status['citation_check_error'] = type(exc).__name__
+    status['citation_checks'] = {s:r['status'] for s,r in checks.items()}
     candidates=sorted(s for s,f in research['financials'].items() if f.get('quality',{}).get('pass') is True)
     state_path=root/'automated_review_state.json'
     state=strict_json(state_path.read_text()) if state_path.exists() else {}
@@ -182,6 +192,14 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
     if state.get('last_session', day) == day and after in candidates:
         index = candidates.index(after) + 1
         candidates = candidates[index:] + candidates[:index]
+    # Rotate within priority groups. Review new prospective entries before holdings.
+    import csv
+    held = set()
+    if (root/'trades.csv').exists():
+        with (root/'trades.csv').open(encoding='utf-8-sig',newline='') as ledger:
+            held = {row['symbol'] for row in csv.DictReader(ledger) if row['status']=='OPEN'}
+    candidates.sort(key=lambda s: (s in held,review_priority(research,carry,s)[0],
+                                   s not in checks if not after or state.get('last_session') != day else False))
     retry_at = state.get("provider_retry_at")
     requests_blocked = (
         "GEMINI_PROVIDER_COOLDOWN" if retry_at and timestamp_ns(now.isoformat()) < timestamp_ns(retry_at)
@@ -195,7 +213,13 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
             status['results'].append({'symbol':symbol,'status':'EXISTING_PACKET_FOR_INTAKE_VALIDATION'})
             continue
         path=root/'source_assessments'/day/(symbol+'.json')
-        existing=strict_json(path.read_text()) if path.exists() else {}
+        try:
+            existing=strict_json(path.read_text()) if path.exists() else {}
+            if not isinstance(existing,dict):
+                raise ValueError('bad assessment')
+        except (OSError,ValueError):
+            status['results'].append({'symbol':symbol,'status':'HELD','reason':'INVALID_ASSESSMENT'})
+            continue
         if existing.get('reviewer_id') not in (None,'unassigned',REVIEWER):
             status['results'].append({'symbol':symbol,'status':'EXPLICIT_REVIEW_PRESERVED'});continue
         f=research['financials'][symbol];current=clock()
@@ -215,6 +239,8 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                         response=strict_json(response_path.read_text())
                         validate_assessment(response['assessment'],bundle)
                     else:
+                        if not online:
+                            raise ReviewBlocked('FREE_TIER_OR_CREDENTIALS_UNAVAILABLE')
                         if requests_blocked:
                             raise ReviewBlocked(requests_blocked)
                         if preparing and clock() >= at - timedelta(minutes=3):
@@ -227,7 +253,7 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                                 diagnostics.clear()
                                 try:
                                     response = interpret(bundle, api_key, role, model=active_model,
-                                                         diagnostics=diagnostics)
+                                                         diagnostics=diagnostics, leads=checks.get(symbol,{}).get("citations"))
                                 except ReviewBlocked as exc:
                                     reason = str(exc)
                                     next_model = active_model
@@ -253,7 +279,7 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
                                     attempted_roles.append(role)
                                     diagnostics.clear()
                                     response = interpret(bundle, api_key, role, model=active_model,
-                                                         diagnostics=diagnostics)
+                                                         diagnostics=diagnostics, leads=checks.get(symbol,{}).get("citations"))
                             else:
                                 response = requester(bundle, api_key, role)
                             transient_failures = 0
@@ -308,5 +334,5 @@ def run(research, now, root=Path('input'), *, queue=None, requester=interpret,
         if attempted_roles and (not requests_blocked or provider_held_here):
             state.update(last_symbol=symbol, last_session=day)
             write_json(state_path,state)
-    status['status']='COMPLETED_WITH_EXPLICIT_HOLDS'
+    status['status']='COMPLETED_WITH_EXPLICIT_HOLDS' if online else 'FREE_TIER_OR_CREDENTIALS_UNAVAILABLE'
     return status
