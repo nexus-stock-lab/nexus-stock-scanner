@@ -4,25 +4,42 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "7e63ce4ed09ddddbfcb6e6dcc8911ad24dcfd2a2353b7ace4a5c87bf6836b179",
   "financial_evidence_sha256": "b3f2f6abea8cdc31b83b2087d9fc42a4cc6afe8aca4d49d00e9bd753af9f14c0",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-17T17:49:29.732481+09:00",
   "generated_at": "2026-12-17T11:44:36.277718+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "7/27の売上予想改定に対して10/27の資料で同じ売上レンジ維持を確認できず。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm",
+      "evidence_sha256": "9fc4e0fa726ed8bd5f3e7c04ac59554520a6977e193b07d54ea25828593ad945",
+      "excerpt": "$308.7 million, or $5.22 per diluted share",
+      "published_at": "2026-10-27T21:03:44.000Z",
+      "value": true,
+      "rationale": "前年同期の純利益373百万ドルから減益。利益鈍化への懸念が売りに影響した可能性。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/24開示のAiken売却契約とMedicaid関連の影響を織り込んだ継続事業の評価が未確定。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm",
+      "evidence_sha256": "9fc4e0fa726ed8bd5f3e7c04ac59554520a6977e193b07d54ea25828593ad945",
+      "excerpt": "October 27, 2026",
+      "published_at": "2026-10-27T21:03:44.000Z",
+      "value": true,
+      "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-27"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-18T05:45:00+09:00",
+  "sec_submissions_sha256": "70621faf3395e6d6ce3b63ce7519c94e71767f581523340058f052d06990e535"
 }

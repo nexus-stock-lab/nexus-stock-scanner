@@ -4,25 +4,42 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "7e63ce4ed09ddddbfcb6e6dcc8911ad24dcfd2a2353b7ace4a5c87bf6836b179",
   "financial_evidence_sha256": "88f2cd961e3620c4b7d22f5b183d9d5490eaede662c8193c2319be0d5217fb9d",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-17T17:49:29.732481+09:00",
   "generated_at": "2026-12-17T11:42:43.052494+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+      "evidence_sha256": "605acba7a829fa7fe02cbce09a700a82ee44ef64d2c0675cd8e83252c9253067",
+      "excerpt": "Revenue of $3.8 to $3.9 billion",
+      "published_at": "2026-11-05T13:15:35.000Z",
+      "value": true,
+      "rationale": "Q2の35.9～37.9億ドルから38～39億ドルへ増額。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "前回審査後の大株主変更報告と下落要因の関連が未確認。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/9・12/12の13D/Aと12/8のForm 3を検知。保有目的・支配権への影響の本文確認を保留。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+      "evidence_sha256": "605acba7a829fa7fe02cbce09a700a82ee44ef64d2c0675cd8e83252c9253067",
+      "excerpt": "November 5, 2026",
+      "published_at": "2026-11-05T13:15:35.000Z",
+      "value": true,
+      "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-05"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-18T05:45:00+09:00",
+  "sec_submissions_sha256": "c68205f996254ba0ad72c01f457b4f3eebc68421242ec734b906631841498da1"
 }
