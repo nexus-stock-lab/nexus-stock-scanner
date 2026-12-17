@@ -300,7 +300,8 @@ def inventory(research, now, root=Path('input'), promote=False):
 
 
 def run(research_path, now, root=Path('input'), promote=False, *, automated_review=None):
-    report = inventory(read(Path(research_path)), now, root, promote)
+    research = read(Path(research_path))
+    report = inventory(research, now, root, promote)
     day = datetime.fromisoformat(report['decision_time_jst']).astimezone(ZoneInfo('America/New_York')).date()
     path = Path(root)/'review_reports'/(str(day)+'.json')
     # Inventory is also refreshed by the planner. Preserve diagnostics from
@@ -314,6 +315,11 @@ def run(research_path, now, root=Path('input'), promote=False, *, automated_revi
             automated_review = previous.get('automated_review')
     if automated_review is not None:
         report['automated_review'] = automated_review
+    from codex_queue import publish
+    try:
+        publish(research,report,str(day),now,root)
+    except (KeyError,TypeError,ValueError,OSError,AttributeError) as exc:
+        report['codex_queue_error'] = type(exc).__name__
     write_verified(path, report)
     return report
 
@@ -454,7 +460,15 @@ def connected_run(research_path, now, root=Path('input'), out=Path('output'),
     direct_intake = (os.getenv('GITHUB_EVENT_NAME') == 'push'
                      and os.getenv('GITHUB_WORKFLOW') == 'NEXUS Official Source Review')
     queue = collect_assessments(research,now,root,clock=clock,reference_only=reference_only,intake_only=direct_intake,**collectors) if collect else None
-    if allow_automated and not reference_only and not direct_intake and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true':
+    use_provider = (allow_automated and not reference_only and not direct_intake
+                    and os.getenv('NEXUS_AUTOMATED_REVIEW_ENABLED')=='true')
+    if queue and not use_provider and not reference_only and research_day == target_day:
+        from review_continuity import refresh
+        try:
+            refresh(research,queue,clock() if clock else datetime.now(now.tzinfo),root)
+        except (ValueError,KeyError,TypeError,OSError,AttributeError,IndexError) as exc:
+            print('Citation refresh failed, proceeding with explicit intake:',type(exc).__name__)
+    if use_provider:
         from automated_review import run as automated_run
         if queue is None:
             saved_queue=Path(root)/'review_tasks'/(research_day+'.json')
