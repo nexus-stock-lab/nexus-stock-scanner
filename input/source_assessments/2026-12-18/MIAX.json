@@ -1,0 +1,44 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "MIAX",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
+  "financial_evidence_sha256": "1cf43201e78c8bcbe4051554480514e091f367e3327c394770a1cb9b3134c331",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-18T08:07:03.790055+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-19T05:45:00+09:00",
+  "automated_evidence_sha256": "318c6f3a2ea59165f86349e8a2606c6d6f2e022a1c051a24e11f183240b0794a",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The company provides full year 2026 expense and capex guidance updates, but no company guidance for revenue is disclosed in the provided documents."
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "The supplied documents contain no information, stock price data, or explanation regarding a decline in the company's stock price."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The documents disclose strong operating results with positive net income and revenues, cash and cash equivalents of $698.9 million against $1.5 million in debt as of September 30, 2026, dismissal with prejudice of the Nasdaq patent and trade secret litigation, and no disclosure of bankruptcy, going concern issues, or major accounting deficiencies.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1438472/000143847226000044/miax3q26earningsreleasef.htm",
+      "evidence_sha256": "aa19120d0dc06920ef721f989d6d9fb9be11c28cf655e8e87c847b4e1c36288e",
+      "excerpt": "As of September 30, 2026, MIAX had cash and cash equivalents of $698.9 million and total debt of $1.5 million.",
+      "published_at": "2026-10-29T20:15:36.000Z",
+      "checked_at": "2026-12-18T08:07:03.790055+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The next future earnings release date is unannounced in the provided filings. The latest actual earnings release date disclosed within 60 calendar days prior to the decision date of 2026-12-19 is 2026-10-29 (51 days prior), which reported Q3 2026 financial results.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1438472/000143847226000044/miax-20261029.htm",
+      "evidence_sha256": "7640967d3098c04269b771921b80a035fd08ab6cfe58f1fa4eff819850731c1d",
+      "excerpt": "On October 29, 2026 Miami International Holdings, Inc. (the “Company”) reported its financial results for the quarter ended September 30, 2026.",
+      "published_at": "2026-10-29T20:15:36.000Z",
+      "checked_at": "2026-12-18T08:07:03.790055+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
+    }
+  }
+}
