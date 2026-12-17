@@ -213,6 +213,10 @@ def recover(now, root=Path('input'), command=None):
         runs = json.loads(response.stdout)['workflow_runs']
         if name == 'source-review.yml' and any(r['status'] != 'completed' for r in runs):
             return 'REVIEW_ACTIVE'
+        # A completed assessment push only collected signed packets. It never
+        # attempted semantic requests, so it cannot consume the REVIEW retry.
+        if stage == 'REVIEW' and name == 'source-review.yml':
+            runs = [r for r in runs if r.get('event') != 'push' or r.get('conclusion') != 'success']
         if any(name == workflow and datetime.fromisoformat(r['created_at'].replace('Z','+00:00'))
                > now-timedelta(minutes=20) for r in runs):
             return 'RECENT_ATTEMPT'

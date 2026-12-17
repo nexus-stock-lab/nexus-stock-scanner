@@ -91,3 +91,20 @@ class ContinuityTests(unittest.TestCase):
         self.assertEqual(recover(self.now,self.root,command),'SCAN_ACTIVE')
         self.assertEqual(recover(AT-timedelta(minutes=15),self.root,command),'PROTECT_CHECKPOINT')
         self.assertEqual(sum(x[:2]==['gh','workflow'] for x in calls),1)
+
+    @patch.dict(os.environ,GITHUB_REPOSITORY='test/repo')
+    @patch('cycle_recovery.scan_busy',return_value=False)
+    @patch('review_continuity.pending_stage',return_value='REVIEW')
+    def test_direct_intake_does_not_suppress_semantic_retry(self,stage,busy):
+        run = dict(event='push',status='completed',conclusion='success',created_at=self.now.isoformat())
+        dispatched=[]
+        def command(args,**kw):
+            if args[:2]==['gh','workflow']:
+                dispatched.append(args)
+            return SimpleNamespace(stdout=json.dumps({'workflow_runs':[run]}))
+        self.assertEqual(recover(self.now,self.root,command),'REVIEW_DISPATCHED')
+        run['event']='workflow_dispatch'
+        self.assertEqual(recover(self.now,self.root,command),'RECENT_ATTEMPT')
+        run.update(event='push',status='in_progress')
+        self.assertEqual(recover(self.now,self.root,command),'REVIEW_ACTIVE')
+        self.assertEqual(len(dispatched),1)
