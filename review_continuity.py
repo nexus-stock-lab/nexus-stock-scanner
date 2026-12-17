@@ -90,39 +90,50 @@ def refresh(research, queue, now, root=Path('input')):
     prior = sorted(p for p in (root/'research').glob('????-??-??.json') if p.stem < day)
     if not prior:
         return {}
-    path = prior[-1]
-    old = read(path)
-    if old.get('snapshot_sha256') != digest({k:v for k,v in old.items() if k!='snapshot_sha256'}):
-        return {}
-    old_queue = read(root/'review_tasks'/path.name)
-    if old_queue.get('research_sha256') != old['snapshot_sha256']:
-        return {}
-    old_tasks = {i['symbol']:i for i in old_queue['results']}
-    at = datetime.fromisoformat(old['decision_time_jst'])
-    if session_date(at) != path.stem:
-        return {}
-    expiry = session_slots(at.astimezone(NY).date())[-1]
+    pending = {t['symbol']:t for t in queue['results']
+               if re.fullmatch(r'[A-Z][A-Z0-9.]{0,14}',t['symbol'])}
     rows = {}
-    for task in queue['results']:
-        s = task['symbol']
-        if not re.fullmatch(r'[A-Z][A-Z0-9.]{0,14}',s):
-            continue
-        source = root/'review_inbox'/path.stem/(s+'.json')
-        if not source.is_file():
+    for path in reversed(prior):
+        # The last packet for a given issuer may predate yesterday's universe.
+        # Never skip a changed or invalid newer approval to find a cleaner one.
+        inbox = root/'review_inbox'/path.stem
+        symbols = [s for s in pending if (inbox/(s+'.json')).is_file()]
+        if not symbols:
             continue
         try:
-            packet = read(source)
-            if not packet.get('approval_scope'):
-                continue
-            f = old['financials'][s]
-            load_confirmed_review(s,f,expiry,expiry,root,session_scope=True)
-            rows[s] = compare(f,research['financials'][s],old_tasks[s],task,packet,root,now)
+            old = read(path)
+            if old['snapshot_sha256'] != digest({k:v for k,v in old.items() if k!='snapshot_sha256'}):
+                raise ValueError('invalid historical snapshot')
+            old_queue = read(root/'review_tasks'/path.name)
+            if old_queue['research_sha256'] != old['snapshot_sha256']:
+                raise ValueError('invalid historical queue')
+            old_tasks = {i['symbol']:i for i in old_queue['results']}
+            at = datetime.fromisoformat(old['decision_time_jst'])
+            if session_date(at) != path.stem:
+                raise ValueError('wrong prior date')
+            expiry = session_slots(at.astimezone(NY).date())[-1]
         except (KeyError,TypeError,ValueError,OSError,AttributeError,IndexError):
-            rows[s] = {'status':'RECHECK_REQUIRED'}
-    if rows:
-        write_verified(root/'review_reports'/day/'citation_checks.json',
-                       {'research_sha256':research['snapshot_sha256'],'checked_at':now.isoformat(),
-                        'prior_session':path.stem,'results':rows,'may_register':False})
+            for symbol in symbols:
+                pending.pop(symbol)
+                rows[symbol] = {'status':'RECHECK_REQUIRED','prior_session':path.stem}
+            continue
+        for symbol in symbols:
+            task = pending.pop(symbol)
+            try:
+                packet = read(inbox/(symbol+'.json'))
+                if not packet.get('approval_scope'):
+                    continue
+                f = old['financials'][symbol]
+                load_confirmed_review(symbol,f,expiry,expiry,root,session_scope=True)
+                rows[symbol] = compare(f,research['financials'][symbol],old_tasks[symbol],task,packet,root,now)
+            except (KeyError,TypeError,ValueError,OSError,AttributeError,IndexError):
+                rows[symbol] = {'status':'RECHECK_REQUIRED'}
+            rows[symbol]['prior_session'] = path.stem
+        if not pending:
+            break
+    write_verified(root/'review_reports'/day/'citation_checks.json',
+                   {'research_sha256':research['snapshot_sha256'],'checked_at':now.isoformat(),
+                    'queue_sha256':digest(queue),'results':rows,'may_register':False})
     return rows
 
 
