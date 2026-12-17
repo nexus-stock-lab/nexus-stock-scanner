@@ -439,7 +439,11 @@ def connected_run(research_path, now, root=Path('input'), out=Path('output'),
         if queue is None:
             saved_queue=Path(root)/'review_tasks'/(research_day+'.json')
             queue=read(saved_queue) if saved_queue.exists() else None
-        automatic=automated_run(research,now,root,queue=queue,clock=clock,preparing=preparing)
+        try:
+            automatic=automated_run(research,now,root,queue=queue,clock=clock,preparing=preparing)
+        except (ValueError,KeyError,TypeError,OSError,TimeoutError) as exc:
+            # Always allow separately signed packets through normal validation.
+            automatic={'status':'PROVIDER_INTERRUPTED','reason':type(exc).__name__,'results':[]}
         write_verified(Path(out)/'automated_review_status.json',automatic)
     completed = clock() if clock else datetime.now(now.tzinfo)
     report = run(research_path,completed,root,promote,automated_review=automatic)

@@ -37,3 +37,21 @@ Research generated after a past checkpoint cannot create a past entry.
 Operational proof is `output/automated_review_status.json`, the source-review
 persistence readback, saved assessment/receipt files and subsequent cycle logs.
 Tests use fictional sources in temporary directories, not real approvals.
+
+## Review continuity
+
+Prior-session approvals stay scoped to their original financial proof and NY
+session. Before a new review, compare the previous verified packet with the
+current financial facts, SEC submissions and source text. Only current matching
+public excerpts may be supplied as search leads. A fresh four-item decision and
+current evidence binding remain mandatory. The citation report cannot authorize
+an entry. The SEC overlap comparison ignores only filings older than the oldest
+currently returned filing. New filings, revisions and gaps require fresh work.
+
+When Gemini is offline, validate existing responses and proofs tied to this
+snapshot and continue explicit intake. Never synthesize a missing interpretation.
+The recovery workflow checks main before dispatch, respects the existing free
+budget and protects the upcoming checkpoint. It routes missing collection or
+interrupted interpretation to source review and missing intake or prospective
+plans to the cycle. Publication verifies remote ancestry with bounded fetch
+retries. The supervisor cannot write the ledger or register trades.

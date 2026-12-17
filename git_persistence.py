@@ -22,7 +22,15 @@ def publish(branch, attempts=3, pause=time.sleep):
         git('pull', '--rebase', '--autostash', 'origin', branch)
         pushed = git('push', 'origin', 'HEAD:refs/heads/'+branch, check=False)
         if pushed.returncode == 0:
-            return git('rev-parse', 'HEAD').stdout.strip()
+            saved = git('rev-parse', 'HEAD').stdout.strip()
+            for attempt_read in range(attempts):
+                fetched = git('fetch','origin',branch,check=False)
+                if fetched.returncode == 0 and git('merge-base','--is-ancestor',saved,'FETCH_HEAD',check=False).returncode == 0:
+                    print('Remote commit verified:',saved)
+                    return saved
+                if attempt_read+1 < attempts:
+                    pause(attempt_read+1)
+            raise RuntimeError('GitHub readback failed after push')
         error = pushed.stdout+pushed.stderr
         if not any(marker in error for marker in ('[rejected]', 'non-fast-forward', 'fetch first')):
             raise RuntimeError('GitHub publication failed; not a fast-forward race')

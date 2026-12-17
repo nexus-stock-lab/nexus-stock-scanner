@@ -287,3 +287,11 @@ class AutomatedReviewTests(unittest.TestCase):
         self.tick = 0
         self.execute(unavailable)
         self.assertEqual(attempted, ['AAA', 'BBB', 'TEST', 'AAA'])
+
+    def test_saved_proof_recovers_without_credentials(self):
+        self.execute()
+        self.fixture.path.unlink()
+        os.environ.pop('GEMINI_API_KEY')
+        self.execute()
+        self.assertEqual(self.calls,['primary'])
+        self.assertEqual(inventory(self.fixture.research,self.clock(),self.root,promote=True)['saved_count'],1)

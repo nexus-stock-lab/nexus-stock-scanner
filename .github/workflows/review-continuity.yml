@@ -1,0 +1,38 @@
+name: NEXUS Review Recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['review_continuity.py', '.github/workflows/review-continuity.yml']
+  schedule:
+    - cron: '32 8-13 * * 1-5'
+  workflow_run:
+    workflows: [NEXUS Official Source Review, NEXUS Market Scan]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: nexus-review-recovery-main
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: >-
+      (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion != 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Inspect remote review and plan stages and retry missing work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python review_continuity.py
