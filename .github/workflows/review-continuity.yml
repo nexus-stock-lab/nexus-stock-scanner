@@ -6,6 +6,7 @@ on:
     paths: ['review_continuity.py', '.github/workflows/review-continuity.yml']
   schedule:
     - cron: '32 8-13 * * 1-5'
+    - cron: '18 22 * * 0-4'
   workflow_run:
     workflows: [NEXUS Official Source Review, NEXUS Market Scan]
     types: [completed]

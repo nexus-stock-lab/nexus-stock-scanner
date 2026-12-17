@@ -227,6 +227,25 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(self.run_report(True,expiry+timedelta(seconds=1))['saved_count'],0)
 
 
+    def test_closed_packet_is_auditable_but_not_active(self):
+        from entry_schedule import session_slots, NY
+        expiry=session_slots(AT.astimezone(NY).date())[-1]
+        record=self.assessment()
+        record.update(approval_scope='US_REGULAR_SESSION',decision_time_jst=expiry.isoformat())
+        write_verified(self.path,record)
+        path=Path(self.run_report(True)['results'][0]['saved_path'])
+        original=path.read_bytes()
+        for when in (expiry,expiry+timedelta(days=1)):
+            report=self.run_report(True,when)
+            self.assertEqual(report['counts']['PASS'],1)
+            self.assertEqual(report['active_pass_count'],0)
+            self.assertEqual(report['saved_count'],0)
+            self.assertTrue(report['results'][0]['historical_only'])
+            self.assertFalse(report['may_register'])
+            self.assertEqual(path.read_bytes(),original)
+        path.write_text('{}')
+        self.assertEqual(self.run_report(True,expiry)['counts']['PASS'],0)
+
     def test_session_key_survives_jst_midnight(self):
         from datetime import datetime
         from review_workflow import current_research_path
