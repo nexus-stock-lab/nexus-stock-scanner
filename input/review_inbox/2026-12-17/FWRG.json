@@ -1,0 +1,52 @@
+{
+  "symbol": "FWRG",
+  "rules_version": "nexus_rules_20261105_v3",
+  "financial_evidence_sha256": "04d460a908cfe43d8ab0a031e5d27cbcd08d105c8f9bb5f2ea540b57676cb2f2",
+  "reviewed_at": "2026-12-17T17:49:29.732481+09:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "assertions": {
+    "guidance_not_lowered": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+      "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+      "excerpt": "Total revenue growth of ~13.5%",
+      "published_at": "2026-11-03T13:08:14.000Z",
+      "value": true,
+      "rationale": "Q2の12.5～14.0%の中心13.25%からQ3は約13.5%。上限は縮小、中心値は上昇。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00"
+    },
+    "decline_explanation_verified": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+      "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+      "excerpt": "Same-Restaurant Traffic Growth of negative 1.9%",
+      "published_at": "2026-11-03T13:08:14.000Z",
+      "value": true,
+      "rationale": "既存店客数の前年割れが株価の重荷になった可能性。下落との因果は推定。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00"
+    },
+    "no_material_business_impairment": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000100/fwrg-20260927.htm",
+      "evidence_sha256": "0b3fbf4e145063439af83f5b8da9fa1f4206b96fa44bfe4f91b1bbc12a9e14bb",
+      "excerpt": "total available liquidity is sufficient to meet our short-term and long-term liquidity requirements",
+      "published_at": "2026-11-03T13:11:26.000Z",
+      "value": true,
+      "rationale": "流動性の充足と売上10.7%増を確認。12/11の8-Kは元CFO退任後の顧問業務終了。客数減は継続監視。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00"
+    },
+    "next_earnings": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+      "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+      "excerpt": "November 3, 2026",
+      "published_at": "2026-11-03T13:08:14.000Z",
+      "value": true,
+      "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+      "checked_at": "2026-12-17T17:49:29.732481+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03"
+    }
+  },
+  "kind": "DELEGATED_SOURCE_REVIEW",
+  "decision_time_jst": "2026-12-18T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION"
+}

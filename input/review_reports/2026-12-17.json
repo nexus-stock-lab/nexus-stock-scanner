@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "7e63ce4ed09ddddbfcb6e6dcc8911ad24dcfd2a2353b7ace4a5c87bf6836b179",
   "decision_time_jst": "2026-12-17T23:45:00+09:00",
-  "observed_at": "2026-12-17T17:47:07.405078+09:00",
+  "observed_at": "2026-12-17T17:52:55.450730+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -878,27 +878,38 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "88f2cd961e3620c4b7d22f5b183d9d5490eaede662c8193c2319be0d5217fb9d",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: 前回審査後の大株主変更報告と下落要因の関連が未確認。",
+        "no_material_business_impairment: 12/9・12/12の13D/Aと12/8のForm 3を検知。保有目的・支配権への影響の本文確認を保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+          "evidence_sha256": "605acba7a829fa7fe02cbce09a700a82ee44ef64d2c0675cd8e83252c9253067",
+          "excerpt": "Revenue of $3.8 to $3.9 billion",
+          "published_at": "2026-11-05T13:15:35.000Z",
+          "value": true,
+          "rationale": "Q2の35.9～37.9億ドルから38～39億ドルへ増額。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "前回審査後の大株主変更報告と下落要因の関連が未確認。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "12/9・12/12の13D/Aと12/8のForm 3を検知。保有目的・支配権への影響の本文確認を保留。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1981599/000198159926000135/centuriholdingsincex-991xq.htm",
+          "evidence_sha256": "605acba7a829fa7fe02cbce09a700a82ee44ef64d2c0675cd8e83252c9253067",
+          "excerpt": "November 5, 2026",
+          "published_at": "2026-11-05T13:15:35.000Z",
+          "value": true,
+          "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -1457,30 +1468,50 @@
     },
     {
       "symbol": "FWRG",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "04d460a908cfe43d8ab0a031e5d27cbcd08d105c8f9bb5f2ea540b57676cb2f2",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+          "excerpt": "Total revenue growth of ~13.5%",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "value": true,
+          "rationale": "Q2の12.5～14.0%の中心13.25%からQ3は約13.5%。上限は縮小、中心値は上昇。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+          "excerpt": "Same-Restaurant Traffic Growth of negative 1.9%",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "value": true,
+          "rationale": "既存店客数の前年割れが株価の重荷になった可能性。下落との因果は推定。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000100/fwrg-20260927.htm",
+          "evidence_sha256": "0b3fbf4e145063439af83f5b8da9fa1f4206b96fa44bfe4f91b1bbc12a9e14bb",
+          "excerpt": "total available liquidity is sufficient to meet our short-term and long-term liquidity requirements",
+          "published_at": "2026-11-03T13:11:26.000Z",
+          "value": true,
+          "rationale": "流動性の充足と売上10.7%増を確認。12/11の8-Kは元CFO退任後の顧問業務終了。客数減は継続監視。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1789940/000178994026000098/exhibit991q32026.htm",
+          "evidence_sha256": "1b515933f33a3d98c633f056780e3110921bff184c881c6b3e79604978c506cf",
+          "excerpt": "November 3, 2026",
+          "published_at": "2026-11-03T13:08:14.000Z",
+          "value": true,
+          "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
         }
       },
       "official_documents": [
@@ -1542,7 +1573,9 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      }
+      },
+      "packet_sha256": "2065c2a6f68899af744b0ca5db9d664c183e86c0fa3f7ba063ac74a768a04938",
+      "saved_path": "input/review_inbox/2026-12-17/FWRG.json"
     },
     {
       "symbol": "GDDY",
@@ -2199,27 +2232,38 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "6bd6cf1f78e4c03e7880f2ed6bf11f52cde8fcd5e06135f18ab3852c326438cd",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 10/20のFY27売上予想25.30～26.10億ドルに対応する前回の同年度予想または据置の明示を確認できず。",
+        "no_material_business_impairment: 増収・営業増益、開示統制の有効性は確認。調整営業減益の継続性と見通しへの影響は追加確認が必要。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "10/20のFY27売上予想25.30～26.10億ドルに対応する前回の同年度予想または据置の明示を確認できず。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1157408/000117184326006722/exh_991.htm",
+          "evidence_sha256": "62c0b17289121172165aa29dbeb3893d6e59708063557e7394c796a174ea5d13",
+          "excerpt": "Adjusted earnings per share of $1.37, compared with $1.52",
+          "published_at": "2026-10-20T20:17:17.000Z",
+          "value": true,
+          "rationale": "調整EPS低下が懸念材料になった可能性。因果は推定。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "増収・営業増益、開示統制の有効性は確認。調整営業減益の継続性と見通しへの影響は追加確認が必要。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/1157408/000117184326006722/exh_991.htm",
+          "evidence_sha256": "62c0b17289121172165aa29dbeb3893d6e59708063557e7394c796a174ea5d13",
+          "excerpt": "Oct. 20, 2026",
+          "published_at": "2026-10-20T20:17:17.000Z",
+          "value": true,
+          "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-20"
         }
       },
       "official_documents": [
@@ -3186,27 +3230,38 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "b3f2f6abea8cdc31b83b2087d9fc42a4cc6afe8aca4d49d00e9bd753af9f14c0",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 7/27の売上予想改定に対して10/27の資料で同じ売上レンジ維持を確認できず。",
+        "no_material_business_impairment: 11/24開示のAiken売却契約とMedicaid関連の影響を織り込んだ継続事業の評価が未確定。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "7/27の売上予想改定に対して10/27の資料で同じ売上レンジ維持を確認できず。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm",
+          "evidence_sha256": "9fc4e0fa726ed8bd5f3e7c04ac59554520a6977e193b07d54ea25828593ad945",
+          "excerpt": "$308.7 million, or $5.22 per diluted share",
+          "published_at": "2026-10-27T21:03:44.000Z",
+          "value": true,
+          "rationale": "前年同期の純利益373百万ドルから減益。利益鈍化への懸念が売りに影響した可能性。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/24開示のAiken売却契約とMedicaid関連の影響を織り込んだ継続事業の評価が未確定。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "source": "https://www.sec.gov/Archives/edgar/data/352915/000119312526434414/uhs-ex99_1.htm",
+          "evidence_sha256": "9fc4e0fa726ed8bd5f3e7c04ac59554520a6977e193b07d54ea25828593ad945",
+          "excerpt": "October 27, 2026",
+          "published_at": "2026-10-27T21:03:44.000Z",
+          "value": true,
+          "rationale": "当日収集済みの開示では次回発表日を確認できず、直近の実績発表日を使用。",
+          "checked_at": "2026-12-17T17:49:29.732481+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-27"
         }
       },
       "official_documents": [
@@ -3360,35 +3415,35 @@
       }
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 5,
+    "PASS": 6,
     "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 30
+    "INSUFFICIENT_EVIDENCE": 29
   },
   "financial_pass_count": 35,
   "unreviewed_unheld": [
-    "LRN",
-    "UHS",
     "RBC",
     "CPRT",
-    "CTRI",
     "TRMB",
     "BSX",
     "CLS",
     "FICO",
     "AORT",
-    "FWRG",
     "AUPH",
     "TPB",
     "EYE",
     "HRMY",
     "NTCT"
   ],
-  "reviewed_unheld_holds": [],
+  "reviewed_unheld_holds": [
+    "LRN",
+    "UHS",
+    "CTRI"
+  ],
   "held_pending": [
     "CAL",
     "XPER",
@@ -3406,9 +3461,9 @@
     "TKR"
   ],
   "direct_review_focus": [
-    "LRN",
-    "UHS",
-    "RBC"
+    "RBC",
+    "CPRT",
+    "TRMB"
   ],
   "pending_review_queue": [
     "LRN",
@@ -3423,7 +3478,6 @@
     "CLS",
     "FICO",
     "AORT",
-    "FWRG",
     "AUPH",
     "TPB",
     "EYE",
