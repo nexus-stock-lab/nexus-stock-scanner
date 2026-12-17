@@ -107,3 +107,20 @@ input/review_tasks/<NY営業日>.jsonに未確認4項目、具体的理由、取
 研究ファイルは次の有効な米国判定のNY日付で選ぶ。JST日付変更後も同じNY日の未来枠に接続する。収集は当該セッション最終枠まで行えるが、過去枠への承認は不可。
 
 平日JST07:00の資料収集Actions→既存08:00のWork定性審査→既存正式判定・cycleの順に運用する。cronの実起動は遅れる場合がある。投資ルール・エントリー条件・判定枠は変更しない。Actionsは資料収集と構造・証拠検証までで、裁量的な意味審査を完了したとは扱わない。Workが実行できない、または下落理由など公式根拠が不足する場合は未承認を維持し、原因を記録する。4項目が揃った明示レビューだけLINC形式で保存し、GitHub再取得で検証する。新規通過がない回に計画・台帳登録を作らない。
+
+## Session rollover and Codex intake
+
+For NY date D, read the current snapshot and the corresponding
+`input/review_reports/D/codex_queue.json`. Verify the snapshot hash and open
+positions before use. The queue contains public citation leads and references
+to current evidence. It never grants approval. Use the existing explicit
+single-review assessment route, then compare each saved packet digest against
+the prospective plan. A later signed submission triggers intake even when no
+Gemini credential is available. A stopped reviewer can resume from pending
+items. A changed snapshot requires rebuilding the queue.
+
+A closed report counts verified historical packets separately from active
+approvals. Rechecking an existing packet at its original expiry cannot write
+a new packet, create a retrospective plan, or authorize a new session.
+Reference-only collections are archived in source_review_runs and do not
+replace the original session's latest review task file.
