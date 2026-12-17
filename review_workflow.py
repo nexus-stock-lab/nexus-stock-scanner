@@ -422,6 +422,9 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
             d.get('published_at') and timestamp_ns(d['published_at'])>timestamp_ns(reviewed) for d in item['documents']))
         if not binding and assessment:item['errors'].append('ASSESSMENT_BINDING_STALE_REVIEW_REQUIRED')
         path = root/'source_assessments'/day/(symbol+'.json')
+        if reference_only:
+            item['assessment_status'] = 'HISTORICAL_REFERENCE_ONLY'
+            continue
         if path.exists() or assessment is not None:
             item['assessment_status'] = 'EXISTING_ATTESTATION_PRESERVED'
             continue
@@ -441,7 +444,10 @@ def collect_assessments(research, now, root=Path('input'), *, sec_collector=None
     queue['next_checkpoint_jst']=next_slot(clock()).isoformat()
     sha = digest(queue)
     write_verified(root/'source_review_runs'/day/(sha+'.json'),queue)
-    write_verified(latest_path,queue)
+    # A later collection belongs in the append-only run history. Never
+    # replace the documents against which a closed session was reviewed.
+    if not reference_only and clock() < deadline:
+        write_verified(latest_path,queue)
     return queue
 
 
