@@ -117,6 +117,12 @@ def inventory(research, now, root=Path('input'), promote=False):
               'rules_version':VERSION, 'results':[], 'saved_count':0,
               'local_readback_count':0, 'remote_verified_count':0,
               'remote_verification':'NOT_PERFORMED_BY_THIS_LOCAL_PROCESS'}
+    from entry_schedule import session_slots
+    slots = session_slots(at.astimezone(ZoneInfo('America/New_York')).date())
+    closed = bool(slots and now >= slots[-1])
+    if closed:
+        promote = False
+        report.update(session_status='CLOSED', may_register=False)
     reviewed_holds = set()
     for symbol, financials in sorted(research.get('financials', {}).items()):
         if financials.get('quality', {}).get('pass') is not True:
@@ -144,11 +150,18 @@ def inventory(research, now, root=Path('input'), promote=False):
                     raise ValueError('review is future')
                 validation_at=at
                 scoped=bool(packet.get('approval_scope'))
-                if scoped:
+                if closed:
+                    # Audit the already saved receipt at its original expiry.
+                    # Never use this path for a new assessment or for planning.
+                    validation_at = slots[-1] if scoped else at
+                    result.update(historical_only=True, may_register=False,
+                                  approval_expired_at=validation_at.isoformat())
+                elif scoped:
                     from entry_schedule import next_slot, session_date
                     validation_at=next_slot(now)
                     if session_date(validation_at)!=day:raise ValueError('no future checkpoint in this session')
-                review = load_confirmed_review(symbol,financials,validation_at,now,root,session_scope=scoped)
+                review = load_confirmed_review(symbol,financials,validation_at,
+                                               validation_at if closed else now,root,session_scope=scoped)
                 earnings_review(review['next_earnings'],validation_at)
                 result.update(status='PASS', packet_sha256=digest(packet),
                               assertions=packet['assertions'], reasons=['Existing intake and earnings policy verified'])
@@ -276,6 +289,13 @@ def inventory(research, now, root=Path('input'), promote=False):
     report['held_pending'] = [s for s in pending if s in held]
     report['direct_review_focus'] = unreviewed[:REVIEW_FOCUS_LIMIT]
     report['pending_review_queue'] = pending
+    if closed:
+        report['historical_pass_count'] = report['counts']['PASS']
+        report['active_pass_count'] = 0
+        report['pending_review_queue'] = []
+        report['direct_review_focus'] = []
+    else:
+        report['active_pass_count'] = report['counts']['PASS']
     return report
 
 

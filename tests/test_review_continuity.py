@@ -108,3 +108,10 @@ class ContinuityTests(unittest.TestCase):
         run.update(event='push',status='in_progress')
         self.assertEqual(recover(self.now,self.root,command),'REVIEW_ACTIVE')
         self.assertEqual(len(dispatched),1)
+
+    @patch('cycle_recovery.scan_busy',return_value=False)
+    @patch('cycle_recovery.recover_preparation',return_value='PREPARATION_DISPATCHED')
+    def test_missing_next_snapshot_recovers_before_first_slot(self,prepare,busy):
+        self.assertEqual(recover(self.now,self.root),'PREPARATION_DISPATCHED')
+        prepare.assert_called_once()
+        self.assertIsNone(pending_stage(AT,self.root))

@@ -135,7 +135,7 @@ def pending_stage(now, root=Path('input')):
         return None
     path = root/'research'/(day+'.json')
     if not path.exists():
-        return None
+        return 'PREPARE'
     research = read(path)
     if research.get('snapshot_sha256') != digest({k:v for k,v in research.items() if k!='snapshot_sha256'}):
         raise ValueError('invalid research')
@@ -205,6 +205,9 @@ def recover(now, root=Path('input'), command=None):
         return 'PROTECT_CHECKPOINT'
     if scan_busy(command=command):
         return 'SCAN_ACTIVE'
+    if stage == 'PREPARE':
+        from cycle_recovery import recover_preparation
+        return recover_preparation(now,root,command=command)
     repo = os.environ['GITHUB_REPOSITORY']
     workflow = 'source-review.yml' if review else 'scan.yml'
     for name in dict.fromkeys(['source-review.yml',workflow]):
