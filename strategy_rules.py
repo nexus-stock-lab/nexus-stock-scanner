@@ -160,14 +160,10 @@ def build_plan(row, bars, financials, review, at, prepared_at, technical_source)
             'official_review':review,'technical_levels':levels}
 
 
-def rebound_entry_audit(entry_price, previous_close):
-    """Shadow-only comparison; never authorizes or blocks a virtual entry."""
+def rebound_entry_clear(entry_price, previous_close):
+    """Reject new entries at or below -3% versus comparable prior close."""
+    from decimal import Decimal
     entry, close = map(number, (entry_price, previous_close))
     if entry <= 0 or close <= 0:
         raise ValueError('positive comparable prices required')
-    from decimal import Decimal
-    e, c = Decimal(str(entry)), Decimal(str(close))
-    change = (e / c - 1) * 100
-    return {'mode': 'SHADOW_ONLY', 'previous_close': close,
-            'entry_price': entry, 'change_pct': float(change),
-            'would_block': {str(t): e * 100 <= c * (100-t) for t in (3, 5, 7, 10)}}
+    return Decimal(str(entry)) * 100 > Decimal(str(close)) * 97
