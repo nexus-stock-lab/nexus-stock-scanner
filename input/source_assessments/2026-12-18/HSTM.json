@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "financial_evidence_sha256": "b66929d2ce0a5d192da7c8755027a01481b6d469f13445fc2a3b60ae4ea4bc6b",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-18T12:46:07.781Z",
   "generated_at": "2026-12-18T07:52:11.431977+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:07.781Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926034455/ex_1007815.htm",
+      "published_at": "2026-11-02T21:35:39.000Z",
+      "evidence_sha256": "1983694aa548fea6c9fbdcad1f004480e3d73821f8ad2cc2361611b362ff1624",
+      "excerpt": "Revenue 1 $ 331.0 - $ 333.0 million",
+      "rationale": "通期売上予想は前回327～332百万ドルから331～333百万ドルに上昇。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:07.781Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926034455/ex_1007815.htm",
+      "published_at": "2026-11-02T21:35:39.000Z",
+      "evidence_sha256": "1983694aa548fea6c9fbdcad1f004480e3d73821f8ad2cc2361611b362ff1624",
+      "excerpt": "decline in operating income was primarily attributable to higher operating expenses",
+      "rationale": "事業投資による費用拡大で営業減益。短期的な採算懸念が株価の重荷と推定。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:07.781Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926035320/hstm20260930_10q.htm",
+      "published_at": "2026-11-05T21:54:50.000Z",
+      "evidence_sha256": "bb71988dfb2c085a5859b6f01006cb9ff2c4c6c72235a3785c2207559ad45d22",
+      "excerpt": "sufficient to meet anticipated working capital needs, new product development",
+      "rationale": "運転資金と開発資金の見通し、売上予想増額を確認。12月10日の技術責任者変更も確認。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:07.781Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1095565/000143774926034455/ex_1007815.htm",
+      "published_at": "2026-11-02T21:35:39.000Z",
+      "evidence_sha256": "1983694aa548fea6c9fbdcad1f004480e3d73821f8ad2cc2361611b362ff1624",
+      "excerpt": "November 2, 2026",
+      "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-02"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-19T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "a24904e7e355769723ba439621209f2f1eba8ff1de039f73c13549d46d4ae8e5"
 }

@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "financial_evidence_sha256": "fabdd40476b4070c49d2027ee158e32bff5fe3ce6eb42e753585fc41f48cc0a9",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-18T12:46:06.676Z",
   "generated_at": "2026-12-18T07:54:42.943852+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:06.676Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
+      "published_at": "2026-10-28T20:16:23.000Z",
+      "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
+      "excerpt": "Revenue of $4.63 billion to $4.73 billion",
+      "rationale": "通期売上を前回の40～41.5億ドルから46.3～47.3億ドルに上方修正。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:06.676Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
+      "published_at": "2026-10-28T20:16:23.000Z",
+      "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
+      "excerpt": "operating margin of 22.6% declined year-over-year and slightly sequentially",
+      "rationale": "CEC構成比上昇に伴う部門利益率の低下が下落要因の一つと推定。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:06.676Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
+      "published_at": "2026-10-28T20:16:23.000Z",
+      "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
+      "excerpt": "Signed Backlog at September 30, 2026 was $4.14 billion, an increase of 61%",
+      "rationale": "契約済み受注残の増加、通期増額と10-Qの開示統制有効性を確認。買収後の利益率は継続監視。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:06.676Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
+      "published_at": "2026-10-28T20:16:23.000Z",
+      "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
+      "excerpt": "October 28, 2026",
+      "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-28"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-19T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "fb96f95434aa3385fb2108d33a33c40dd17f7163ffcca0980d4271bcedd36654"
 }

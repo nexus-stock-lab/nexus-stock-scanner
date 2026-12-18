@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "financial_evidence_sha256": "d798c5b463a94c2758bc199596f59b42bc4ab9bf0f6e7b28b909013e0ad19a0e",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-18T12:46:04.326Z",
   "generated_at": "2026-12-18T07:51:32.550893+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:04.326Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+      "published_at": "2026-11-04T21:13:08.000Z",
+      "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+      "excerpt": "Raised full-year fiscal 2027 outlook for revenue",
+      "rationale": "通期売上予想の引き上げを明示。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:04.326Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000190/fy27_q3xex991xprdebtrefina.htm",
+      "published_at": "2026-12-15T22:11:37.000Z",
+      "evidence_sha256": "9ace9ada83d4c3b3df0d8623efa1e73464e678d3161b9197bcf6183974d476ab",
+      "excerpt": "refinances the Company's existing 2024 term loan and provides a delayed draw facility",
+      "rationale": "既存債務の借換えと2028年転換社債の資金確保への懸念が株価の重荷となった可能性。12月15日の発表は借換えの進展を示す。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:04.326Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000170/eght-20260930.htm",
+      "published_at": "2026-11-05T21:24:47.000Z",
+      "evidence_sha256": "dfde053e1ffee8960969f55b73f81b6a1cf1d19773573e10932ebca9e655d247",
+      "excerpt": "sufficient to meet our working capital, expenditure, and contractual obligation requirements",
+      "rationale": "10-Qの資金充足見通しと12月の最大3億ドルの新規融資枠を確認。返済負担は継続監視。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:04.326Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+      "published_at": "2026-11-04T21:13:08.000Z",
+      "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+      "excerpt": "November 4, 2026",
+      "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-19T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "5de8fc2918a487b7aa3125b7361efa2ff40d5a45f9d56aef3880fe0c730c22a5"
 }

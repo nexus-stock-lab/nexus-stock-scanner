@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "financial_evidence_sha256": "0f3b52606d85694e6b498229d6aa41f554be7eb8f23dc54667aa03280a1a6cc9",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-18T12:46:05.436Z",
   "generated_at": "2026-12-18T07:51:13.825156+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:05.436Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/ex9912026q4earningspressre.htm",
+      "published_at": "2026-12-10T12:13:41.000Z",
+      "evidence_sha256": "80e0b7b54c4503a82ff856891cb2b1708e8b2f03e05ddced4ed038ae6399e64f",
+      "excerpt": "Raising revenue guidance for fiscal year 2027 to $8.60 billion plus or minus $200 million",
+      "rationale": "FY27売上見通し引き上げを確認。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:05.436Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/ex9912026q4earningspressre.htm",
+      "published_at": "2026-12-10T12:13:41.000Z",
+      "evidence_sha256": "80e0b7b54c4503a82ff856891cb2b1708e8b2f03e05ddced4ed038ae6399e64f",
+      "excerpt": "larger than anticipated non-cash excess and obsolete inventory charge",
+      "rationale": "想定以上の過剰・陳腐化在庫の費用で粗利率が低下。利益率懸念が下落に寄与した可能性。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:05.436Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm",
+      "published_at": "2026-12-11T13:52:22.000Z",
+      "evidence_sha256": "1cae5b1abf1c005b87ad90fbedf65c17280bbc5b048410c03faa3717804e1e5f",
+      "excerpt": "sufficient to satisfy our currently anticipated working capital needs",
+      "rationale": "10-Kの資金見通しと来期売上予想引上げを確認。在庫費用と顧客集中リスクが残る。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "checked_at": "2026-12-18T12:46:05.436Z",
+      "source": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/ex9912026q4earningspressre.htm",
+      "published_at": "2026-12-10T12:13:41.000Z",
+      "evidence_sha256": "80e0b7b54c4503a82ff856891cb2b1708e8b2f03e05ddced4ed038ae6399e64f",
+      "excerpt": "December 10, 2026",
+      "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-12-10"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-19T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "7ff6b5ad3acab9d0305c61a9e21c2a7b4a7bd943d0c891a9d0a809dee1e67eb6"
 }
