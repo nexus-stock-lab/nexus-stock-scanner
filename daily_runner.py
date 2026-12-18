@@ -16,7 +16,7 @@ from market_calendar import JST, latest_due_decision, next_decision, session_at
 from paper_engine import digest, run, settle, instant, validate_ledger, scenario_replay_request
 from public_price import public_reference
 from price_policy import history_candidate
-from strategy_rules import VERSION, build_plan, technical_levels
+from strategy_rules import VERSION, build_plan, technical_levels, rebound_entry_clear
 from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
 from market_provider import verified_reference, probe_entry_price, corporate_state, collect_interval, normalized_stream
 from price_policy import NoEligibleTrade
@@ -347,6 +347,13 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_ent
                     normalize = public_reference if result['status'] == 'PUBLIC_PRICE_RECEIVED' else verified_reference
                     quote = normalize(result, result['retrieved_at'], str(raw))
                     if symbol in approved:
+                        bars = research['market_data'][symbol]['bars']
+                        prior_date = technical_levels(bars, at)['price_date']
+                        prior = next(b['close'] for b in bars if b['date'] == prior_date)
+                        if row.get('price_date') != prior_date or float(row['close']) != float(prior):
+                            raise ValueError('previous close evidence mismatch')
+                        if not rebound_entry_clear(quote['price'], prior):
+                            raise ValueError('entry decline at or below -3% versus previous close')
                         ca=fetch_corporate(symbol,at,at,os.getenv('ALPACA_DATA_KEY',''),os.getenv('ALPACA_DATA_SECRET',''))
                         ca_path=root/'market_evidence'/f'{digest(ca)}.json'
                         write_json(ca_path,ca)
