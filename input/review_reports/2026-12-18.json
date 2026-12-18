@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "decision_time_jst": "2026-12-18T23:45:00+09:00",
-  "observed_at": "2026-12-19T00:05:20.818644+09:00",
+  "observed_at": "2026-12-19T00:46:54.038101+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -6101,52 +6101,12 @@
     },
     {
       "symbol": "STRL",
-      "status": "PASS",
+      "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "fabdd40476b4070c49d2027ee158e32bff5fe3ce6eb42e753585fc41f48cc0a9",
       "reasons": [
-        "Existing intake and earnings policy verified"
+        "ValueError: New official disclosure after review: explicit re-review required"
       ],
-      "assertions": {
-        "guidance_not_lowered": {
-          "value": true,
-          "checked_at": "2026-12-18T12:46:06.676Z",
-          "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
-          "published_at": "2026-10-28T20:16:23.000Z",
-          "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
-          "excerpt": "Revenue of $4.63 billion to $4.73 billion",
-          "rationale": "通期売上を前回の40～41.5億ドルから46.3～47.3億ドルに上方修正。"
-        },
-        "decline_explanation_verified": {
-          "value": true,
-          "checked_at": "2026-12-18T12:46:06.676Z",
-          "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
-          "published_at": "2026-10-28T20:16:23.000Z",
-          "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
-          "excerpt": "operating margin of 22.6% declined year-over-year and slightly sequentially",
-          "rationale": "CEC構成比上昇に伴う部門利益率の低下が下落要因の一つと推定。"
-        },
-        "no_material_business_impairment": {
-          "value": true,
-          "checked_at": "2026-12-18T12:46:06.676Z",
-          "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
-          "published_at": "2026-10-28T20:16:23.000Z",
-          "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
-          "excerpt": "Signed Backlog at September 30, 2026 was $4.14 billion, an increase of 61%",
-          "rationale": "契約済み受注残の増加、通期増額と10-Qの開示統制有効性を確認。買収後の利益率は継続監視。"
-        },
-        "next_earnings": {
-          "value": true,
-          "checked_at": "2026-12-18T12:46:06.676Z",
-          "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/a20261028ex991earningsrele.htm",
-          "published_at": "2026-10-28T20:16:23.000Z",
-          "evidence_sha256": "9118a18c109d20650eb7a852756a7280ebeb694f5b3562d1db282db944f2626f",
-          "excerpt": "October 28, 2026",
-          "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
-          "date": "",
-          "next_date_unannounced": true,
-          "last_earnings_date": "2026-10-28"
-        }
-      },
+      "assertions": {},
       "official_documents": [
         {
           "source": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000122/strl-20261028.htm",
@@ -6209,8 +6169,7 @@
         "audit": [],
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
-      },
-      "packet_sha256": "322cb5850fc243782d9ecc1c4a4d16be49f65232c0f9ea2ca2cf12801fc57363"
+      }
     },
     {
       "symbol": "TKR",
@@ -6874,9 +6833,9 @@
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 5,
+    "PASS": 4,
     "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 67
+    "INSUFFICIENT_EVIDENCE": 68
   },
   "financial_pass_count": 73,
   "unreviewed_unheld": [
@@ -6890,6 +6849,7 @@
     "NXRT",
     "AVGO",
     "LPTH",
+    "STRL",
     "ON",
     "IRMD",
     "AEIS",
@@ -6974,6 +6934,7 @@
     "NXRT",
     "AVGO",
     "LPTH",
+    "STRL",
     "ON",
     "IRMD",
     "AEIS",
@@ -7026,311 +6987,295 @@
     "PHAT",
     "FLEX"
   ],
-  "active_pass_count": 5,
+  "active_pass_count": 4,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-18T10:19:17.585073+09:00",
+    "observed_at": "2026-12-19T00:38:24.548151+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
         "symbol": "ONTO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "WERN",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CRDO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ATEC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ALGM",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "POWI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NXRT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AVGO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CIEN",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LPTH",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "STRL",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "ON",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "IRMD",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AEIS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ESI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AVO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "SPXC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "UPST",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AGNT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HSTM",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AD",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BFS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ST",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ALKT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ZVRA",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BW",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PTCT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ANGO",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NMRK",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BCRX",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MPTI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "SAFE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RNGR",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RSI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GPRE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MRTN",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AAOI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PLAB",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LYTS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KAI",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FRPT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KOP",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TNDM",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GVA",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "BDC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PKE",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NGVC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KGS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HYLN",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
@@ -7348,7 +7293,7 @@
       {
         "symbol": "FRNM",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
@@ -7356,117 +7301,123 @@
         "status": "INSUFFICIENT_EVIDENCE"
       },
       {
-        "symbol": "EGHT",
+        "symbol": "ORCL",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
-        "symbol": "ORCL",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
+        "symbol": "CIEN",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "HSTM",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "IPGP",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CAL",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "EGHT",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "ACAD",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CDNS",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HXL",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CW",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KMT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TKR",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "COLL",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GDDY",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GTES",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LINC",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PRLB",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XPER",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PHAT",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FLEX",
         "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       }
     ],
     "may_register": false,
     "citation_checks": {
-      "FLEX": "CURRENT_CITATIONS_VERIFIED",
+      "FLEX": "DISCLOSURE_CHANGE",
       "ORCL": "CURRENT_CITATIONS_VERIFIED",
       "PHAT": "CURRENT_CITATIONS_VERIFIED",
       "GVA": "CURRENT_CITATIONS_VERIFIED",
@@ -7487,6 +7438,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 47,
+  "codex_pending_count": 48,
   "codex_queue_path": "input/review_reports/2026-12-18/codex_queue.json"
 }
