@@ -52,3 +52,35 @@ class PublicationTests(unittest.TestCase):
                 publish('main',pause=lambda _:None)
         self.assertEqual(sum(c.args[0]=='push' for c in mocked.call_args_list),1)
         self.assertEqual(sum(c.args[0]=='fetch' for c in mocked.call_args_list),3)
+
+    def test_lost_push_ack_checks_remote_before_any_retry(self):
+        for status in (0, 1, 128):
+            calls = []
+            def invoke(*args, **kwargs):
+                calls.append(args[0])
+                if args[0] == 'push' and calls.count('push') == 1:
+                    return CompletedProcess([], 1, '', 'HTTP 503')
+                if args[0] == 'merge-base' and calls.count('push') == 1:
+                    return CompletedProcess([], status, '', '')
+                return CompletedProcess([], 0, 'saved', '')
+            with patch('git_persistence.git', side_effect=invoke):
+                if status == 128:
+                    with self.assertRaisesRegex(RuntimeError, 'readback failed'):
+                        publish('main', pause=lambda _: None)
+                else:
+                    self.assertEqual(publish('main', pause=lambda _: None), 'saved')
+            self.assertEqual(calls.count('push'), 2 if status == 1 else 1)
+            self.assertEqual(calls[calls.index('push')+1:][:2], ['fetch','merge-base'])
+
+    def test_transient_pull_then_fetch(self):
+        calls = []
+        def invoke(*args, **kwargs):
+            calls.append(args[0])
+            if args[0] == 'pull' and calls.count('pull') == 1:
+                raise CalledProcessError(1, args, stderr='connection timed out')
+            if args[0] == 'fetch' and calls.count('fetch') == 1:
+                return CompletedProcess([], 1, '', 'The requested URL returned error: 429')
+            return CompletedProcess([], 0, 'saved', '')
+        with patch('git_persistence.git', side_effect=invoke):
+            self.assertEqual(publish('main', pause=lambda _: None), 'saved')
+        self.assertEqual([calls.count(k) for k in ('pull','push','fetch')], [2,1,2])

@@ -177,6 +177,7 @@ def inventory(research, now, root=Path('input'), promote=False):
             if assessment is None:
                 result['reasons'] = ['No explicit source assessment: '+', '.join(NAMES)]
                 continue
+            result['assessment_sha256'] = digest(assessment)
             if assessment.get('reviewer_id') == 'unassigned':
                 if (assessment.get('kind') != 'SOURCE_ASSESSMENT' or assessment.get('symbol') != symbol or
                     assessment.get('research_sha256') != research['snapshot_sha256'] or

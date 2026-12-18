@@ -70,9 +70,8 @@ jobs:
               from git_persistence import publish
               publish(os.environ['BRANCH'])
           head=git('rev-parse','HEAD').decode().strip()
-          subprocess.run(['git','fetch','origin',os.environ['BRANCH']],check=True)
-          remote=git('rev-parse','FETCH_HEAD').decode().strip()
-          if remote!=head: raise RuntimeError('Remote head changed; no persistence success claimed')
+          from git_persistence import verify_remote
+          verify_remote(os.environ['BRANCH'],head)
           verified=[]
           for p in changed:
               local=Path(p).read_bytes()
