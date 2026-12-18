@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "22a862f990d867ddab187c66696f49a98e836bffae5bb6ffef92892f7540811f",
   "decision_time_jst": "2026-12-18T23:45:00+09:00",
-  "observed_at": "2026-12-18T08:17:44.403216+09:00",
+  "observed_at": "2026-12-18T10:26:06.530503+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -6866,45 +6866,10 @@
   "active_pass_count": 0,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-18T07:49:38.168044+09:00",
+    "observed_at": "2026-12-18T10:19:17.585073+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
-      {
-        "symbol": "AORT",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "TRMB",
-        "status": "FAIL"
-      },
-      {
-        "symbol": "RBC",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "FRNM",
-        "status": "HELD",
-        "reason": "QUOTE_NOT_IN_VERIFIED_DOCUMENT",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "input_tokens": 156126
-        }
-      },
-      {
-        "symbol": "MIAX",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "EGHT",
-        "status": "HELD",
-        "reason": "GEMINI_NETWORK_UNVERIFIED",
-        "attempted_roles": [
-          "primary"
-        ]
-      },
       {
         "symbol": "ONTO",
         "status": "HELD",
@@ -7206,6 +7171,34 @@
         "attempted_roles": []
       },
       {
+        "symbol": "AORT",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "TRMB",
+        "status": "FAIL"
+      },
+      {
+        "symbol": "RBC",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "FRNM",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MIAX",
+        "status": "INSUFFICIENT_EVIDENCE"
+      },
+      {
+        "symbol": "EGHT",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
         "symbol": "ORCL",
         "status": "HELD",
         "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
@@ -7219,18 +7212,6 @@
       },
       {
         "symbol": "CAL",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PHAT",
-        "status": "HELD",
-        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "FLEX",
         "status": "HELD",
         "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
@@ -7306,13 +7287,40 @@
         "status": "HELD",
         "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "PHAT",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FLEX",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
       }
     ],
     "may_register": false,
     "citation_checks": {
       "FLEX": "CURRENT_CITATIONS_VERIFIED",
       "ORCL": "CURRENT_CITATIONS_VERIFIED",
-      "PHAT": "CURRENT_CITATIONS_VERIFIED"
+      "PHAT": "CURRENT_CITATIONS_VERIFIED",
+      "GVA": "CURRENT_CITATIONS_VERIFIED",
+      "ACAD": "CURRENT_CITATIONS_VERIFIED",
+      "HXL": "CURRENT_CITATIONS_VERIFIED",
+      "CAL": "DISCLOSURE_CHANGE",
+      "CDNS": "DISCLOSURE_CHANGE",
+      "CW": "DISCLOSURE_CHANGE",
+      "GDDY": "CURRENT_CITATIONS_VERIFIED",
+      "GTES": "CURRENT_CITATIONS_VERIFIED",
+      "IPGP": "CURRENT_CITATIONS_VERIFIED",
+      "KMT": "DISCLOSURE_CHANGE",
+      "PRLB": "CURRENT_CITATIONS_VERIFIED",
+      "TKR": "CURRENT_CITATIONS_VERIFIED",
+      "XPER": "DISCLOSURE_CHANGE",
+      "LINC": "SOURCE_CHANGE",
+      "COLL": "DISCLOSURE_CHANGE"
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
