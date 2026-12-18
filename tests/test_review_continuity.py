@@ -70,10 +70,26 @@ class ContinuityTests(unittest.TestCase):
         self.assertEqual(pending_stage(self.now,self.root),'COLLECT')
         write_verified(self.root/'review_tasks'/(self.day+'.json'),{})
         self.assertEqual(pending_stage(self.now,self.root),'REVIEW')
+        record=dict(symbol='TEST',reviewer_id='codex-delegated',
+                    research_sha256=r['snapshot_sha256'],reviewed_at=self.now.isoformat())
+        write_verified(self.root/'source_assessments'/self.day/'TEST.json',record)
+        report['observed_at']=self.now.isoformat()
+        report['results']=[dict(symbol='TEST',status='INSUFFICIENT_EVIDENCE')]
+        write_verified(p,report)
+        self.assertEqual(pending_stage(self.now,self.root),'INTAKE')
+        report['results'][0]['assessment_sha256']=digest(record)
+        write_verified(p,report)
+        self.assertEqual(pending_stage(self.now,self.root),'REVIEW')
         report['results']=[dict(symbol='TEST',status='PASS',packet_sha256=digest({}))]
         write_verified(p,report)
         self.assertEqual(pending_stage(self.now,self.root),'INTAKE')
         write_verified(self.root/'review_inbox'/self.day/'TEST.json',{})
+        self.assertEqual(pending_stage(self.now,self.root),'PLAN')
+        plan.pop('sha256')
+        plan.update(plans=[dict(symbol='TEST',official_review=dict(review_packet_sha256='old'))],
+                    audit=[dict(symbol='TEST',reason='prior audit')])
+        plan['sha256']=digest(plan)
+        write_verified(plan_path(self.root,at),plan)
         self.assertEqual(pending_stage(self.now,self.root),'PLAN')
         self.assertIsNone(pending_stage(AT,self.root))
 

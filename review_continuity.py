@@ -173,14 +173,20 @@ def pending_stage(now, root=Path('input')):
                 return 'INTAKE'
             if connected.get(s) == item['packet_sha256']:
                 continue
-            if (s not in audit or audit[s].get('reason') == 'official guidance, decline and earnings evidence missing'
+            if (s in connected or s not in audit or audit[s].get('reason') == 'official guidance, decline and earnings evidence missing'
                     or timestamp_ns(read(inbox)['reviewed_at']) > timestamp_ns(plan['prepared_at'])):
                 return 'PLAN'
         elif s in connected:
             return 'PLAN'
         elif source.exists() and not inbox.exists():
             record = read(source)
-            if record.get('reviewed_at') and timestamp_ns(record['reviewed_at']) > timestamp_ns(report['observed_at']):
+            # A signed record may reach main after a more recent scan has
+            # reported an unsigned placeholder. Receipt identity beats clock order.
+            if (record.get('reviewed_at') and record.get('symbol') == s
+                    and record.get('research_sha256') == research['snapshot_sha256']
+                    and record.get('reviewer_id') != 'unassigned'
+                    and timestamp_ns(record['reviewed_at']) <= timestamp_ns(now.isoformat())
+                    and item.get('assessment_sha256') != digest(record)):
                 return 'INTAKE'
     if report.get('unreviewed_unheld') and not (root/'review_tasks'/(day+'.json')).exists():
         return 'COLLECT'

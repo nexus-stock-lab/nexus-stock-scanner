@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths: ['review_continuity.py', '.github/workflows/review-continuity.yml']
   schedule:
+    - cron: '12 13-14 * * 1-5'
     - cron: '32 8-13 * * 1-5'
     - cron: '18 22 * * 0-4'
   workflow_run:
