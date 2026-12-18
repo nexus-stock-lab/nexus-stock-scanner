@@ -3,10 +3,207 @@
   "rules_version": "nexus_rules_20261105_v3",
   "plans": [
     {
+      "symbol": "EGHT",
+      "signal": "反発初動",
+      "decision_time_jst": "2026-12-19T03:45:00+09:00",
+      "prepared_at": "2026-12-19T03:08:47.817932+09:00",
+      "stop_price": 1.7000000476837158,
+      "target_price": 2.490000009536743,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 4.294521850131727, 'operating_income': 6932000.0, 'prior_operating_income': 5349000.0}; 通期売上予想の引き上げを明示。",
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+          "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-04",
+          "elapsed_calendar_days": 44,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000190/fy27_q3xex991xprdebtrefina.htm",
+          "rationale": "既存債務の借換えと2028年転換社債の資金確保への懸念が株価の重荷となった可能性。12月15日の発表は借換えの進展を示す。",
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "evidence_sha256": "9ace9ada83d4c3b3df0d8623efa1e73464e678d3161b9197bcf6183974d476ab"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-18.json#daily-bars:EGHT",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-18.json#daily-bars:EGHT",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-18.json#daily-bars:EGHT",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-18.json#daily-bars:EGHT",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "EGHT",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 192001000,
+        "prior_revenue": 184095000,
+        "operating_income": 6932000,
+        "prior_operating_income": 5349000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 4.294521850131727,
+          "operating_income": 6932000.0,
+          "prior_operating_income": 5349000.0
+        },
+        "checked_at": "2026-12-18T07:39:26.856729+09:00",
+        "published_at": "2026-11-05T21:24:47.000Z",
+        "evidence_sha256": "d798c5b463a94c2758bc199596f59b42bc4ab9bf0f6e7b28b909013e0ad19a0e",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001023731-26-000170"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "1596e4045d9debe6504e936a71eb3b9e3799b7db42dd97cbf23e5a804a34d5c2",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001023731.json",
+        "cik": "0001023731",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/eght-20261104.htm",
+            "evidence_sha256": "33dae8d67a0efd33ffe27a3f50cf117d446433370caf1d5ee2afafbfb1dad8e2",
+            "published_at": "2026-11-04T21:13:08.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+            "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+            "published_at": "2026-11-04T21:13:08.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000107/eght-20260804.htm",
+            "evidence_sha256": "5fd85e572dbb2d4a4e9d5d186c88bcd51eef8c2dd2911439b164f66b1bde2404",
+            "published_at": "2026-08-04T20:07:10.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000107/fy27_q1x8-kexhibitx991.htm",
+            "evidence_sha256": "c5c027823a345c175aba9321faa03117619f154033bd98de3764709cb51506d8",
+            "published_at": "2026-08-04T20:07:10.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000170/eght-20260930.htm",
+            "evidence_sha256": "dfde053e1ffee8960969f55b73f81b6a1cf1d19773573e10932ebca9e655d247",
+            "published_at": "2026-11-05T21:24:47.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000114/eght-20260630.htm",
+            "evidence_sha256": "d6efa508dbc2670ede8afac5683221efcc6eb0dc9f5d5ccc8f8c285dd811edfc",
+            "published_at": "2026-08-05T20:34:35.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000190/eght-20261214.htm",
+            "evidence_sha256": "d99d9bd8bc5cd54202b132981fb3ae7a007c7ba596ef07ba703e86bba9987f26",
+            "published_at": "2026-12-15T22:11:37.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000190/fy27_q3xex991xprdebtrefina.htm",
+            "evidence_sha256": "9ace9ada83d4c3b3df0d8623efa1e73464e678d3161b9197bcf6183974d476ab",
+            "published_at": "2026-12-15T22:11:37.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "EGHT",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "d798c5b463a94c2758bc199596f59b42bc4ab9bf0f6e7b28b909013e0ad19a0e",
+        "guidance_not_lowered": {
+          "value": true,
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+          "published_at": "2026-11-04T21:13:08.000Z",
+          "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+          "excerpt": "Raised full-year fiscal 2027 outlook for revenue",
+          "rationale": "通期売上予想の引き上げを明示。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000190/fy27_q3xex991xprdebtrefina.htm",
+          "published_at": "2026-12-15T22:11:37.000Z",
+          "evidence_sha256": "9ace9ada83d4c3b3df0d8623efa1e73464e678d3161b9197bcf6183974d476ab",
+          "excerpt": "refinances the Company's existing 2024 term loan and provides a delayed draw facility",
+          "rationale": "既存債務の借換えと2028年転換社債の資金確保への懸念が株価の重荷となった可能性。12月15日の発表は借換えの進展を示す。"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000170/eght-20260930.htm",
+          "published_at": "2026-11-05T21:24:47.000Z",
+          "evidence_sha256": "dfde053e1ffee8960969f55b73f81b6a1cf1d19773573e10932ebca9e655d247",
+          "excerpt": "sufficient to meet our working capital, expenditure, and contractual obligation requirements",
+          "rationale": "10-Qの資金充足見通しと12月の最大3億ドルの新規融資枠を確認。返済負担は継続監視。"
+        },
+        "next_earnings": {
+          "value": true,
+          "checked_at": "2026-12-18T12:46:04.326Z",
+          "source": "https://www.sec.gov/Archives/edgar/data/1023731/000102373126000166/q2278-kexhibit991.htm",
+          "published_at": "2026-11-04T21:13:08.000Z",
+          "evidence_sha256": "644bed2708e5e51c0fe986270df263e9b0c6d9166299d939db6a4e24b9aae9ee",
+          "excerpt": "November 4, 2026",
+          "rationale": "直近の実績日を確認。収集済み開示で次回正式発表日を確認できず、決算後60日以内の条件を適用。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
+        },
+        "review_packet_sha256": "7ef93496ca2b3cd92a451af150cc128b33f3c5b665680ac3813b3f8df94a51cf",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-18T12:46:04.326Z",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-19T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 1.7000000476837158,
+        "target_price": 2.490000009536743,
+        "price_date": "2026-12-17",
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
       "symbol": "STRL",
       "signal": "反発確認",
       "decision_time_jst": "2026-12-19T03:45:00+09:00",
-      "prepared_at": "2026-12-19T03:03:29.896225+09:00",
+      "prepared_at": "2026-12-19T03:08:47.817932+09:00",
       "stop_price": 236.0,
       "target_price": 574.9000244140625,
       "checks": {
@@ -39,25 +236,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:STRL",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:STRL",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:STRL",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:STRL",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -203,7 +400,7 @@
       "symbol": "GVA",
       "signal": "反発確認",
       "decision_time_jst": "2026-12-19T03:45:00+09:00",
-      "prepared_at": "2026-12-19T03:03:29.896225+09:00",
+      "prepared_at": "2026-12-19T03:08:47.817932+09:00",
       "stop_price": 105.12999725341797,
       "target_price": 134.7100067138672,
       "checks": {
@@ -236,25 +433,25 @@
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:GVA",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "signal": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:GVA",
           "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "stop": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:GVA",
           "rationale": "Minimum low of prior 20 completed US sessions",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         },
         "target": {
           "status": "PASS",
           "source": "input/research/2026-12-18.json#daily-bars:GVA",
           "rationale": "Maximum high of prior 60 completed US sessions",
-          "checked_at": "2026-12-19T03:03:29.896225+09:00"
+          "checked_at": "2026-12-19T03:08:47.817932+09:00"
         }
       },
       "rules_version": "nexus_rules_20261105_v3",
@@ -414,11 +611,6 @@
       "symbol": "TTI",
       "status": "BLOCKED",
       "reason": "official guidance, decline and earnings evidence missing"
-    },
-    {
-      "symbol": "EGHT",
-      "status": "ALREADY_OPEN",
-      "reason": "Open paper position; no new entry plan"
     },
     {
       "symbol": "GSBD",
@@ -1136,6 +1328,6 @@
       "reason": "official guidance, decline and earnings evidence missing"
     }
   ],
-  "prepared_at": "2026-12-19T03:03:30.941789+09:00",
-  "sha256": "a8f509082d1505746c9f7ab5b14895d4c42452bde08e8969cf22dda3c147c97b"
+  "prepared_at": "2026-12-19T03:08:48.657028+09:00",
+  "sha256": "d2bafc366fea677ca0c473f0c477034fc33efcdc3af70827bc10e9b22b49dbc5"
 }
