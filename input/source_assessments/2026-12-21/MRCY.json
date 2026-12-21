@@ -1,0 +1,49 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "MRCY",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "2726e1e5219db13f47142d80739c795df4be491e05977004b543312428e0c89c",
+  "financial_evidence_sha256": "60ad84c1639ac96226017e474520bfbf7bf05ab0aed83755b87242fdde9819e8",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-21T20:18:34.158186+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-22T05:45:00+09:00",
+  "automated_evidence_sha256": "17cc4fd73570de69b4ce50f583fcd0b7a14acfc09789ec3c23e01d9a38bc8f47",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": true,
+      "rationale": "In its Q1 FY27 press release dated November 10, 2026, Mercury Systems explicitly stated: \"Based on this solid execution, we are raising our outlook for fiscal year 2027.\"",
+      "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+      "evidence_sha256": "eaa3cd7ddcb38b40705666963fc3798222cd09b351f7f1b335211a964d1105be",
+      "excerpt": "Based on this solid execution, we are raising our outlook for fiscal year 2027.",
+      "published_at": "2026-11-10T21:01:58.000Z",
+      "checked_at": "2026-12-21T20:18:34.158186+09:00"
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "The supplied documents do not mention or provide evidence explaining a recent decline in the company's stock price."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "Latest disclosures show revenue guidance was raised, not lowered. The company's Form 10-Q for Q1 FY27 shows no going-concern issues or bankruptcy filings. Furthermore, an internal investigation regarding product performance specifications resulted in customer confirmation of no impact to system performance and agreement to modify specifications.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+      "evidence_sha256": "eaa3cd7ddcb38b40705666963fc3798222cd09b351f7f1b335211a964d1105be",
+      "excerpt": "Based on this solid execution, we are raising our outlook for fiscal year 2027.",
+      "published_at": "2026-11-10T21:01:58.000Z",
+      "checked_at": "2026-12-21T20:18:34.158186+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The company's latest actual earnings release date within 60 calendar days of the decision date (2026-12-22 JST) was November 10, 2026 (for Q1 FY27 results). No future earnings date is announced in the provided documents.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000096/a2027q1earningsreleaseex.htm",
+      "evidence_sha256": "eaa3cd7ddcb38b40705666963fc3798222cd09b351f7f1b335211a964d1105be",
+      "excerpt": "ANDOVER, Mass. November 10, 2026 M ercury Systems, Inc. (NASDAQ: MRCY, www.mrcy.com), reported operating results for the first quarter of fiscal year 2027, ended October 2, 2026.",
+      "published_at": "2026-11-10T21:01:58.000Z",
+      "checked_at": "2026-12-21T20:18:34.158186+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-10"
+    }
+  }
+}
