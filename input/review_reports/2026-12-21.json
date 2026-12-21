@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "2726e1e5219db13f47142d80739c795df4be491e05977004b543312428e0c89c",
   "decision_time_jst": "2026-12-21T23:45:00+09:00",
-  "observed_at": "2026-12-22T03:06:22.794513+09:00",
+  "observed_at": "2026-12-22T04:01:58.003968+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -18975,1052 +18975,156 @@
   "active_pass_count": 3,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-21T20:00:39.380167+09:00",
+    "observed_at": "2026-12-22T03:41:51.771741+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
-        "symbol": "STRL",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "MRCY",
-        "status": "INSUFFICIENT_EVIDENCE"
-      },
-      {
-        "symbol": "DRS",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "LMB",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "WSC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HWM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MLM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BFS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KOP",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "POWI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AVGO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AVO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RNGR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ANGO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NXRT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AORT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RBC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MIAX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PKE",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ALGM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ESI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "GPRE",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ZVRA",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ON",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AEIS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SPXC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "UPST",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PTCT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BDC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RSI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ST",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KGS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "FRPT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NGVC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LYTS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "UUUU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MCHP",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "INVX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "DAN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RDDT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TPB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MGY",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NSSC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ARKO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "WLDN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "WS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ALNY",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "WHD",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SPIR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KFY",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CALX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TPR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MYRG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CRGY",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LDOS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BL",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TMUS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HCC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TTMI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "FICO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "WDFC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NXT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "FIS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AIT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ISRG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RUN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MLI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "FLOC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ULS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "DTM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "VMI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PHIN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AGX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "IDCC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SHEN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NWPX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SMCI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MTDR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AMRC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BTU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HLIT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CNR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "GOOG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SCSC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BKSY",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KALU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CWEN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CAT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ECG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "RXRX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PRDO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MIR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LOPE",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TRMB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "IPI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TER",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "VST",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NOW",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ALTO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "VLGEA",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "OSK",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "SEB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CGNX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CORZ",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ORA",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "INTU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "THRM",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "COCO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NFLX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NCLH",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "EXE",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HAL",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LXU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "AMAT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NOV",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "HII",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MUR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LBRT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "VSEC",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BBSI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "OIS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "GOOGL",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NRIX",
-        "status": "HELD",
-        "reason": "SOURCE_CONTEXT_TOO_LARGE_NO_TRUNCATION",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MSFT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "OMDA",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NESR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "UHS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "OII",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NEU",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "OFIX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KBR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NPKI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "VECO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "KRMN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ACLS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NVT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LTRX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NOVT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "MTRX",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "STLD",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TALO",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BELFB",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "PDFS",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "NRG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "GDOT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LRN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "ROG",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "LOGI",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "CHDN",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
         "symbol": "SOUN",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ENVA",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "WSC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FTI",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "EYE",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BKTI",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AMSC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RIVN",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MQ",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "UIS",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DECK",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FIVE",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "HWM",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "BOOT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KEX",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DNOW",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NVST",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PBH",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RVLV",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MUSA",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DAR",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PNTG",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HUBB",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FOUR",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "EGY",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
@@ -20032,157 +19136,1041 @@
       {
         "symbol": "CHRD",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
+      },
+      {
+        "symbol": "MLM",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
       },
       {
         "symbol": "GWRE",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "DASH",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "NCNO",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PLNT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PLPC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "MDGL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BFS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KOP",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "POWI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AVGO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AVO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RNGR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ANGO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NXRT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AORT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RBC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MIAX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PKE",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "STRL",
+        "status": "HELD",
+        "reason": "ValueError",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ALGM",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ESI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "GPRE",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ZVRA",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ON",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AEIS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SPXC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "UPST",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PTCT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BDC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RSI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ST",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KGS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FRPT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NGVC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LYTS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "UUUU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MCHP",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "INVX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "DAN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RDDT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TPB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MGY",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NSSC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ARKO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "WLDN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "WS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ALNY",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "WHD",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SPIR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KFY",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CALX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MRCY",
+        "status": "HELD",
+        "reason": "ValueError",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TPR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MYRG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CRGY",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LDOS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BL",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TMUS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "HCC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TTMI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FICO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "WDFC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NXT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FIS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AIT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ISRG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RUN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MLI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FLOC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ULS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "DTM",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VMI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PHIN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AGX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "IDCC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SHEN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NWPX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SMCI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MTDR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AMRC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BTU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "HLIT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CNR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "GOOG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SCSC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BKSY",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KALU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CWEN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CAT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ECG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "RXRX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PRDO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MIR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LOPE",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "DRS",
+        "status": "EXISTING_PACKET_FOR_INTAKE_VALIDATION"
+      },
+      {
+        "symbol": "NN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TRMB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "IPI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TER",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VST",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NOW",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ALTO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VLGEA",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "OSK",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "SEB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CGNX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CORZ",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ORA",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "INTU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "THRM",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "COCO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NFLX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NCLH",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "EXE",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "HAL",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LXU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "AMAT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NOV",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "HII",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MUR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LBRT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VSEC",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BBSI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "OIS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "GOOGL",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NRIX",
+        "status": "HELD",
+        "reason": "SOURCE_CONTEXT_TOO_LARGE_NO_TRUNCATION",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MSFT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "OMDA",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NESR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "UHS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "OII",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NEU",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "OFIX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KBR",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NPKI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "VECO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "KRMN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ACLS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NVT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LTRX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NOVT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MTRX",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "STLD",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TALO",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BELFB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "PDFS",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "NRG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "GDOT",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LRN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "ROG",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LOGI",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "CHDN",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "LMB",
+        "status": "HELD",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ACAD",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CDNS",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CW",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PHAT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XPER",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "COLL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KMT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "IPGP",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ORCL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CAL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FLEX",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GDDY",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GTES",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HXL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LINC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PRLB",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TKR",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CIEN",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HSTM",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "CHECKPOINT_NEAR_DEFERRED",
         "attempted_roles": []
       }
     ],
