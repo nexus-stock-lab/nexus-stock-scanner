@@ -16,7 +16,7 @@ from market_calendar import JST, latest_due_decision, next_decision, session_at
 from paper_engine import digest, run, settle, instant, validate_ledger, scenario_replay_request
 from public_price import public_reference
 from price_policy import history_candidate
-from strategy_rules import VERSION, build_plan, technical_levels, rebound_entry_clear
+from strategy_rules import VERSION, build_plan, technical_levels, rebound_entry_clear, plan_previous_close
 from official_data import collect_financials, load_ticker_map, public_json, verify_review_documents
 from market_provider import verified_reference, probe_entry_price, corporate_state, collect_interval, normalized_stream
 from price_policy import NoEligibleTrade
@@ -323,7 +323,7 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_ent
                 report['plan_audit'].append({'symbol':plan['symbol'],'status':'BLOCKED',
                                             'reason':check.get('status','DISCLOSURE_CHECK_MISSING')})
         plans=fresh
-        approved={p['symbol'] for p in plans}
+        approved={p['symbol']:p for p in plans}
         ordered=[r for r in candidates if r['symbol'] in approved]+[r for r in candidates if r['symbol'] not in approved]
         budget = int(os.getenv('NEXUS_PRICE_DIAGNOSTIC_LIMIT', '30'))
         if not 1 <= budget <= 200:
@@ -346,14 +346,22 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_ent
                 try:
                     normalize = public_reference if result['status'] == 'PUBLIC_PRICE_RECEIVED' else verified_reference
                     quote = normalize(result, result['retrieved_at'], str(raw))
+                    # Preserve verified quote provenance even when an entry rule blocks it.
+                    item.update(price=quote['price'], market_time=quote['market_time'],
+                                source=quote['source'], retrieved_at=quote['retrieved_at'],
+                                reference_age_seconds=quote['reference_age_seconds'],
+                                provider_verified=True)
                     if symbol in approved:
-                        bars = research['market_data'][symbol]['bars']
-                        prior_date = technical_levels(bars, at)['price_date']
-                        prior = next(b['close'] for b in bars if b['date'] == prior_date)
-                        if row.get('price_date') != prior_date or float(row['close']) != float(prior):
-                            raise ValueError('previous close evidence mismatch')
+                        # Use the exact same validated daily history used to prepare
+                        # this frozen plan (including any predecision repair).
+                        prior = plan_previous_close(approved[symbol], at)
+                        item.update(previous_close=prior,
+                                    previous_close_date=approved[symbol]['technical_levels']['price_date'])
                         if not rebound_entry_clear(quote['price'], prior):
-                            raise ValueError('entry decline at or below -3% versus previous close')
+                            item.update(status='ENTRY_DECLINE_BLOCKED',
+                                        reason='entry decline at or below -3% versus previous close')
+                            report['prices'].append(item)
+                            continue
                         ca=fetch_corporate(symbol,at,at,os.getenv('ALPACA_DATA_KEY',''),os.getenv('ALPACA_DATA_SECRET',''))
                         ca_path=root/'market_evidence'/f'{digest(ca)}.json'
                         write_json(ca_path,ca)
@@ -378,6 +386,7 @@ def reconcile(now, root=Path('input'), out=Path('output'), fetch_probe=probe_ent
             report['prices'].append(item)
         report['price_diagnostics_deferred'] = max(0, len(candidates)-len(requested))
         write_json(out/'verified_evidence.json',{'plans':plans,'quotes':quotes,'streams':{}})
+        report['verified_quote_count'] = len(quotes)
         report['status'] = 'VERIFIED_INPUT_READY' if plans else 'NO_VERIFIED_PLANS'
         return report
     except (ValueError, KeyError, TypeError, OSError) as exc:

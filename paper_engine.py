@@ -10,7 +10,7 @@ import public_price
 from entry_schedule import registration_expires
 from price_policy import POLICY, entry_reference_price, require_fresh_market_price
 from historical_probe import decision, timestamp_ns
-from strategy_rules import VERSION
+from strategy_rules import VERSION, plan_previous_close, rebound_entry_clear
 from corporate_actions import (validate_corporate_history,split_factor,split_replay_request,
                                declared_dividend_records,read_dividend_records,dividend_report)
 
@@ -111,6 +111,8 @@ def register(ledger, plans, quotes, now):
                 entry = positive(q['price'])
             else:
                 entry = entry_reference_price(q, symbol, at, now)
+            if not rebound_entry_clear(entry, plan_previous_close(plan, at)):
+                raise ValueError('entry decline at or below -3% versus previous close')
             stop, target = positive(plan['stop_price']), positive(plan['target_price'])
             if not stop < entry < target:
                 raise ValueError('stop < entry < target required')

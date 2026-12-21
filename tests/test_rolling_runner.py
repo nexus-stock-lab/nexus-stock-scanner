@@ -190,6 +190,27 @@ class RollingTests(unittest.TestCase):
             self.assertFalse(rows)
             self.assertEqual(audit[0]['status'], 'BLOCKED')
 
+    def test_decline_block_preserves_quote_source_and_never_registers(self):
+        self.approve();at=AT+timedelta(hours=1)
+        self.plan(at);now=at+timedelta(minutes=19)
+        row=dict(t=(at-timedelta(seconds=1)).astimezone(timezone.utc).isoformat(),
+                 p=97,c=['@'],z='C',i=1,x='V')
+        evidence={**history([row]),'decision_time_jst':at.isoformat()}
+        result=reconcile(now,self.root,self.out,at=at,rolling=True,
+            fetch_probe=lambda *a:evidence,clock=lambda:now,
+            fetch_corporate=lambda *a:self.fail('blocked entry cannot reach registration preflight'),
+            disclosure_fetcher=lambda *a:{'status':'NO_NEW_SEC_FILINGS_OBSERVED'})
+        item=result['prices'][0]
+        self.assertEqual(item['status'],'ENTRY_DECLINE_BLOCKED')
+        self.assertTrue(item['source'])
+        self.assertEqual(item['previous_close'],self.f.bars[-1]['close'])
+        self.assertEqual(result['verified_quote_count'],0)
+        incoming=json.loads((self.out/'verified_evidence.json').read_text())
+        self.assertFalse(incoming['quotes'])
+        with contextlib.redirect_stdout(io.StringIO()):run(now,root=self.root,out=self.out)
+        rows=list(csv.DictReader((self.root/'trades.csv').read_text().splitlines()))
+        self.assertFalse(rows)
+
     def test_new_validated_review_wakes_cycle_when_no_plan_has_ever_been_created(self):
         self.approve()
         now = AT - timedelta(hours=2)

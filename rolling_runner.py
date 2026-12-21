@@ -70,7 +70,7 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
         complete=not retry_disclosures and not stale_reference and (report.get('status') in (
                   'NO_VERIFIED_PLANS', 'REGISTRATION_WINDOW_EXPIRED') or
                   (report.get('status')=='VERIFIED_INPUT_READY' and
-                   all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE')
+                   all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE','ENTRY_DECLINE_BLOCKED')
                        for p in report.get('prices',[]))))
         if complete:
             receipt={'decision_time_jst':at.isoformat(),'plan_sha256':digest(frozen),
