@@ -23,8 +23,10 @@ def inputs():
             'excerpt':'confirmed next earnings November 10, 2026'}}
     financials={'symbol':'TEST','cik':'0000000001','revenue':110,'prior_revenue':100,'operating_income':-5,
                 'prior_operating_income':-10,'evidence_sha256':'b'*64,'checked_at':stamp}
-    row={'symbol':'TEST','signal':'反発初動','avg_dollar_volume_20':3_000_000,'close':100}
-    return row,bars(),financials,review
+    history=bars()
+    row={'symbol':'TEST','signal':'反発初動','avg_dollar_volume_20':3_000_000,
+         'price_date':history[-1]['date'],'close':round(history[-1]['close'],4)}
+    return row,history,financials,review
 
 class ApprovedRulesTests(unittest.TestCase):
     def test_positive_sales_and_positive_or_improving_income(self):
@@ -57,6 +59,21 @@ class ApprovedRulesTests(unittest.TestCase):
         self.assertEqual(p['rules_version'],VERSION)
         self.assertEqual(p['signal'],'反発初動')
         self.assertTrue(all(c['status']=='PASS' for c in p['checks'].values()))
+
+    def test_previous_close_uses_unrounded_archived_value_and_requires_matching_date(self):
+        row,b,f,r=inputs()
+        b[-1]['close']=100.5937123
+        row['close']='100.5937'
+        plan=build_plan(row,b,f,r,AT,(AT-timedelta(minutes=5)).isoformat(),'fixture://frozen-bars')
+        self.assertEqual(plan['technical_levels']['previous_close'],100.5937123)
+        for changed in (
+            {**row,'close':100.59},
+            {**row,'close':None},
+            {**row,'price_date':b[-2]['date']},
+            {k:v for k,v in row.items() if k!='price_date'},
+        ):
+            with self.subTest(changed=changed),self.assertRaises((ValueError,TypeError)):
+                build_plan(changed,b,f,r,AT,(AT-timedelta(minutes=5)).isoformat(),'fixture://frozen-bars')
 
     def test_unconfirmed_earnings_date_cannot_pass_even_with_future_date(self):
         for value in (False,None,'UNKNOWN',1):

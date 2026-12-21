@@ -67,7 +67,8 @@ def technical_levels(bars, at):
         raise ValueError('60 completed US sessions required; no missing bars')
     return {'stop_price': min(rows[d]['low'] for d in expected[-20:]),
             'target_price': max(rows[d]['high'] for d in expected),
-            'price_date': expected[-1], 'rules_version':VERSION}
+            'price_date': expected[-1], 'previous_close': rows[expected[-1]]['close'],
+            'rules_version':VERSION}
 
 
 def checked(record, at, required=True):
@@ -138,6 +139,11 @@ def build_plan(row, bars, financials, review, at, prepared_at, technical_source)
     if timestamp_ns(financials['checked_at']) > timestamp_ns(at.isoformat()):
         raise ValueError('financials checked after decision')
     levels = technical_levels(bars, at)
+    # scanner.candidate_metrics serializes the same close at four decimals.
+    # Only that exact rounding is allowed; never use it as the threshold basis.
+    prior = levels['previous_close']
+    if row.get('price_date') != levels['price_date'] or number(row.get('close')) not in (prior, round(prior, 4)):
+        raise ValueError('previous close evidence mismatch')
     guidance = checked(review['guidance_not_lowered'],at)
     decline = checked(review['decline_explanation_verified'],at)
     checked(review['no_material_business_impairment'],at)
@@ -167,3 +173,18 @@ def rebound_entry_clear(entry_price, previous_close):
     if entry <= 0 or close <= 0:
         raise ValueError('positive comparable prices required')
     return Decimal(str(entry)) * 100 > Decimal(str(close)) * 97
+
+
+def plan_previous_close(plan, at):
+    """Require the prospectively validated prior-session close on the frozen plan."""
+    import exchange_calendars as xcals
+    day = at.astimezone(NY).date()
+    cal = xcals.get_calendar('XNYS', start=str(day-timedelta(days=14)), end=str(day))
+    dates = [s.date().isoformat() for s in cal.sessions if s.date() < day]
+    levels = plan.get('technical_levels') or {}
+    if not dates or levels.get('price_date') != dates[-1] or 'previous_close' not in levels:
+        raise ValueError('previous close evidence missing or wrong session')
+    prior = number(levels['previous_close'])
+    if prior <= 0:
+        raise ValueError('positive previous close required')
+    return prior

@@ -10,6 +10,7 @@ NOW=instant(AT)+timedelta(minutes=20)
 def fixture(symbol='TEST'):
     p=dict(rules_version=__import__('strategy_rules').VERSION,symbol=symbol,signal='反発初動',decision_time_jst=AT,prepared_at=AT,
            stop_price=90,target_price=120,
+           technical_levels=dict(price_date='2026-10-22',previous_close=100),
            checks={k:dict(status='PASS',source='fixture://official',rationale='test evidence',checked_at=AT) for k in CHECKS})
     q=dict(symbol=symbol,kind='trade',market_time=AT,retrieved_at=AT,price=100,
            source='fixture',evidence_uri='fixture://raw',entry_policy='nexus_asof_60s_v1',
@@ -42,6 +43,19 @@ class EngineTests(unittest.TestCase):
                 if change=='signal': p['signal']='A'
                 rows,a=register([], [p],[q],NOW)
                 self.assertFalse(rows); self.assertEqual(a[0]['status'],'BLOCKED')
+    def test_decline_gate_cannot_be_bypassed_via_direct_registration(self):
+        for prior,should_enter in [(103,True),(104,False)]:
+            for signal in ('反発初動','反発確認'):
+                p,q=fixture();p['signal']=signal
+                p['technical_levels']['previous_close']=prior
+                rows,a=register([], [p],[q],NOW)
+                self.assertEqual(bool(rows),should_enter)
+        for levels in ({}, {'price_date':'2026-10-21','previous_close':100},
+                       {'price_date':'2026-10-22','previous_close':None}):
+            p,q=fixture();p['technical_levels']=levels
+            self.assertFalse(register([], [p],[q],NOW)[0])
+        p,q=fixture();q['price']=97
+        self.assertFalse(register([], [p],[q],NOW)[0])
     def test_duplicate_quote_and_open_symbol(self):
         p,q=fixture(); self.assertFalse(register([], [p],[q,q],NOW)[0])
         rows=self.entry(); p['decision_time_jst']='2026-10-24T23:45:00+09:00'
