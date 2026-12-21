@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "2726e1e5219db13f47142d80739c795df4be491e05977004b543312428e0c89c",
   "financial_evidence_sha256": "cab23802cc2205a8c22fa57202459bc488376580717fb6f56dc6b5a157f55d5b",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-21T23:52:45.901809+09:00",
   "generated_at": "2026-12-21T20:06:58.891594+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "Revenue and Adjusted EBITDA guidance to $7.80 billion and $2.48 billion",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "88e537ea4e4bbafab1484f30ab44b99e78e2a676e81147c74bf54786145567da",
+      "rationale": "7/30の通期売上72–74億ドル、調整EBITDA23.6–25億ドルを11/4の売上77.5–78.5億ドル、調整EBITDA中央値24.8億ドルと比較。買収寄与で連結中心値上昇、既存事業下方圧力は明記。 前回2026-12-17のSEC提出一覧との照合で追加・変更なし。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "expanding inflationary pressures and a dynamic macroeconomic environment",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "88e537ea4e4bbafab1484f30ab44b99e78e2a676e81147c74bf54786145567da",
+      "rationale": "12/17審査の12/7市場比較（対象42中35銘柄安、同社3.1%安）を再利用。11/4本文の原価インフレ、既存需要の弱さ、EPS減益と整合し、採算懸念と共通の売りが一因と推定。会社が株価原因を断定したものではない。 前回2026-12-17のSEC提出一覧との照合で追加・変更なし。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526447418/mlm-20260930.htm",
+      "published_at": "2026-11-04T21:30:59.000Z",
+      "excerpt": "is expected to remain sufficient to provide the capital resources necessary",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "322483e1538c1f8cb1311f18e230443e0023ffc266a4e4f469cac01fa84f9478",
+      "rationale": "10-Qの資本資金充足見通しと、売上増・調整EBITDA増・連結見通し増額を確認。営業利益減、既存事業コストとLNA統合リスクは監視。確認資料で重大な事業毀損は認めず。 前回2026-12-17のSEC提出一覧との照合で追加・変更なし。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm",
+      "published_at": "2026-11-04T12:01:04.000Z",
+      "excerpt": "November 4, 2026",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "88e537ea4e4bbafab1484f30ab44b99e78e2a676e81147c74bf54786145567da",
+      "rationale": "11/4の実際の決算発表を公式決算本文で確認。現行収集資料に次回確定日なし、NY 12/21時点47暦日。 前回2026-12-17のSEC提出一覧との照合で追加・変更なし。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-22T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "62ce48b93c11493f2ff78e5718f13df973bdd269aeff294dfbec5f9f1893cb8d"
 }

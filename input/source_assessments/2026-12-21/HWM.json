@@ -4,25 +4,52 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "2726e1e5219db13f47142d80739c795df4be491e05977004b543312428e0c89c",
   "financial_evidence_sha256": "089ae9396893f21d76b99e16495d05a6fa51ea47a3485f067ddc5bf2b499d921",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-21T23:52:45.901809+09:00",
   "generated_at": "2026-12-21T20:05:00.113085+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm",
+      "published_at": "2026-10-29T11:05:34.000Z",
+      "excerpt": "$ 10,290 $ 10,300 $ 10,310 Baseline Change +$250",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "8ea704569d26300c63f087539bd354df0e36aacd6329b6055b4ff5adb437cf09",
+      "rationale": "10/29開示で通期売上基準値100.5億→103億ドル、調整EBITDAとEPSも引き上げ確認。 前回2026-12-16のSEC提出一覧との照合で追加・変更なし。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_ex99-1.htm",
+      "published_at": "2026-10-29T11:05:34.000Z",
+      "excerpt": "margin decreased approximately 140 basis points year over year to 29.4%, reflecting impact from the CAM acquisition",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "8ea704569d26300c63f087539bd354df0e36aacd6329b6055b4ff5adb437cf09",
+      "rationale": "12/16審査の12/10市場比較（対象42中34銘柄安、同社4.8%安）を再利用。CAM買収に伴うファスナー部門の調整EBITDA率140bp減が短期採算懸念で、共通の売りと合わせて一因と推定。会社が株価原因を断定したものではない。 前回2026-12-16のSEC提出一覧との照合で追加・変更なし。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000036/hwm-20260930.htm",
+      "published_at": "2026-10-29T20:40:31.000Z",
+      "excerpt": "will continue to be sufficient to fund our operating and capital allocation activities",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "b36436655973c791a00ebdd2a95b1b0ad275570b0f49648e466810f198562e73",
+      "rationale": "10-Qの営業・資本配分資金の充足見通し、3Q売上29%増、営業益43%増、調整キャッシュ創出増・通期予想増額を確認。買収部門の採算低下は監視。 前回2026-12-16のSEC提出一覧との照合で追加・変更なし。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "source": "https://www.sec.gov/Archives/edgar/data/4281/000110465926119857/tm2628456d1_8k.htm",
+      "published_at": "2026-10-29T11:05:34.000Z",
+      "excerpt": "October 29, 2026",
+      "value": true,
+      "checked_at": "2026-12-21T23:52:45.901809+09:00",
+      "evidence_sha256": "9709a741d7189c290e3cd4a3c07223c98c6aa02694c79f9be425821b6e6ea6d8",
+      "rationale": "10/29の実際の決算発表を8-K本文で確認。現行収集資料に次回確定日なし、NY 12/21時点53暦日。 前回2026-12-16のSEC提出一覧との照合で追加・変更なし。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "decision_time_jst": "2026-12-22T05:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "sec_submissions_sha256": "b85dfd71257657cfb326528a59d511c4414838696b760f5fa80c0ff83006ab6f"
 }
