@@ -307,3 +307,33 @@ class RollingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare_next(self.f.now,self.root,self.out,clock=lambda:AT+timedelta(seconds=1))
         self.assertEqual(plan_path(self.root,AT).read_bytes(),saved)
+
+    def test_retry_restores_existing_registration_proof_without_new_fill(self):
+        self.approve();at=AT+timedelta(hours=1);self.plan(at);now=at+timedelta(minutes=19)
+        row=dict(t=(at-timedelta(seconds=1)).astimezone(timezone.utc).isoformat(),p=100,c=['@'],z='C',i=1,x='V')
+        evidence={**history([row]),'decision_time_jst':at.isoformat()}
+        def checked(*args,**kwargs):
+            return reconcile(*args,**kwargs,fetch_probe=lambda *a:evidence,
+                fetch_corporate=lambda *a:{'clear':True},
+                disclosure_fetcher=lambda *a:{'status':'NO_NEW_SEC_FILINGS_OBSERVED'})
+        checked(now,self.root,self.out,at=at,rolling=True,clock=lambda:now)
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(now,root=self.root,out=self.out)
+        before=(self.root/'trades.csv').read_bytes()
+        self.assertFalse(receipt_path(self.root,at).exists())
+        with contextlib.redirect_stdout(io.StringIO()):
+            cycle(now,self.root,self.out,clock=lambda:now,reconcile_fn=checked)
+        receipt=json.loads(receipt_path(self.root,at).read_text())
+        self.assertEqual(receipt['report']['registered'],1)
+        self.assertTrue(receipt['report']['entry_audit'][0]['recovered_existing_registration'])
+        self.assertEqual((self.root/'trades.csv').read_bytes(),before)
+        from checkpoint_watchdog import checked_receipt
+        self.assertEqual(checked_receipt(self.root,at,json.loads(plan_path(self.root,at).read_text()))['registered'],1)
+
+    def test_unresolved_entry_audit_does_not_publish_complete_receipt(self):
+        self.approve(); self.plan(AT)
+        now=AT+SIP_DELAY
+        cycle(now,self.root,self.out,reconcile_fn=Mock(return_value={
+            'status':'VERIFIED_INPUT_READY','prices':[{'symbol':'TEST','status':'REFERENCE_OBSERVED'}]}),
+            run_fn=Mock(return_value={'entry_audit':[]}),prepare_fn=Mock(return_value={}))
+        self.assertFalse(receipt_path(self.root,AT).exists())

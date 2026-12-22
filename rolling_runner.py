@@ -1,9 +1,11 @@
 """Prospective hourly paper entry; no broker orders or retrospective plans."""
 import json
+import csv
+from datetime import datetime
 from pathlib import Path
 from entry_schedule import NY,SIP_DELAY,registration_expires,next_slot,session_date,session_slots,plan_path,receipt_path
 from daily_runner import prepare_plans,reconcile,write_json
-from paper_engine import run,digest
+from paper_engine import run,digest,validate_ledger
 
 
 def prepare_next(now,root=Path('input'),out=Path('output'),clock=None):
@@ -20,6 +22,47 @@ def prepare_next(now,root=Path('input'),out=Path('output'),clock=None):
     write_json(plan_path(root,at),report)
     write_json(out/'plan_status.json',report)
     return report
+
+
+def restore_saved_registration(root, at, frozen, report, now):
+    """A retry may see a previously committed fill but no receipt. Recover
+    its audit from the validated paper ledger and original quote, never fill
+    again or substitute a new price for the existing entry."""
+    path = root/'trades.csv'
+    if not path.is_file():
+        return
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        ledger = list(csv.DictReader(stream))
+    previous = [row for row in ledger if row['trade_id'].endswith('-'+at.isoformat())]
+    if not previous:
+        return
+    audit = report.setdefault('entry_audit', [])
+    recorded = {row.get('trade_id') for row in audit if row.get('status')=='REGISTERED'}
+    missing = [row for row in previous if row['trade_id'] not in recorded]
+    if not missing:
+        return
+    validate_ledger(ledger, now)
+    archive = json.loads((root/'evidence.json').read_text())
+    quotes = {digest(q):q for q in archive['quotes']}
+    planned = {p['symbol']:digest(p) for p in frozen['plans']}
+    for row in missing:
+        symbol = row['symbol']
+        if row['plan_sha256'] != planned.get(symbol):
+            raise ValueError('saved registration does not match frozen plan')
+        quote = quotes[row['entry_evidence_sha256']]
+        if quote['symbol'] != symbol or datetime.fromisoformat(quote['decision_time_jst']) != at:
+            raise ValueError('saved registration does not match archived price')
+        audit[:] = [a for a in audit if a.get('symbol')!=symbol]
+        audit.append({'symbol':symbol,'status':'REGISTERED','trade_id':row['trade_id'],
+                      'decision_time_jst':at.isoformat(),'rr':float(row['rr_at_entry']),
+                      'recovered_existing_registration':True})
+        report['prices'] = [p for p in report.get('prices',[]) if p['symbol']!=symbol]
+        report['prices'].append({'symbol':symbol,'status':'REFERENCE_OBSERVED',
+                                 'price':quote['price'],'source':quote['source'],
+                                 'market_time':quote['market_time'],'retrieved_at':quote['retrieved_at'],
+                                 'evidence_uri':quote['evidence_uri'],'provider_verified':True,
+                                 'reason':'Existing registration verified against archived entry evidence'})
+    report['status']='VERIFIED_INPUT_READY'
 
 
 def cycle(now,root=Path('input'),out=Path('output'),clock=None,
@@ -56,6 +99,8 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                 report['entry_audit']=[row for row in outcome['entry_audit']
                                        if row.get('decision_time_jst')==at.isoformat() and row['symbol'] in priced]
                 report['registered']=sum(row['status']=='REGISTERED' for row in report['entry_audit'])
+        if report.get('status') != 'REGISTRATION_WINDOW_EXPIRED':
+            restore_saved_registration(root,at,frozen,report,clock() if clock else now)
         registered={row['symbol'] for row in report.get('entry_audit',[]) if row['status']=='REGISTERED'}
         for check in report.get('disclosure_checks',[]):
             check['sec_clear']=check.get('status')=='NO_NEW_SEC_FILINGS_OBSERVED'
@@ -67,14 +112,21 @@ def cycle(now,root=Path('input'),out=Path('output'),clock=None,
                               for item in report.get('disclosure_checks',[]))
         stale_reference = any(row.get('reason') == 'market price exceeds approved 20-minute delay or is in the future'
                               for row in report.get('entry_audit', []))
+        audited = {row['symbol'] for row in report.get('entry_audit', [])
+                   if row.get('status') in ('REGISTERED','BLOCKED')}
+        priced = {p['symbol'] for p in report.get('prices', [])}
+        cleared = {p['symbol'] for p in report.get('disclosure_checks', [])
+                   if p.get('status') == 'NO_NEW_SEC_FILINGS_OBSERVED'}
+        complete_prices = (bool(priced) and cleared <= priced and
+                           all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE','ENTRY_DECLINE_BLOCKED')
+                               and (p.get('status') != 'REFERENCE_OBSERVED' or p['symbol'] in audited)
+                               for p in report.get('prices',[])))
         complete=not retry_disclosures and not stale_reference and (report.get('status') in (
                   'NO_VERIFIED_PLANS', 'REGISTRATION_WINDOW_EXPIRED') or
-                  (report.get('status')=='VERIFIED_INPUT_READY' and
-                   all(p.get('status') in ('REFERENCE_OBSERVED','NO_ELIGIBLE_SIP_TRADE','ENTRY_DECLINE_BLOCKED')
-                       for p in report.get('prices',[]))))
+                  (report.get('status')=='VERIFIED_INPUT_READY' and complete_prices))
         if complete:
             receipt={'decision_time_jst':at.isoformat(),'plan_sha256':digest(frozen),
-                     'observed_at':now.isoformat(),'report':report}
+                     'observed_at':observed.isoformat(),'report':report}
             receipt['sha256']=digest(receipt)
             write_json(saved_receipt,receipt)
     try:

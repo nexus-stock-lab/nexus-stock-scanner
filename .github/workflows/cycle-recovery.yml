@@ -1,12 +1,28 @@
 name: NEXUS Checkpoint Recovery
 
 on:
+  schedule:
+    # Independent of Market Scan delivery; the calendar gates all work.
+    # Both EST and EDT regular sessions and the pre-open preparation window.
+    - cron: '0 9 * * 1-5'
+    - cron: '45 13-21 * * 1-5'
+    - cron: '7,27,47 9-22 * * 1-5'
+  push:
+    branches: [main]
+    paths: ['checkpoint_watchdog.py', 'cycle_recovery.py', '.github/workflows/cycle-recovery.yml', '.github/workflows/scan.yml']
   workflow_run:
     workflows: [NEXUS Official Source Review]
     types: [completed]
     branches: [main]
   workflow_dispatch:
     inputs:
+      watchdog:
+        description: 'Run the read-only checkpoint watchdog and recover missing live work'
+        type: boolean
+        default: true
+      relay_slot:
+        description: 'Existing future checkpoint for a bounded wake relay'
+        type: string
       recovery_only:
         description: 'Recover missing prospective research; skip if a scan is active or research is saved'
         type: boolean
@@ -19,15 +35,19 @@ permissions:
   contents: read
 
 jobs:
-  wake:
-    if: (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.recovery_only)
+  watchdog:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'push' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && (inputs.watchdog || inputs.recovery_only) && inputs.diagnostic_slot == ''))
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: write
     concurrency:
-      group: nexus-source-review-wake-main
+      group: nexus-checkpoint-dispatch-main
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -37,15 +57,15 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - name: Wake existing cycle after SIP data becomes available
+      - name: Inspect current remote plans, receipts and paper ledger; recover only missing work
         env:
-          UPSTREAM_STARTED: ${{ github.event.workflow_run.created_at || github.event.repository.updated_at }}
-          RECOVERY_ONLY: ${{ inputs.recovery_only }}
           GH_TOKEN: ${{ github.token }}
-        run: python cycle_recovery.py "$UPSTREAM_STARTED"
+          NEXUS_RELAY_SLOT: ${{ inputs.relay_slot }}
+          NEXUS_PREPARATION_ONLY: ${{ inputs.recovery_only }}
+        run: python checkpoint_watchdog.py
 
   verify:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.recovery_only
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.recovery_only && (!inputs.watchdog || inputs.diagnostic_slot != '')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
