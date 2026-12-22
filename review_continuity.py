@@ -222,11 +222,8 @@ def recover(now, root=Path('input'), command=None):
         return 'PROTECT_CHECKPOINT'
     if scan_busy(command=command):
         return 'SCAN_ACTIVE'
-    if stage == 'PREPARE':
-        from cycle_recovery import recover_preparation
-        return recover_preparation(now,root,command=command)
     repo = os.environ['GITHUB_REPOSITORY']
-    workflow = 'source-review.yml' if review else 'scan.yml'
+    workflow = 'source-review.yml' if review else 'cycle-recovery.yml'
     for name in dict.fromkeys(['source-review.yml',workflow]):
         response = command(['gh','api',f'repos/{repo}/actions/workflows/{name}/runs?branch=main&per_page=30'],
                            check=True,text=True,stdout=subprocess.PIPE)
@@ -246,7 +243,7 @@ def recover(now, root=Path('input'), command=None):
     if revision('HEAD') != revision('FETCH_HEAD'):
         return 'MAIN_ADVANCED'
     args = ['gh','workflow','run',workflow,'--ref','main']
-    command(args + ([] if review else ['-f','phase=cycle']),check=True)
+    command(args + ([] if review else ['-f','watchdog=true']),check=True)
     return stage+'_DISPATCHED'
 
 

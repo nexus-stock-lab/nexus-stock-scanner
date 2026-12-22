@@ -125,9 +125,13 @@ class ContinuityTests(unittest.TestCase):
         self.assertEqual(recover(self.now,self.root,command),'REVIEW_ACTIVE')
         self.assertEqual(len(dispatched),1)
 
+    @patch.dict(os.environ,GITHUB_REPOSITORY='test/repo')
     @patch('cycle_recovery.scan_busy',return_value=False)
-    @patch('cycle_recovery.recover_preparation',return_value='PREPARATION_DISPATCHED')
-    def test_missing_next_snapshot_recovers_before_first_slot(self,prepare,busy):
-        self.assertEqual(recover(self.now,self.root),'PREPARATION_DISPATCHED')
-        prepare.assert_called_once()
+    def test_missing_next_snapshot_recovers_before_first_slot(self,busy):
+        calls=[]
+        def command(args,**kw):
+            calls.append(args)
+            return SimpleNamespace(stdout='{"workflow_runs":[]}')
+        self.assertEqual(recover(self.now,self.root,command),'PREPARE_DISPATCHED')
+        self.assertEqual(calls[-1], ['gh','workflow','run','cycle-recovery.yml','--ref','main','-f','watchdog=true'])
         self.assertIsNone(pending_stage(AT,self.root))

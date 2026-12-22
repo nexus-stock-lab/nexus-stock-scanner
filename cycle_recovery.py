@@ -78,7 +78,7 @@ def recovery_slot(now, upstream_started, root=Path('input'), *, review_completed
                 return at, now
         if plan is None:
             continue
-        if (plan.get('plans') and plan['decision_time_jst'] == at.isoformat()
+        if (isinstance(plan.get('plans'), list) and plan['decision_time_jst'] == at.isoformat()
                 and datetime.fromisoformat(plan['prepared_at']) <= min(now, at)
                 and plan.get('sha256') == digest({k:v for k,v in plan.items() if k != 'sha256'})):
             had_plan = True
@@ -176,7 +176,12 @@ def main(started):
     if scan_busy():
         print('CHECKPOINT_SCAN_ALREADY_ACTIVE')
         return
-    subprocess.run(['gh', 'workflow', 'run', 'scan.yml', '--ref', 'main', '-f', 'phase=cycle'], check=True)
+    # All automated checkpoint wakes pass through the same short, serialized
+    # remote-state gate as scheduled recovery. The sleeping job never writes.
+    args = ['gh', 'workflow', 'run', 'cycle-recovery.yml', '--ref', 'main', '-f', 'watchdog=true']
+    if now < at:
+        args += ['-f','relay_slot='+at.isoformat()]
+    subprocess.run(args, check=True)
 
 
 if __name__ == '__main__':

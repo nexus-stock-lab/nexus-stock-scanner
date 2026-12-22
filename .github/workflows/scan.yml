@@ -8,13 +8,13 @@ on:
         type: choice
         options: [prepare, cycle, finalize, reconcile, track, gemini_probe, ir_probe, gemini_ir_probe, financial_probe]
         default: prepare
+      checkpoint_jst:
+        description: 'Existing frozen checkpoint (wait for the approved data delay)'
+        type: string
       dispatch_probe:
         description: 'Check Actions event delivery without running any market steps'
         type: boolean
         default: false
-  schedule:
-    - cron: '0 9 * * 1-5'
-    - cron: '5 13-22 * * 1-5'
 
 permissions:
   contents: write
@@ -37,7 +37,7 @@ jobs:
     env:
       NEXUS_AUTOMATED_REVIEW_ENABLED: 'true'
       NEXUS_EVENT_SCHEDULE: ${{ github.event.schedule }}
-      PHASE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 9 * * 1-5' && 'prepare' || 'cycle') || inputs.phase }}
+      PHASE: ${{ inputs.phase }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,6 +98,11 @@ jobs:
           python financial_probe.py --symbols MSFT --pending-from-latest --allow-holds \
             --verify-alternate MSFT --evidence-root output/financial_probe_evidence
           test -z "$(git status --porcelain -- input)"
+      - name: Wait for the approved delay of the existing checkpoint
+        if: env.PHASE == 'cycle' && inputs.checkpoint_jst != ''
+        env:
+          CHECKPOINT_JST: ${{ inputs.checkpoint_jst }}
+        run: python checkpoint_watchdog.py --wait
       - name: Run approved paper-validation phase
         if: env.PHASE != 'gemini_probe' && env.PHASE != 'gemini_ir_probe' && env.PHASE != 'ir_probe' && env.PHASE != 'financial_probe'
         env:
