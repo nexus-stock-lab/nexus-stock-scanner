@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "decision_time_jst": "2026-12-23T23:45:00+09:00",
-  "observed_at": "2026-12-23T20:40:13.798435+09:00",
+  "observed_at": "2026-12-23T23:12:14.068576+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -97,30 +97,51 @@
     },
     {
       "symbol": "AMRZ",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "36cf1ab2986d6b83b6b2c5c2dd4ff8d44eed82cf123011368bc746d2d299eae4",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 8/6 Q2公式FY売上125–127億ドルから10/28 Q3で122–124億ドルへ下方修正、EBITDAも31–32億から29.5–30.5億ドルに低下。既存条件不合格。12/17自己株消却は見通し変更なし。",
+        "no_material_business_impairment: 9/30現在に既報の財務報告内部統制の重要な不備が残ると10-Qに明記。売上およびEBITDAの下方修正もある。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "8/6 Q2公式FY売上125–127億ドルから10/28 Q3で122–124億ドルへ下方修正、EBITDAも31–32億から29.5–30.5億ドルに低下。既存条件不合格。12/17自己株消却は見通し変更なし。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+          "published_at": "2026-10-28T20:16:59.000Z",
+          "excerpt": "Revenues $12.2 billion to $12.4 billion Adjusted EBITDA $2.95 billion to $3.05 billion",
+          "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "公式Q3は油価による原価インフレ・高金利・天候の影響を具体的に説明。業界要因は確認できるが下方修正を免除しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+          "published_at": "2026-10-28T20:16:59.000Z",
+          "excerpt": "While oil price driven cost inflation continued to affect the industry",
+          "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "9/30現在に既報の財務報告内部統制の重要な不備が残ると10-Qに明記。売上およびEBITDAの下方修正もある。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000090/holcim-20260930.htm",
+          "published_at": "2026-10-29T20:16:14.000Z",
+          "excerpt": "disclosure controls and procedures were not effective as of September 30, 2026 because of our previously reported material weakness",
+          "evidence_sha256": "48d104aadc9f6dd64e543facd0f70b3c4a2ca252428765274487e326132ab6f0"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-10-28（対象NY日まで56暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+          "published_at": "2026-10-28T20:16:59.000Z",
+          "excerpt": "October 28, 2026 – Amrize",
+          "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-28"
         }
       },
       "official_documents": [
@@ -183,7 +204,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "9eda3c62c31e6472e973fd0f8d82c419d0626946ab0be6745f517dd720690001"
+      "assessment_sha256": "da72f6fbc3c2dec369f1690ab29ad505ee77de759bf9a84791f1f80eea1a8c1d"
     },
     {
       "symbol": "CAL",
@@ -931,27 +952,34 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "22d36e58d65856a3506633cc4b91bf8600c0b327122adacbac1a847695be21b9",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 8/3および11/2公式決算は売上実績、AFFO等を示すが比較可能な全社売上ガイダンスは確認できない。",
+        "decline_explanation_verified: 11/12 -3.80%（42/47下落）など広域下落は見えるが、テナント賃料滞納・再賃貸契約未確定、優先株発行も公式に確認。市場要因のみ、ないし一過性要因と積極的に裏付けるには不足。",
+        "no_material_business_impairment: 最新10-Qで継続企業の疑義解消、資金見通し12か月・開示統制有効を確認。一方テナントの複数賃貸契約不履行、未確定の再賃貸および11/9資本調達契約による重大事業影響の否定は不十分。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "8/3および11/2公式決算は売上実績、AFFO等を示すが比較可能な全社売上ガイダンスは確認できない。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/12 -3.80%（42/47下落）など広域下落は見えるが、テナント賃料滞納・再賃貸契約未確定、優先株発行も公式に確認。市場要因のみ、ないし一過性要因と積極的に裏付けるには不足。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "最新10-Qで継続企業の疑義解消、資金見通し12か月・開示統制有効を確認。一方テナントの複数賃貸契約不履行、未確定の再賃貸および11/9資本調達契約による重大事業影響の否定は不十分。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-02（対象NY日まで51暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1677576/000167757626000005/iipr-20261102xexx991.htm",
+          "published_at": "2026-11-02T21:50:38.000Z",
+          "excerpt": "November 2, 2026 – Innovative Industrial Properties",
+          "evidence_sha256": "1487a379aae4611300f7ed59568d7170328f33616f1c02b235710b772a140b0b",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-02"
         }
       },
       "official_documents": [
@@ -1014,34 +1042,43 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "280881534bc36ce4a2e0dac30c1c92611cb84199f9b9b07f6942fc50c019cead"
+      "assessment_sha256": "aaad12310547b2338536889ccab0bc6da255e7505eb5e926d1dedecbf6333586"
     },
     {
       "symbol": "INR",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "a8f80acd998fa50d935a1c0efb85b73ef5c7920f699b710bf392712a5a075e20",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 最新10-Qが内部統制の重要な不備と開示統制無効を明記。11/18再編発表、12/1 8-K12Bおよび旧会社Form 15の提出も確認。重大問題なしとは判断できない。",
+        "guidance_not_lowered: 公式Q3は生産量・支出ガイダンスのレンジを狭めたが比較可能な売上金額の明示見通しを確認できない。12月の持株会社再編に伴う旧CIKからの移行開示もあり、現在の売上見通しの連続性未確認。",
+        "next_earnings: 11/9決算発表は44日以内だが、12月の持株会社再編で旧CIKから移行。新発行体の次回決算発表有無を現資料では確認し切れない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "公式Q3は生産量・支出ガイダンスのレンジを狭めたが比較可能な売上金額の明示見通しを確認できない。12月の持株会社再編に伴う旧CIKからの移行開示もあり、現在の売上見通しの連続性未確認。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "公式Q3は商品価格変動と63.2百万ドルの時価評価ヘッジ損を明記。9/16 -9.68%は34/47下落。商品市況・ヘッジ評価が影響した可能性はあるが因果は断定しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2029118/000202911826000129/inr-20260930.htm",
+          "published_at": "2026-11-09T21:27:04.000Z",
+          "excerpt": "Oil, natural gas and NGLs are commodities and, therefore, their prices are subject to wide fluctuations",
+          "evidence_sha256": "f4914801cd1a5bc4698709494eb385ba5f237dbbd07b06c72563bf3365ec4a9d"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "最新10-Qが内部統制の重要な不備と開示統制無効を明記。11/18再編発表、12/1 8-K12Bおよび旧会社Form 15の提出も確認。重大問題なしとは判断できない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/2029118/000202911826000129/inr-20260930.htm",
+          "published_at": "2026-11-09T21:27:04.000Z",
+          "excerpt": "disclosure controls and procedures were not effective because of certain material weaknesses in our internal control over financial reporting",
+          "evidence_sha256": "f4914801cd1a5bc4698709494eb385ba5f237dbbd07b06c72563bf3365ec4a9d"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/9決算発表は44日以内だが、12月の持株会社再編で旧CIKから移行。新発行体の次回決算発表有無を現資料では確認し切れない。"
         }
       },
       "official_documents": [
@@ -1107,7 +1144,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "06f6d5f300f2a9d594d68931659a1d70b7226ae3434990c7bd33e58eb108cdab"
+      "assessment_sha256": "b766bee6b8275ae789733bcd239b2272d727309d4ff1d530801acb48570e366a"
     },
     {
       "symbol": "IPGP",
@@ -1282,27 +1319,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "d4709e66959f8a26ed40278068e0cda1456e53734f4dac54523c5b1fdb77c60f",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 10/29 10-Qは開示統制有効、借入条項遵守、事業成長。12/4人事交代および11/5社債借換の8-K確認。ただし提出一覧の11/23 8-K Other Events本文が当日／既存アーカイブに見つからず、新規重大事象の否定は不可。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Q3で連結売上見通し下限引上げ、12/4の最新人事発表は見通し変更を伴わない。ただし11/23の8-K本文は未保存のため重大事項の判定は別途保留。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm",
+          "published_at": "2026-10-29T10:04:22.000Z",
+          "excerpt": "Increases bottom end of the revenue guidance range to $23.5 billion to $23.7 billion (prev. $23.2 billion to $23.7 billion)",
+          "evidence_sha256": "911877344283c43fb52cc49d41d1f08cb2b452163903478fe88ad0f12a94fb1e"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "7/30の大幅下落はQ2発表翌日で一時的な利益要因への懸念、6/18はLHX -5.86%・NOC -5.21%、11/4はLHX -6.45%・NOC -4.53%、8/17もLHX -4.60%・NOC -2.67%で同業共通要因を合理的に推定。11/5提出の社債発行は既存債償還資金。下落因果は断定しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000054/exhibit991q2cy26earnings.htm",
+          "published_at": "2026-07-29T20:08:15.000Z",
+          "excerpt": "partially offset by lower net asset and investment gains",
+          "evidence_sha256": "a4114c4af703c2b2f8e7e92d940503d024a821c1f6127126201b85b9e52adde9"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "10/29 10-Qは開示統制有効、借入条項遵守、事業成長。12/4人事交代および11/5社債借換の8-K確認。ただし提出一覧の11/23 8-K Other Events本文が当日／既存アーカイブに見つからず、新規重大事象の否定は不可。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-10-29（対象NY日まで55暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm",
+          "published_at": "2026-10-29T10:04:22.000Z",
+          "excerpt": "October 29, 2026 — L3Harris Technologies",
+          "evidence_sha256": "911877344283c43fb52cc49d41d1f08cb2b452163903478fe88ad0f12a94fb1e",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-29"
         }
       },
       "official_documents": [
@@ -1368,7 +1420,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "14c9c5b0e2d7c4e9a74838a9f14b1f8e910a9af382374848cab8ac3c4962197d"
+      "assessment_sha256": "c2bc573b3f749933c28fc852d3400de1b6c9ae188df705e1ee90d16dd0ba4bb2"
     },
     {
       "symbol": "LINC",
@@ -1495,27 +1547,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "60e18fb805086a55374e5cdf19fa441896418d4a9d52d9ee2ec2a01d59c105e5",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: Q3取引売上14%減、調整EBITDA見通し190–195百万から180–185百万に下方修正。10-Qがゼロクリック検索による有機流入減と獲得費増を明示。Nav買収は2026業績への重要影響なしだが構造変化に対する改善は未確定。重大な事業毀損がないとの積極的裏付けが不足。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "12/14 Nav買収発表で11/4の四半期・通期見通しを明示的に維持。Q3売上797–803百万、Q2の795–805百万と中央値800百万は同じ。ただしQ3調整EBITDAは下方修正。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000039/exhibit991_projectnebulapr.htm",
+          "published_at": "2026-12-14T23:46:32.000Z",
+          "excerpt": "LegalZoom is reaffirming the fourth quarter and full year 2026 outlook it provided on November 4, 2026",
+          "evidence_sha256": "1addf520a19adcc571bd57f2912cc9217f2487cd5d8cc24e21c50285c49a8fc8"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "8/6 -30.06%はQ2翌日、11/5 -13.70%もQ3翌日。公式資料が伝統的検索から顧客発見経路の業界横断的変化を示す。11/5は研究対象41/47下落。業界変化と個別利益見通しへの懸念による下落と推定。ただし一過性とは限らない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000029/lz-q22026earningsxexx991.htm",
+          "published_at": "2026-08-05T20:06:07.000Z",
+          "excerpt": "reflecting the recent industry-wide shift in customer discovery away from traditional search",
+          "evidence_sha256": "6e4fd0087eb949651f8b0bf2a919027373d934a7663fde680b6251ff5b728b6c"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q3取引売上14%減、調整EBITDA見通し190–195百万から180–185百万に下方修正。10-Qがゼロクリック検索による有機流入減と獲得費増を明示。Nav買収は2026業績への重要影響なしだが構造変化に対する改善は未確定。重大な事業毀損がないとの積極的裏付けが不足。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-04（対象NY日まで49暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000035/lz-q32026earningsxexx991.htm",
+          "published_at": "2026-11-04T21:03:22.000Z",
+          "excerpt": "November 4, 2026 – LegalZoom",
+          "evidence_sha256": "1b9a254bf56e76569dad12fae60d0a095dd3b9263a46b661084fa443b39d1e11",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -1581,7 +1648,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "ea2eff61850dbb7eefeca598076c6d35e3303747c69fa01c3ca9feb2a79278d5"
+      "assessment_sha256": "85267e5961c65dc2bb00133970a09a73521935f4cb18f53623e8dab8b00617ab"
     },
     {
       "symbol": "MP",
@@ -1689,30 +1756,47 @@
     },
     {
       "symbol": "NOC",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "f32710d8a2fdfa690e530bae23e8e759ea49e3fe2db8bc5f2f85da8d9fd1a72c",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "next_earnings: 次回決算日を示す発表は現資料で確認できない。最新実際決算10/20から対象12/23まで64暦日で60日条件外。推定日を使用しない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "7/21第2四半期の売上見通し$43,750–44,250百万と10/20 Q3は同額。利益見通しは増額。11/30事業部人事リリースは売上変更なし。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+          "published_at": "2026-10-20T10:00:28.000Z",
+          "excerpt": "2026 Guidance ($ in millions, except per share amounts) As of 10/20/2026 Sales $43,750 — $44,250",
+          "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "6/18 NOC -5.21%・LHX -5.86%、11/4 NOC -4.53%・LHX -6.45%など同業との同時下落があり、セクター要因を合理的に推定。Q3受注残1100億ドル、売上+7%。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+          "published_at": "2026-10-20T10:00:28.000Z",
+          "excerpt": "Backlog increases to $110 billion",
+          "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Q3 10-Qは借入契約条項遵守と短長期流動性、Q3売上増加、利益見通し増額、11/30人事継承。事業毀損を示す新規業績開示は確認なし。ただし契約実行等のリスクは残る。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000038/noc-20260930.htm",
+          "published_at": "2026-10-20T20:01:50.000Z",
+          "excerpt": "At September 30, 2026, the company was in compliance with all covenants under its credit agreements.",
+          "evidence_sha256": "e218c6f7a9f649d1e039c13ecfa7c8aff662457231e976affb13f2eda0074dfe"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "rationale": "次回決算日を示す発表は現資料で確認できない。最新実際決算10/20から対象12/23まで64暦日で60日条件外。推定日を使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+          "published_at": "2026-10-20T10:00:28.000Z",
+          "excerpt": "October 20, 2026 – Northrop Grumman Corporation (NYSE: NOC) reported third quarter",
+          "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
         }
       },
       "official_documents": [
@@ -1778,34 +1862,54 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "a251461dd9848244c9ef1da5cfee26a735323dffbccab2354cc2d675ad2eb79a"
+      "assessment_sha256": "fb9597ba5a8757590fcfd36b87deb3312a30f59783b4491d54582c8bf453be61"
     },
     {
       "symbol": "NOVT",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "6229ab7c810fc5a536988eed828fc458b18fdad5ffa12bfd864b69d5670f737d",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "8/5公式Q2の通期GAAP売上$1,130–1,140百万に対し11/9は$1,135–1,140百万。下限引上げ、上限維持。調整EPSは従来$3.68–3.74から$3.66–3.71へ小幅下方修正であり、売上見通しの下方修正とは区別する。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453760/novt-ex99_1.htm",
+          "published_at": "2026-11-09T21:50:33.000Z",
+          "excerpt": "For the full year 2026, the Company now expects GAAP revenue to be in the range of $1,135 million to $1,140 million",
+          "evidence_sha256": "2c349dce34266b7912b8a65f50f2906f16af7f0145212eaefdec5810e22aa10f"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Q3のGAAP利益減少、買収関連費用増加、調整EPS通期レンジの小幅低下に対する失望が一因と推定。11/10 -15.26%は決算翌日（研究銘柄35/47下落）、11/20 -11.22%（46/47下落）。Q3は売上+23%、買収後の調整EBITDA+38%・営業CF39.3百万、Riverpointは想定通り。短期費用と市場要因の複合と推定し、断定しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/novt-20261002.htm",
+          "published_at": "2026-11-09T22:00:51.000Z",
+          "excerpt": "The Company recognized $ 26.5 million in acquisition-related costs for the nine months ended October 2, 2026 and recognized $ 2.1 million in acquisition-related costs for the nine months ended September 26, 2025",
+          "evidence_sha256": "ba3d77e980ec66b723bb691bd9c69f4a19a680d623204420b76a6e1c3ddaa3d6"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Q3 10-Qで12か月以上の資金見通し、財務制限条項遵守、開示統制有効、商号の減損テストで損失なし。Q3のGAAP利益低下と買収・借入リスクを考慮しても売上見通し下限引上げ、調整EBITDA・営業CF増加、Riverpointは計画通り。提出一覧に11/9以後の業績・重大事象開示なし。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/novt-20261002.htm",
+          "published_at": "2026-11-09T22:00:51.000Z",
+          "excerpt": "We believe our future operating cash flows will be sufficient to meet our future operating and capital expenditure cash needs for the foreseeable future, including at least the next 12 months.",
+          "evidence_sha256": "ba3d77e980ec66b723bb691bd9c69f4a19a680d623204420b76a6e1c3ddaa3d6"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-09（対象NY日まで44暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453760/novt-ex99_1.htm",
+          "published_at": "2026-11-09T21:50:33.000Z",
+          "excerpt": "BOSTON, November 9, 2026",
+          "evidence_sha256": "2c349dce34266b7912b8a65f50f2906f16af7f0145212eaefdec5810e22aa10f",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-09"
         }
       },
       "official_documents": [
@@ -1871,7 +1975,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "6bfdd784155ae5217b255650a33ee71c2284d487d0008015a051bab86e555d63"
+      "assessment_sha256": "a3749038708cb6b185f1cba7df0ee24d059eb28a4ed4ad4f301616f3dd21ff62",
+      "packet_sha256": "cb8f9ded22ecea1e86b57aee2bb8156a20eca5bbdf7453d46b7cb7f2180d055a",
+      "saved_path": "input/review_inbox/2026-12-23/NOVT.json"
     },
     {
       "symbol": "ORCL",
@@ -2241,27 +2347,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "c454b7a75941c01f8706de4e119472163c59892b6a8b7483d61d3a5be4775bb6",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 最新11/4 10-Qおよび12/16 VAC買収補足資料に比較可能な売上ガイダンスの明確な維持を確認できない。2016年の旧決算発表は流用しない。",
+        "no_material_business_impairment: 12/16 VAC買収補足報告に買収先の財務・リスクを含む。大型買収の資金・統合、係争等の評価範囲が不足するため重大な事業毀損なしと確定しない。",
+        "next_earnings: SEC一覧の最新10-Qは2026/11/04だが、実際の決算発表日を示す最新公式リリースが現在のアーカイブにない。2016/03/08発表は期限外。四半期末日や提出日の代用は禁止。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "最新11/4 10-Qおよび12/16 VAC買収補足資料に比較可能な売上ガイダンスの明確な維持を確認できない。2016年の旧決算発表は流用しない。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "公式10-Qの市況感応度と6/5 -13.47%（40/47下落）、3/3 -10.61%（33/47下落）から、原材料価格変動や市場要因の影響を合理的に推定。個別の大型買収リスクも存在し、単独原因と断定しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/1385849/000138584926000037/efr-20260930.htm",
+          "published_at": "2026-11-04T21:54:28.000Z",
+          "excerpt": "Commodity price risk is defined as the potential loss that we may incur as a result of changes in the market value of uranium, vanadium, REEs, HMC and HMS products.",
+          "evidence_sha256": "a2373da9cf3289fe6ee79b0e1c345cc2ce334c9e157c4af8666579e1ad3ea8e5"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "12/16 VAC買収補足報告に買収先の財務・リスクを含む。大型買収の資金・統合、係争等の評価範囲が不足するため重大な事業毀損なしと確定しない。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "SEC一覧の最新10-Qは2026/11/04だが、実際の決算発表日を示す最新公式リリースが現在のアーカイブにない。2016/03/08発表は期限外。四半期末日や提出日の代用は禁止。"
         }
       },
       "official_documents": [
@@ -2324,34 +2434,54 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "be2ba0aae0082796335fec8e2588d239167440dc9020a50da5f2a5e12ca929ac"
+      "assessment_sha256": "fbaf9c360a3f70ec5d11e1ee2705e47ae248c04e703fd16b4c5c465aceb96ab5"
     },
     {
       "symbol": "VSEC",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "b3a1f2bd4e86c021de32f137036a0e44a6f791baedfe7d062e6fc33efb895f7d",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "第2四半期の61–64%から第3四半期65–66.5%へ売上成長率見通しを引き上げ。利益率見通しも上方修正。直近SEC提出一覧では11月5日10-Q以降に業績変更の8-Kなし。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm",
+          "published_at": "2026-11-04T21:46:37.000Z",
+          "excerpt": "VSE now expects full year 2026 revenue growth of 65% to 66.5%, up from its prior outlook of 61% to 64%.",
+          "evidence_sha256": "315578afd233c68cbbbdde4bb044f8ddda84d2af882628247c94ee01bf4c6b07"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "公式Q3はエンジン修理・流通需要と買収寄与を説明。research日足では12/10にVSEC -10.09%、47研究銘柄中42下落、11/20にVSEC -5.70%、46/47下落。広範なリスク回避と買収統合への感応度が下落の一因という合理的推定。因果関係の断定ではない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm",
+          "published_at": "2026-11-04T21:46:37.000Z",
+          "excerpt": "Broad-based demand, led by engine aftermarket activity in repair and distribution, drove strong core business performance alongside contributions from recent acquisitions.",
+          "evidence_sha256": "315578afd233c68cbbbdde4bb044f8ddda84d2af882628247c94ee01bf4c6b07"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "11/5の10-Qは12か月以上の流動性を見込み、9/30財務制限条項遵守、開示統制の有効性を確認。Q3売上541百万ドル・営業CF56百万ドル、FY売上見通し引上げ。旧Fleet売却の減損は過年度の非継続事業。11/4配当資料、SEC最新一覧を確認し、継続事業に重大な毀損を示す新規開示は確認なし。買収負債と統合リスクは残る。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000076/vsec-20260930.htm",
+          "published_at": "2026-11-05T21:58:19.000Z",
+          "excerpt": "will provide sufficient liquidity for business operations as well as capital expenditures, dividends, and other capital requirements associated with its business operations over the next twelve months",
+          "evidence_sha256": "2469e5d5ab944c1af85f11b62e174ad0b32d45df013359c11f0a0cb0b5c02806"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-04（対象NY日まで49暦日、60日以内）。推定日は使用しない。",
+          "checked_at": "2026-12-23T23:08:25.354534+09:00",
+          "source": "https://www.sec.gov/Archives/edgar/data/102752/000010275226000070/vse-prxq3x2026earningsrele.htm",
+          "published_at": "2026-11-04T21:46:37.000Z",
+          "excerpt": "MIRAMAR, FLORIDA, November 4, 2026",
+          "evidence_sha256": "315578afd233c68cbbbdde4bb044f8ddda84d2af882628247c94ee01bf4c6b07",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
         }
       },
       "official_documents": [
@@ -2417,7 +2547,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "6fa3f277df862d5c3a3c06c8b1a8d4f442c404a6d2ebccd18baa7fd464502f54"
+      "assessment_sha256": "3c0c496bdb2003d692f89a1f7d599eea30253ec11e628e5f08f320234ce24614",
+      "packet_sha256": "8d8b71219af6ef4b6924157e8667d7d691ae527f53f7fe00deeafe1cd1b63062",
+      "saved_path": "input/review_inbox/2026-12-23/VSEC.json"
     },
     {
       "symbol": "XPER",
@@ -2510,29 +2642,23 @@
       "assessment_sha256": "513127cec35908b8a66120d839c80bb0112682ee9ca932e003181d9a8d6d6f94"
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 2,
+  "local_readback_count": 2,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 27
+    "PASS": 2,
+    "FAIL": 3,
+    "INSUFFICIENT_EVIDENCE": 22
   },
   "financial_pass_count": 27,
-  "unreviewed_unheld": [
+  "unreviewed_unheld": [],
+  "reviewed_unheld_holds": [
+    "MP",
     "UUUU",
-    "AMRZ",
-    "INR",
-    "NOVT",
     "LZ",
     "LHX",
-    "VSEC",
-    "NOC",
     "IIPR"
-  ],
-  "reviewed_unheld_holds": [
-    "MP"
   ],
   "held_pending": [
     "XPER",
@@ -2553,22 +2679,13 @@
     "ORCL",
     "PRLB"
   ],
-  "direct_review_focus": [
-    "UUUU",
-    "AMRZ",
-    "INR"
-  ],
+  "direct_review_focus": [],
   "pending_review_queue": [
     "XPER",
     "MP",
     "UUUU",
-    "AMRZ",
-    "INR",
-    "NOVT",
     "LZ",
     "LHX",
-    "VSEC",
-    "NOC",
     "IIPR",
     "CW",
     "CAL",
@@ -2587,7 +2704,7 @@
     "ORCL",
     "PRLB"
   ],
-  "active_pass_count": 0,
+  "active_pass_count": 2,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-23T20:34:56.656212+09:00",
@@ -2788,6 +2905,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 9,
+  "codex_pending_count": 0,
   "codex_queue_path": "input/review_reports/2026-12-23/codex_queue.json"
 }
