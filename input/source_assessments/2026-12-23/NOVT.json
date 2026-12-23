@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "6229ab7c810fc5a536988eed828fc458b18fdad5ffa12bfd864b69d5670f737d",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:36:08.690147+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "8/5公式Q2の通期GAAP売上$1,130–1,140百万に対し11/9は$1,135–1,140百万。下限引上げ、上限維持。調整EPSは従来$3.68–3.74から$3.66–3.71へ小幅下方修正であり、売上見通しの下方修正とは区別する。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453760/novt-ex99_1.htm",
+      "published_at": "2026-11-09T21:50:33.000Z",
+      "excerpt": "For the full year 2026, the Company now expects GAAP revenue to be in the range of $1,135 million to $1,140 million",
+      "evidence_sha256": "2c349dce34266b7912b8a65f50f2906f16af7f0145212eaefdec5810e22aa10f"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "Q3のGAAP利益減少、買収関連費用増加、調整EPS通期レンジの小幅低下に対する失望が一因と推定。11/10 -15.26%は決算翌日（研究銘柄35/47下落）、11/20 -11.22%（46/47下落）。Q3は売上+23%、買収後の調整EBITDA+38%・営業CF39.3百万、Riverpointは想定通り。短期費用と市場要因の複合と推定し、断定しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/novt-20261002.htm",
+      "published_at": "2026-11-09T22:00:51.000Z",
+      "excerpt": "The Company recognized $ 26.5 million in acquisition-related costs for the nine months ended October 2, 2026 and recognized $ 2.1 million in acquisition-related costs for the nine months ended September 26, 2025",
+      "evidence_sha256": "ba3d77e980ec66b723bb691bd9c69f4a19a680d623204420b76a6e1c3ddaa3d6"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "Q3 10-Qで12か月以上の資金見通し、財務制限条項遵守、開示統制有効、商号の減損テストで損失なし。Q3のGAAP利益低下と買収・借入リスクを考慮しても売上見通し下限引上げ、調整EBITDA・営業CF増加、Riverpointは計画通り。提出一覧に11/9以後の業績・重大事象開示なし。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/novt-20261002.htm",
+      "published_at": "2026-11-09T22:00:51.000Z",
+      "excerpt": "We believe our future operating cash flows will be sufficient to meet our future operating and capital expenditure cash needs for the foreseeable future, including at least the next 12 months.",
+      "evidence_sha256": "ba3d77e980ec66b723bb691bd9c69f4a19a680d623204420b76a6e1c3ddaa3d6"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-09（対象NY日まで44暦日、60日以内）。推定日は使用しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453760/novt-ex99_1.htm",
+      "published_at": "2026-11-09T21:50:33.000Z",
+      "excerpt": "BOSTON, November 9, 2026",
+      "evidence_sha256": "2c349dce34266b7912b8a65f50f2906f16af7f0145212eaefdec5810e22aa10f",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-09"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }

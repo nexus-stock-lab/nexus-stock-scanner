@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "60e18fb805086a55374e5cdf19fa441896418d4a9d52d9ee2ec2a01d59c105e5",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:35:57.385338+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "12/14 Nav買収発表で11/4の四半期・通期見通しを明示的に維持。Q3売上797–803百万、Q2の795–805百万と中央値800百万は同じ。ただしQ3調整EBITDAは下方修正。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000039/exhibit991_projectnebulapr.htm",
+      "published_at": "2026-12-14T23:46:32.000Z",
+      "excerpt": "LegalZoom is reaffirming the fourth quarter and full year 2026 outlook it provided on November 4, 2026",
+      "evidence_sha256": "1addf520a19adcc571bd57f2912cc9217f2487cd5d8cc24e21c50285c49a8fc8"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "8/6 -30.06%はQ2翌日、11/5 -13.70%もQ3翌日。公式資料が伝統的検索から顧客発見経路の業界横断的変化を示す。11/5は研究対象41/47下落。業界変化と個別利益見通しへの懸念による下落と推定。ただし一過性とは限らない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000029/lz-q22026earningsxexx991.htm",
+      "published_at": "2026-08-05T20:06:07.000Z",
+      "excerpt": "reflecting the recent industry-wide shift in customer discovery away from traditional search",
+      "evidence_sha256": "6e4fd0087eb949651f8b0bf2a919027373d934a7663fde680b6251ff5b728b6c"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q3取引売上14%減、調整EBITDA見通し190–195百万から180–185百万に下方修正。10-Qがゼロクリック検索による有機流入減と獲得費増を明示。Nav買収は2026業績への重要影響なしだが構造変化に対する改善は未確定。重大な事業毀損がないとの積極的裏付けが不足。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-11-04（対象NY日まで49暦日、60日以内）。推定日は使用しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1286139/000128613926000035/lz-q32026earningsxexx991.htm",
+      "published_at": "2026-11-04T21:03:22.000Z",
+      "excerpt": "November 4, 2026 – LegalZoom",
+      "evidence_sha256": "1b9a254bf56e76569dad12fae60d0a095dd3b9263a46b661084fa443b39d1e11",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }

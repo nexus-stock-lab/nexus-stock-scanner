@@ -4,25 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "a8f80acd998fa50d935a1c0efb85b73ef5c7920f699b710bf392712a5a075e20",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:35:39.050464+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "公式Q3は生産量・支出ガイダンスのレンジを狭めたが比較可能な売上金額の明示見通しを確認できない。12月の持株会社再編に伴う旧CIKからの移行開示もあり、現在の売上見通しの連続性未確認。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "公式Q3は商品価格変動と63.2百万ドルの時価評価ヘッジ損を明記。9/16 -9.68%は34/47下落。商品市況・ヘッジ評価が影響した可能性はあるが因果は断定しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2029118/000202911826000129/inr-20260930.htm",
+      "published_at": "2026-11-09T21:27:04.000Z",
+      "excerpt": "Oil, natural gas and NGLs are commodities and, therefore, their prices are subject to wide fluctuations",
+      "evidence_sha256": "f4914801cd1a5bc4698709494eb385ba5f237dbbd07b06c72563bf3365ec4a9d"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "最新10-Qが内部統制の重要な不備と開示統制無効を明記。11/18再編発表、12/1 8-K12Bおよび旧会社Form 15の提出も確認。重大問題なしとは判断できない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2029118/000202911826000129/inr-20260930.htm",
+      "published_at": "2026-11-09T21:27:04.000Z",
+      "excerpt": "disclosure controls and procedures were not effective because of certain material weaknesses in our internal control over financial reporting",
+      "evidence_sha256": "f4914801cd1a5bc4698709494eb385ba5f237dbbd07b06c72563bf3365ec4a9d"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/9決算発表は44日以内だが、12月の持株会社再編で旧CIKから移行。新発行体の次回決算発表有無を現資料では確認し切れない。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }

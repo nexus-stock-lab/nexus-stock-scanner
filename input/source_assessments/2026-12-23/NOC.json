@@ -4,25 +4,48 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "f32710d8a2fdfa690e530bae23e8e759ea49e3fe2db8bc5f2f85da8d9fd1a72c",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:36:04.382084+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "7/21第2四半期の売上見通し$43,750–44,250百万と10/20 Q3は同額。利益見通しは増額。11/30事業部人事リリースは売上変更なし。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+      "published_at": "2026-10-20T10:00:28.000Z",
+      "excerpt": "2026 Guidance ($ in millions, except per share amounts) As of 10/20/2026 Sales $43,750 — $44,250",
+      "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "6/18 NOC -5.21%・LHX -5.86%、11/4 NOC -4.53%・LHX -6.45%など同業との同時下落があり、セクター要因を合理的に推定。Q3受注残1100億ドル、売上+7%。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+      "published_at": "2026-10-20T10:00:28.000Z",
+      "excerpt": "Backlog increases to $110 billion",
+      "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "Q3 10-Qは借入契約条項遵守と短長期流動性、Q3売上増加、利益見通し増額、11/30人事継承。事業毀損を示す新規業績開示は確認なし。ただし契約実行等のリスクは残る。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000038/noc-20260930.htm",
+      "published_at": "2026-10-20T20:01:50.000Z",
+      "excerpt": "At September 30, 2026, the company was in compliance with all covenants under its credit agreements.",
+      "evidence_sha256": "e218c6f7a9f649d1e039c13ecfa7c8aff662457231e976affb13f2eda0074dfe"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "次回決算日を示す発表は現資料で確認できない。最新実際決算10/20から対象12/23まで64暦日で60日条件外。推定日を使用しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000037/noc-09302026xearningsrelea.htm",
+      "published_at": "2026-10-20T10:00:28.000Z",
+      "excerpt": "October 20, 2026 – Northrop Grumman Corporation (NYSE: NOC) reported third quarter",
+      "evidence_sha256": "55d5627969f70d8464143ad0ca81eeec3357a586d74be9743bd877bf1f5f35f3"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }

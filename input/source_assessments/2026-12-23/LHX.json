@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "d4709e66959f8a26ed40278068e0cda1456e53734f4dac54523c5b1fdb77c60f",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:35:48.781839+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "Q3で連結売上見通し下限引上げ、12/4の最新人事発表は見通し変更を伴わない。ただし11/23の8-K本文は未保存のため重大事項の判定は別途保留。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm",
+      "published_at": "2026-10-29T10:04:22.000Z",
+      "excerpt": "Increases bottom end of the revenue guidance range to $23.5 billion to $23.7 billion (prev. $23.2 billion to $23.7 billion)",
+      "evidence_sha256": "911877344283c43fb52cc49d41d1f08cb2b452163903478fe88ad0f12a94fb1e"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "7/30の大幅下落はQ2発表翌日で一時的な利益要因への懸念、6/18はLHX -5.86%・NOC -5.21%、11/4はLHX -6.45%・NOC -4.53%、8/17もLHX -4.60%・NOC -2.67%で同業共通要因を合理的に推定。11/5提出の社債発行は既存債償還資金。下落因果は断定しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000054/exhibit991q2cy26earnings.htm",
+      "published_at": "2026-07-29T20:08:15.000Z",
+      "excerpt": "partially offset by lower net asset and investment gains",
+      "evidence_sha256": "a4114c4af703c2b2f8e7e92d940503d024a821c1f6127126201b85b9e52adde9"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "10/29 10-Qは開示統制有効、借入条項遵守、事業成長。12/4人事交代および11/5社債借換の8-K確認。ただし提出一覧の11/23 8-K Other Events本文が当日／既存アーカイブに見つからず、新規重大事象の否定は不可。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-10-29（対象NY日まで55暦日、60日以内）。推定日は使用しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000084/exhibit991q3cy26earnings.htm",
+      "published_at": "2026-10-29T10:04:22.000Z",
+      "excerpt": "October 29, 2026 — L3Harris Technologies",
+      "evidence_sha256": "911877344283c43fb52cc49d41d1f08cb2b452163903478fe88ad0f12a94fb1e",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-29"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }

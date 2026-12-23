@@ -4,25 +4,51 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
   "financial_evidence_sha256": "36cf1ab2986d6b83b6b2c5c2dd4ff8d44eed82cf123011368bc746d2d299eae4",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-23T23:08:25.354534+09:00",
   "generated_at": "2026-12-23T20:35:04.099999+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "8/6 Q2公式FY売上125–127億ドルから10/28 Q3で122–124億ドルへ下方修正、EBITDAも31–32億から29.5–30.5億ドルに低下。既存条件不合格。12/17自己株消却は見通し変更なし。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+      "published_at": "2026-10-28T20:16:59.000Z",
+      "excerpt": "Revenues $12.2 billion to $12.4 billion Adjusted EBITDA $2.95 billion to $3.05 billion",
+      "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "公式Q3は油価による原価インフレ・高金利・天候の影響を具体的に説明。業界要因は確認できるが下方修正を免除しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+      "published_at": "2026-10-28T20:16:59.000Z",
+      "excerpt": "While oil price driven cost inflation continued to affect the industry",
+      "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "rationale": "9/30現在に既報の財務報告内部統制の重要な不備が残ると10-Qに明記。売上およびEBITDAの下方修正もある。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000090/holcim-20260930.htm",
+      "published_at": "2026-10-29T20:16:14.000Z",
+      "excerpt": "disclosure controls and procedures were not effective as of September 30, 2026 because of our previously reported material weakness",
+      "evidence_sha256": "48d104aadc9f6dd64e543facd0f70b3c4a2ca252428765274487e326132ab6f0"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "rationale": "当日保存済みSEC提出一覧と最新資料を照合。次回決算日を示す公式発表は確認できず、実際の直近決算発表は2026-10-28（対象NY日まで56暦日、60日以内）。推定日は使用しない。",
+      "checked_at": "2026-12-23T23:08:25.354534+09:00",
+      "source": "https://www.sec.gov/Archives/edgar/data/2035989/000203598926000087/amrizeq32026pressrelease.htm",
+      "published_at": "2026-10-28T20:16:59.000Z",
+      "excerpt": "October 28, 2026 – Amrize",
+      "evidence_sha256": "680b81eb579a7c7995faa3b708772b01ce0d351c5b8f2c4426b8843964584698",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-28"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00"
 }
