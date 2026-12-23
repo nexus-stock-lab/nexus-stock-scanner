@@ -1,0 +1,44 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "MP",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "fbd5ce825881e9c59e4a391510a40e7fdedea964379b80e03f161afafdc6010d",
+  "financial_evidence_sha256": "e5bf5c884655df598b2e1cb79960ca64e6732a705b2ef368261811f4433e610b",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-23T20:38:27.404443+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-24T05:45:00+09:00",
+  "automated_evidence_sha256": "3c8dd0568c91d149bd19b2690bd616988e9110c499067370ccd2974fb41c8d0d",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The provided documents do not contain quantitative full-year or future revenue guidance targets from the company to evaluate whether guidance was lowered."
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "The supplied documents do not mention or provide stock price decline data, stock market drop events, or context regarding a recent drop in MP stock price."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The latest Q3 2026 10-Q filing demonstrates solid business operational momentum, including cash, cash equivalents, and short-term investments of $1,337.911 million, record revenue growth, and no disclosures of going concern, bankruptcy, or material accounting impairments.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "evidence_sha256": "dd895eba37a81a062ddf1681f731704b84f7afe1fb1338d2112e53c93244401a",
+      "excerpt": "Total cash, cash equivalents and short-term investments 1,337,911",
+      "published_at": "2026-11-05T23:13:56.000Z",
+      "checked_at": "2026-12-23T20:38:27.404443+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The company released its Q3 2026 financial results on November 5, 2026, which is within 60 calendar days of the decision date (December 24, 2026). This reflects a past actual results release as no future earnings date is announced in the text.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+      "evidence_sha256": "8def29dc2c0a01255eee30fdcc2233d79825d0ec799b49fc4ec3183db70bd946",
+      "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026.",
+      "published_at": "2026-11-05T21:04:34.000Z",
+      "checked_at": "2026-12-23T20:38:27.404443+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-05"
+    }
+  }
+}

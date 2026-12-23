@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "symbol": "MP",
+    "assertions": [
+      {
+        "name": "guidance_not_lowered",
+        "verdict": "UNKNOWN",
+        "rationale": "The provided documents do not contain quantitative full-year or future revenue guidance targets from the company to evaluate whether guidance was lowered.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "decline_explanation_verified",
+        "verdict": "UNKNOWN",
+        "rationale": "The supplied documents do not mention or provide stock price decline data, stock market drop events, or context regarding a recent drop in MP stock price.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "no_material_business_impairment",
+        "verdict": "SUPPORTED",
+        "rationale": "The latest Q3 2026 10-Q filing demonstrates solid business operational momentum, including cash, cash equivalents, and short-term investments of $1,337.911 million, record revenue growth, and no disclosures of going concern, bankruptcy, or material accounting impairments.",
+        "date": "",
+        "citations": [
+          {
+            "document_id": "dd895eba37a81a062ddf1681f731704b84f7afe1fb1338d2112e53c93244401a",
+            "excerpt": "Total cash, cash equivalents and short-term investments 1,337,911"
+          },
+          {
+            "document_id": "8def29dc2c0a01255eee30fdcc2233d79825d0ec799b49fc4ec3183db70bd946",
+            "excerpt": "Consolidated revenue increased 176% year over year to $147.7 million, driven by higher sales of NdPr oxide and metal, as well as stronger market pricing."
+          }
+        ]
+      },
+      {
+        "name": "next_earnings",
+        "verdict": "SUPPORTED",
+        "rationale": "The company released its Q3 2026 financial results on November 5, 2026, which is within 60 calendar days of the decision date (December 24, 2026). This reflects a past actual results release as no future earnings date is announced in the text.",
+        "date": "2026-11-05",
+        "citations": [
+          {
+            "document_id": "8def29dc2c0a01255eee30fdcc2233d79825d0ec799b49fc4ec3183db70bd946",
+            "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  "provider_response_sha256": "2e1c94ad844ed2bb9b64bb039e0e17b1af324c138aaf89ea1a5456b46cd1b622",
+  "model": "gemini-3.6-flash"
+}
