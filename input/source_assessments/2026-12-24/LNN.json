@@ -4,25 +4,36 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "98115a5cf0b5bca4cf5a403e7f3fa142f56c3c06a52a1dedeae5cb3d661f2cd6",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
   "generated_at": "2026-12-24T22:39:59.097976+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "10/22最新決算は四半期増収増益だが通期減収減益。FY2027の確定数値ガイダンスが未提示のため、既存予想の維持を断定せず。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/836157/000119312526428293/lnn-ex99_1.htm",
+      "evidence_sha256": "f7372e296244806dff39dd20c38275d17f8f19ef50774eae49830bd551c6a184",
+      "excerpt": "In Brazil, limited credit availability and low farmer profitability continued to pressure demand.",
+      "published_at": "2026-10-22T10:45:18.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "10/23終値−5.67%（research日足）。農家所得・信用環境に起因する灌漑設備需要の弱さ、通期減収減益と決算コメントの慎重さが背景と推定。https://www.investing.com/news/transcripts/earnings-call-transcript-lindsay-tops-q4-estimates-but-outlook-stays-cautious-93CH-4966947"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/836157/000119312526428293/lnn-ex99_1.htm",
+      "evidence_sha256": "f7372e296244806dff39dd20c38275d17f8f19ef50774eae49830bd551c6a184",
+      "excerpt": "Operating income increased 39 percent to $15.8 million",
+      "published_at": "2026-10-22T10:45:18.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "財務PASS、四半期売上5%増、営業利益39%増、農業設備の市況循環と設備受注の反動は監視。現状の事業の重大な毀損は確認せず。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "前回10/22から63日。12/23の会社発表配信で次回1/7予定を確認したが、決算日引用を含む公式本文が現在のGitHub資料に未保存。次回日不明扱いの60日例外で承認しない。https://www.stocktitan.net/news/LNN/lindsay-corporation-announces-first-quarter-fiscal-2027-earnings-xovj9eroxbjv.html"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

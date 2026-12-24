@@ -4,25 +4,44 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "014304f038b69564c1c4bd9e89c2edf3dd7cc782430426079122d978a1cbf6b0",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
   "generated_at": "2026-12-24T22:40:45.740940+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1385849/000138584926000037/efr-20260930.htm",
+      "evidence_sha256": "950816a831b5b0691963ccc6cc6e44ca33ba112c0ee92c2ed78460e9f83274cd",
+      "excerpt": "Mined (contained pounds of U 3 O 8 ) 2,000,000 2,500,000 Processed (finished pounds of U 3 O 8 ) (1) 1,500,000 2,500,000 Sales (pounds of U 3 O 8 ) (2) 1,500,000 2,000,000",
+      "published_at": "2026-11-04T21:54:28.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "8/5 10-Qと11/4 10-Qの2026年採掘・処理・販売ガイダンス数値は同一。主力ウラン予想は維持。VAC買収に関するリスクは別項目に保留。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1385849/000106299326006578/form8k.htm",
+      "evidence_sha256": "cfe078337971512adc5324ae81ba61f320539d535b6661d9bea5cdfaeda2c584",
+      "excerpt": "non-cash impairment charges and expected credit losses associated with the disputed customer contract",
+      "published_at": "2026-12-16T21:58:02.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "10/14終値−10.03%（research日足）はVAC買収先顧客契約紛争への懸念。12/16 SEC資料で契約紛争・減損・債務猶予を確認。市場報道 https://www.globenewswire.com/news-release/2026/12/21/3425240/0/en/energy-fuels-uuuu-investor-alert-johnson-fistel-continues-investigation-into-disclosures-surrounding-proposed-vac-acquisition.html の法律事務所の主張は未確定として扱う。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/16 8-Kに買収先VACの顧客契約に伴う13.1Mドル相当の減損と債務の権利行使猶予を確認。買収未完了で将来業績への影響は未確定。重大毀損なしとは断定できない。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1385849/000138584926000037/efr-20260930.htm",
+      "evidence_sha256": "950816a831b5b0691963ccc6cc6e44ca33ba112c0ee92c2ed78460e9f83274cd",
+      "excerpt": "November 4, 2026",
+      "published_at": "2026-11-04T21:54:28.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "11/4 10-Qの実決算日を会社IRと照合、最新イベント一覧から次回確定日確認できず。50日で60日以内。https://investors.energyfuels.com/events",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

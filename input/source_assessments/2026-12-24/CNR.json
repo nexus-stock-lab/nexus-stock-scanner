@@ -4,25 +4,36 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "c62651b96be942e4ffed35ce73ada1ad6cf07e3c974c85a505d4023f136800b6",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
   "generated_at": "2026-12-24T22:39:11.022389+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/5 IRの通期見通しと12/1鉱山事故、12/18 COO離任を確認。事故後の通期生産見通し再確認が必要。新規ガイダンスの正式アーカイブ欠落もあり承認しない。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1710366/000171036626000071/cnr-20261201.htm",
+      "evidence_sha256": "22e56d1131c8b6df34fcb38743c68145069960edf6f559d02333f2f41e2a1325",
+      "excerpt": "issued a press release regarding an incident at its Leer South mine",
+      "published_at": "2026-12-01T21:21:02.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "12/1終値−11.05%（research日足）。公式IRで鉱山の操業停止を確認し、同日報道と一致。https://investors.corenaturalresources.com/2026-12-01-Core-Natural-Resources-Takes-Steps-to-Address-Combustion-Related-Activity-at-its-Leer-South-Mine ; https://www.proactiveinvestors.com/companies/news/1103270"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/1710366/000171036626000071/cnr-20261201.htm",
+      "evidence_sha256": "22e56d1131c8b6df34fcb38743c68145069960edf6f559d02333f2f41e2a1325",
+      "excerpt": "issued a press release regarding an incident at its Leer South mine",
+      "published_at": "2026-12-01T21:21:02.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "12/1公式発表でLeer South鉱山の操業停止、再開時期不確実。操業停止は個別事業への実質的な影響であり、12/18 COO退任開示も確認。重大な事業毀損なしの条件を満たさない。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "前回11/5決算確認済み、次回確定日について公式IRカレンダーの決算予定未照合。不承認。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

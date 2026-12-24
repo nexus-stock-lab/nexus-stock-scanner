@@ -4,25 +4,34 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "051524602d11523358e403c150f5608ac5c9b2e494ebac89f85d73e359778756",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
   "generated_at": "2026-12-24T22:39:03.717973+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "10/28決算資料に明示的な数値ガイダンスなし。12/23の2施設売却合意（計940Mドル）後の継続事業見通しを確認する必要。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "10/28業績は増収増益。11/10以降下落と地域競争の影響を確認したが、個別下落理由を決算・価格ニュースで限定できず。新規売却開示の影響も要確認。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/23 SEC添付資料でdel LagoとTerre Haute売却の合意を確認。売却後の収益力・再投資・負債削減への影響が未確定で、事業の重大な毀損なしを確定せず。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/20212/000002021226000082/ex991pressrelease10-28x26.htm",
+      "evidence_sha256": "5092d17f181b48b88d00136e47ed4a8ad9c8836e7867c770d64aa14dad2ee7c2",
+      "excerpt": "October 28, 2026",
+      "published_at": "2026-10-28T20:14:39.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "公式イベント予定ページで次回は未発表。前回10/28から57日、60日以内。https://ir.churchilldownsincorporated.com/events-presentations",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-28"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

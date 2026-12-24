@@ -4,25 +4,44 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "2c26f471084df2fc11ef1fdc3a7c3ecf4d3f64eea3a38602041b7a2fd2d04436",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
   "generated_at": "2026-12-24T22:40:19.201066+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/2017206/000119312526432747/ck0002017206-ex99_1.htm",
+      "evidence_sha256": "03f3e50cd3913897b311e006d280fcaea6fa680c7bd90a2c3041a64fe55f6de1",
+      "excerpt": "Raising guidance for year-end 2026 Adjusted Funds from Operations (AFFO) quarterly run rate to a range of $0.82 to $0.84 per share.",
+      "published_at": "2026-10-27T12:15:00.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "8/4の年末0.80ドル見通しから10/27に0.82–0.84ドルへ引上げ。12/22の新規配当0.80ドル及び資本配分の公式開示は確認し、AFFOガイダンス下方修正は確認せず。https://www.sec.gov/Archives/edgar/data/2017206/000119312526506922/ck0002017206-ex99_1.htm"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/2017206/000119312526432747/ck0002017206-ex99_1.htm",
+      "evidence_sha256": "03f3e50cd3913897b311e006d280fcaea6fa680c7bd90a2c3041a64fe55f6de1",
+      "excerpt": "the resilience and adaptability of our platform in a challenging housing market",
+      "published_at": "2026-10-27T12:15:00.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "12/16終値−4.75%（research日足）は住宅建設業者マインド悪化が背景との報道。10/14の集団訴訟起因下落も確認し個別リスクとして分離。https://www.gurufocus.com/news/9259722/why-is-millrose-mrp-stock-down-today-homebuilder-sentiment-hits-15year-low"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/4 10-Q Part II Item 1に10/9の証券集団訴訟、会社は争う方針。請求額・事業影響未確定。12/22資本配分開示も確認済みだが重大毀損なしを現時点で確定できない。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/2017206/000119312526432747/ck0002017206-ex99_1.htm",
+      "evidence_sha256": "03f3e50cd3913897b311e006d280fcaea6fa680c7bd90a2c3041a64fe55f6de1",
+      "excerpt": "October 27, 2026",
+      "published_at": "2026-10-27T12:15:00.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "会社IRイベント・直近四半期決算を確認。次回確定日確認されず、前回10/27から58日で60日以内。https://ir.millroseproperties.com/events-and-presentations/",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-27"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }
