@@ -1,0 +1,44 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "MP",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
+  "financial_evidence_sha256": "b3a531f2f4d81b737e4171df5ba2ed550f51c4b7b90166a0b1ace1f720ee2c49",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-24T22:42:58.664544+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-25T02:45:00+09:00",
+  "automated_evidence_sha256": "65e4b987f4c0b87e7ef596330562096716acf0f3196f601c318f66ebf07458f7",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The provided documents do not contain explicit numerical revenue guidance or statements reaffirming previous revenue guidance."
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "The provided documents do not contain information or verification regarding a stock price decline or market/sector explanations for such a decline."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "Latest disclosures show effective disclosure controls, no material pending or threatened legal proceedings, strong liquidity ($1.34B in cash, cash equivalents, and short-term investments), and no going-concern or bankruptcy issues.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
+      "excerpt": "concluded that the Company’s disclosure controls and procedures were effective as of September 30, 2026",
+      "published_at": "2026-11-05T23:13:56.000Z",
+      "checked_at": "2026-12-24T22:42:58.664544+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The next earnings date is unannounced in the provided documents. The latest actual earnings release date for Q3 2026 results was November 5, 2026, which is within 60 calendar days of the decision date (2026-12-25).",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+      "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+      "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026.",
+      "published_at": "2026-11-05T21:04:34.000Z",
+      "checked_at": "2026-12-24T22:42:58.664544+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-05"
+    }
+  }
+}
