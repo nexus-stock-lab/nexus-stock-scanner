@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "decision_time_jst": "2026-12-24T23:45:00+09:00",
-  "observed_at": "2026-12-25T02:08:49.765980+09:00",
+  "observed_at": "2026-12-25T03:03:43.123494+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -301,6 +301,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "cad2fe27bb8b17ce175b10d9468391283b47059df061f742f59f8d553deca2ec"
     },
     {
@@ -414,6 +417,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "057fbb9b1d9be2b80d840d8dec122fc0955622932a936042bc8b4f0814c8a551"
     },
     {
@@ -620,6 +626,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "8258ce2617141b696079ce924f52d033f9c64aa5573b228b91e21ef113f39507"
     },
     {
@@ -2049,6 +2058,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "20a49dd63e5dc8aaab0b6010cfac472bb8ccbab26d360e8cb6c7b84d9a16678e"
     },
     {
@@ -2162,6 +2174,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "30bae284fd2c4c53b1580df61672db8cdf7eebfafde3c098fd6999de7ee17a9b"
     },
     {
@@ -2275,6 +2290,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "c1019f637318d86a5c6e887a7b49b4fe54443cce128a87c6e24a7f7f21c11a3f"
     },
     {
@@ -2673,6 +2691,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
+      "historical_only": true,
+      "may_register": false,
+      "approval_expired_at": "2026-12-25T02:45:00+09:00",
       "packet_sha256": "b5079f87225d307fd442d398568258aad985d9cb593ec5e1e4d10be1b86d5d95"
     },
     {
@@ -3058,6 +3079,8 @@
   "local_readback_count": 0,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
+  "session_status": "CLOSED",
+  "may_register": false,
   "counts": {
     "PASS": 7,
     "FAIL": 3,
@@ -3091,30 +3114,9 @@
     "PRLB"
   ],
   "direct_review_focus": [],
-  "pending_review_queue": [
-    "UUUU",
-    "MRP",
-    "LNN",
-    "CHDN",
-    "CW",
-    "HXL",
-    "PHAT",
-    "XPER",
-    "ACAD",
-    "GTES",
-    "KMT",
-    "TKR",
-    "ORCL",
-    "CIEN",
-    "CAL",
-    "FLEX",
-    "GDDY",
-    "HSTM",
-    "IPGP",
-    "LINC",
-    "PRLB"
-  ],
-  "active_pass_count": 7,
+  "pending_review_queue": [],
+  "historical_pass_count": 7,
+  "active_pass_count": 0,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-24T22:38:32.789119+09:00",
@@ -3334,7 +3336,5 @@
       "LINC": "SOURCE_CHANGE"
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
-  },
-  "codex_pending_count": 0,
-  "codex_queue_path": "input/review_reports/2026-12-24/codex_queue.json"
+  }
 }
