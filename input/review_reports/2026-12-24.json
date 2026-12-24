@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "decision_time_jst": "2026-12-24T23:45:00+09:00",
-  "observed_at": "2026-12-25T01:03:39.918142+09:00",
+  "observed_at": "2026-12-25T01:08:55.233392+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -97,30 +97,35 @@
     },
     {
       "symbol": "AEBI",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "63913f210daf384cef7364e2fdf3e59ffa0b56cfa33719db45c8e6b51c2df3b7",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 8/13公表の売上1.95–2.15B・調整後EBITDA175–195Mから11月公表の1.95–2.00B・170–180Mに引下げ。既存下方修正なし条件に不適合。",
+        "decline_explanation_verified: 供給網、インフレや地域需要低下を会社が説明しているが、株価の具体的な下落との時期照合は未実施。",
+        "no_material_business_impairment: 受注残と利益増は確認したが通期予想を引下げており、重大な事業毀損の最終判定は保留。",
+        "next_earnings: 11/11決算発表・11/12SEC提出は確認したが、次回確定日のIR予定照合未実施。不承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/2048519/000117184326007367/exh_991.htm",
+          "evidence_sha256": "0c19957d07754c5706c2049c51d858568cfbfefb3e59fcf5e1926149811730ff",
+          "excerpt": "Aebi Schmidt Group updates full-year 2026 guidance 2 to Net Sales of $1.95b to $2.00b, Adjusted EBITDA 1 of $170m to $180m",
+          "published_at": "2026-11-12T12:00:18.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "8/13公表の売上1.95–2.15B・調整後EBITDA175–195Mから11月公表の1.95–2.00B・170–180Mに引下げ。既存下方修正なし条件に不適合。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "供給網、インフレや地域需要低下を会社が説明しているが、株価の具体的な下落との時期照合は未実施。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "受注残と利益増は確認したが通期予想を引下げており、重大な事業毀損の最終判定は保留。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/11決算発表・11/12SEC提出は確認したが、次回確定日のIR予定照合未実施。不承認。"
         }
       },
       "official_documents": [
@@ -186,34 +191,54 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "b7d1316e86fd08d964dfaac47ab27db6ebf1e9925fdb55664d4637f573bc4e3b"
+      "assessment_sha256": "025162e032aa08893f93956541e028f812f88efb3cc50b931afc7897685f8762"
     },
     {
       "symbol": "ASYS",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "6f03e2f9cdc66e3793ec066bd85ef9428cf8bcaca571a96e8d200ced946af792",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "the Company expects revenues in the range of $25.0 million to $26.5 million. The Company’s Adjusted EBITDA margin for the period is expected to be in the low to mid-teens.",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "前回8/5のQ4売上予想22.5–24M・EBITDA率low-to-mid teensに対しQ4売上23.9M、次Q1は25–26.5M・同率見通し。Q4実績利益の予想未達は認識するが、会社が既発表の同一期間売上・利益予想を引き下げた事実は確認せず。12/16会議情報と会社公式IRも照合。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "Fourth-quarter profitability, however, was below our expectations, reflecting approximately $1.1 million of charges recorded in the quarter primarily related to non-cash inventory adjustments and reserves included in cost of sales.",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "12/9の決算後時間外約4%下落は利益未達・棚卸資産調整が主因との報道。公式の非現金調整1.1Mドルと一致。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-amtech-systems-misses-q4-2026-eps-forecast-shares-fall-4-93CH-5005516"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "Backlog of $41.2 million at end of September 2026, up 47% from $28.0 million at end of June 2026",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "財務PASS、Q4売上20.4%増・営業黒字、現金83.5M、受注残47%増。棚卸資産調整と成熟ノード分野の需要弱さ・増資希薄化は監視するがAI需要と受注残を踏まえ重大な事業毀損とは判断しない。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "December 9, 2026",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "公式イベント一覧に今後の予定なし。前回12/9から15日、60日以内。https://www.amtechsystems.com/investors/events",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-12-09"
         }
       },
       "official_documents": [
@@ -276,34 +301,56 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "7cc4b833f4e23c0f392474f84c92fd66415add85dc18d30f45e1efdd7d1894bf"
+      "assessment_sha256": "3c4786deaad99e924cdcec28219537590398c8ff38e54b048ea1435a4b597db8",
+      "packet_sha256": "cad2fe27bb8b17ce175b10d9468391283b47059df061f742f59f8d553deca2ec",
+      "saved_path": "input/review_inbox/2026-12-24/ASYS.json"
     },
     {
       "symbol": "AVO",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "dfd2848ba1be0468c0f7e716509998b3d5ce3a2ec9dc11dcd1f804d5ca457e95",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000053/exh991avoq42026earningsrel.htm",
+          "evidence_sha256": "da50a96e8ab0b59f8db28ba1daf4f89320f392bc607c628a84827217ad94ef2f",
+          "excerpt": "Looking ahead to fiscal 2027, we expect high single-digit to double-digit consolidated Adjusted EBITDA growth in the first half of the year compared to estimated combined 2026 results.",
+          "published_at": "2026-12-17T21:08:42.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "2026Q4実績は直前会社予想52–55Mドルを超過し、2027年前半も推定合算前年比増益見通し。10/8 Investor Dayの長期目標と最新決算を照合。過去同一期間のガイダンス引下げを確認せず。農場部門の比較反動減と一時的出荷量低下は別途認識。https://investors.missionproduce.com/news-releases/news-release-details/mission-produce-unveils-five-year-financial-targets-and"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000053/exh991avoq42026earningsrel.htm",
+          "evidence_sha256": "da50a96e8ab0b59f8db28ba1daf4f89320f392bc607c628a84827217ad94ef2f",
+          "excerpt": "Avocado industry volumes in the fiscal 2027 first quarter are expected to decrease by 10-15% versus the prior year period driven by temporary harvest disruptions in Mexico.",
+          "published_at": "2026-12-17T21:08:42.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "12/17決算後の時間外3.1%安はメキシコの一時的収穫障害に伴う業界出荷量見通しへの懸念と報道。公式資料と照合。https://uk.finance.yahoo.com/news/mission-produce-stock-drops-weak-220613508.html"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000053/exh991avoq42026earningsrel.htm",
+          "evidence_sha256": "da50a96e8ab0b59f8db28ba1daf4f89320f392bc607c628a84827217ad94ef2f",
+          "excerpt": "Generated $87 million in fourth-quarter operating cash flow, supporting net debt reduction following the Calavo acquisition and strong cash conversion improvement",
+          "published_at": "2026-12-17T21:08:42.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "財務PASS、Q4売上43%増、調整後EBITDA39%増、営業CF87M・純負債削減。統合費用、年間純益低下と収穫・価格リスクは監視するが事業の重大な毀損とは判断しない。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1802974/000180297426000053/exh991avoq42026earningsrel.htm",
+          "evidence_sha256": "da50a96e8ab0b59f8db28ba1daf4f89320f392bc607c628a84827217ad94ef2f",
+          "excerpt": "December 17, 2026",
+          "published_at": "2026-12-17T21:08:42.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "会社IRイベント一覧・最新決算発表を照合、次回確定日未発表。前回12/17から7日、60日以内。https://investors.missionproduce.com/news-events/events",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-12-17"
         }
       },
       "official_documents": [
@@ -369,7 +416,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "fcbbc2489f03912e9c95b0df764fcb8f53fd6e829ad12f79fc015ad67f6ea34c"
+      "assessment_sha256": "6ec7f2f8a68b7190bd8c185f675487e50cef9873276df69b47a189d9d87c1afc",
+      "packet_sha256": "057fbb9b1d9be2b80d840d8dec122fc0955622932a936042bc8b4f0814c8a551",
+      "saved_path": "input/review_inbox/2026-12-24/AVO.json"
     },
     {
       "symbol": "CAL",
@@ -466,30 +515,50 @@
     },
     {
       "symbol": "CALX",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "96e72330458976939dc78739468101bc47fe60af1d2a009376e1597d5697a05f",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "Based on the midpoint of our fourth-quarter 2026 revenue guidance, we expect full-year 2026 revenue growth of approximately 19%, at the higher end of the 15% to 20% range we set at the beginning of the year.",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "会社の通期売上成長率目標15–20%の上限寄り19%を維持。11/2の公式書簡でQ4粗利率も前四半期の中間値を維持しており、当日取得資料・公式IR確認範囲に下方修正なし。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "The gross margin guidance primarily reflects continued increases in 8 memory component costs",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "11/3の決算後下落は売上の市場予想未達とメモリ原価負担に対する懸念が一因との判断。会社書簡は価格転嫁が原価上昇を一部相殺することを明示。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-calix-beats-q3-2026-eps-forecast-as-stock-falls-93CH-4926188 ; https://www.kalkine.com/news/technology/what-calix-nysecalx-investors-should-know-as-shares-trade-7-lower-today-on-memory-costs-and-appliance-margins"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "We continue to expect both operating and free cash flow to remain positive even as we continue to make inventory investments.",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "財務PASS、売上前年比14%増、ソフトウェア売上とRPO増、営業・FCF黒字見通しを維持。原価・在庫増リスクを認識しつつ事業継続性の重大な毀損とは判断しない。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "November 2, 2026 Fellow Calix stockholders:",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "公式IRのイベント一覧（検索取得時点の最新版では予定なし）と決算IRを照合。次回決算確定日未発表、前回11/2から52日で60日以内。https://investor-relations.calix.com/news-events/ir-calendar",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-02"
         }
       },
       "official_documents": [
@@ -555,7 +624,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "62ccddd80c3e2f4ea8046c5f7d743cd1d8838515a3a3e31a0ed5d4445e6f9bf8"
+      "assessment_sha256": "2ed67724a4e2abe51a38cb4851d251849d5442a7ea5ae7ef05b99d220fdd6759",
+      "packet_sha256": "8258ce2617141b696079ce924f52d033f9c64aa5573b228b91e21ef113f39507",
+      "saved_path": "input/review_inbox/2026-12-24/CALX.json"
     },
     {
       "symbol": "CHDN",
@@ -916,30 +987,35 @@
     },
     {
       "symbol": "DBI",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "e39feda100bf51fe04582993fad4f3bc5d62aad4bd8ba7623cf8642db26a0e5f",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: 12/8決算でEPS予想は維持する一方、通期売上予想を横ばい～1%増から横ばい～1%減に変更。下方修正なし条件に不適合。",
+        "decline_explanation_verified: 売上見通し引下げと消費環境の厳しさは確認したが、株価下落と直接結び付ける報道・価格照合は未実施。",
+        "no_material_business_impairment: 粗利益増・負債減は確認したがガイダンス条件が明確に不適合、事業毀損の最終判定は保留。",
+        "next_earnings: 12/8決算確認済みだが、次回確定日のIR予定照合未実施。不承認。"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/1319947/000131994726000054/q320268-kex991pressrelease.htm",
+          "evidence_sha256": "9b999f1f76ce1f4f4f6414129b486f603bdb863ea01a1a4f4b8e2d3b6e0572fb",
+          "excerpt": "Designer Brands Change in Net Sales Flat to Up 1% Flat to Down 1%",
+          "published_at": "2026-12-08T11:50:28.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "12/8決算でEPS予想は維持する一方、通期売上予想を横ばい～1%増から横ばい～1%減に変更。下方修正なし条件に不適合。"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "売上見通し引下げと消費環境の厳しさは確認したが、株価下落と直接結び付ける報道・価格照合は未実施。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "粗利益増・負債減は確認したがガイダンス条件が明確に不適合、事業毀損の最終判定は保留。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "12/8決算確認済みだが、次回確定日のIR予定照合未実施。不承認。"
         }
       },
       "official_documents": [
@@ -1002,7 +1078,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "a874f6fb30b016f9d2af3347f9a5c81dd1bc569e9055b091d3c1e1b89962981a"
+      "assessment_sha256": "adfcf5c0df2f3b3ebe26f5f699ec16641ba0ddd69172c15c917097039e594863"
     },
     {
       "symbol": "FLEX",
@@ -2861,30 +2937,25 @@
       "assessment_sha256": "f917a652f761d37909777128a16ea085877ae4aaa30905b50d45c7152670a7d3"
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 3,
+  "local_readback_count": 3,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 31
+    "PASS": 3,
+    "FAIL": 2,
+    "INSUFFICIENT_EVIDENCE": 26
   },
   "financial_pass_count": 31,
   "unreviewed_unheld": [
     "UUUU",
     "CNR",
-    "DBI",
-    "CALX",
-    "AEBI",
-    "AVO",
     "LOGI",
     "MRP",
     "LNN",
     "CHDN",
     "POWI",
-    "MPTI",
-    "ASYS"
+    "MPTI"
   ],
   "reviewed_unheld_holds": [
     "MP"
@@ -2911,23 +2982,18 @@
   "direct_review_focus": [
     "UUUU",
     "CNR",
-    "DBI"
+    "LOGI"
   ],
   "pending_review_queue": [
     "MP",
     "UUUU",
     "CNR",
-    "DBI",
-    "CALX",
-    "AEBI",
-    "AVO",
     "LOGI",
     "MRP",
     "LNN",
     "CHDN",
     "POWI",
     "MPTI",
-    "ASYS",
     "CW",
     "HXL",
     "PHAT",
@@ -2946,7 +3012,7 @@
     "LINC",
     "PRLB"
   ],
-  "active_pass_count": 0,
+  "active_pass_count": 3,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-24T22:38:32.789119+09:00",
@@ -3167,6 +3233,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 13,
+  "codex_pending_count": 8,
   "codex_queue_path": "input/review_reports/2026-12-24/codex_queue.json"
 }

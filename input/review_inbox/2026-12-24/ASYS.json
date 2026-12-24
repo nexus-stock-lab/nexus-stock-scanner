@@ -1,0 +1,52 @@
+{
+  "symbol": "ASYS",
+  "rules_version": "nexus_rules_20261105_v3",
+  "financial_evidence_sha256": "6f03e2f9cdc66e3793ec066bd85ef9428cf8bcaca571a96e8d200ced946af792",
+  "reviewed_at": "2026-12-24T16:05:43+00:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+      "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+      "excerpt": "the Company expects revenues in the range of $25.0 million to $26.5 million. The Company’s Adjusted EBITDA margin for the period is expected to be in the low to mid-teens.",
+      "published_at": "2026-12-09T21:05:09.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "前回8/5のQ4売上予想22.5–24M・EBITDA率low-to-mid teensに対しQ4売上23.9M、次Q1は25–26.5M・同率見通し。Q4実績利益の予想未達は認識するが、会社が既発表の同一期間売上・利益予想を引き下げた事実は確認せず。12/16会議情報と会社公式IRも照合。"
+    },
+    "decline_explanation_verified": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+      "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+      "excerpt": "Fourth-quarter profitability, however, was below our expectations, reflecting approximately $1.1 million of charges recorded in the quarter primarily related to non-cash inventory adjustments and reserves included in cost of sales.",
+      "published_at": "2026-12-09T21:05:09.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "12/9の決算後時間外約4%下落は利益未達・棚卸資産調整が主因との報道。公式の非現金調整1.1Mドルと一致。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-amtech-systems-misses-q4-2026-eps-forecast-shares-fall-4-93CH-5005516"
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+      "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+      "excerpt": "Backlog of $41.2 million at end of September 2026, up 47% from $28.0 million at end of June 2026",
+      "published_at": "2026-12-09T21:05:09.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "財務PASS、Q4売上20.4%増・営業黒字、現金83.5M、受注残47%増。棚卸資産調整と成熟ノード分野の需要弱さ・増資希薄化は監視するがAI需要と受注残を踏まえ重大な事業毀損とは判断しない。"
+    },
+    "next_earnings": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+      "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+      "excerpt": "December 9, 2026",
+      "published_at": "2026-12-09T21:05:09.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "公式イベント一覧に今後の予定なし。前回12/9から15日、60日以内。https://www.amtechsystems.com/investors/events",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-12-09"
+    }
+  },
+  "kind": "DELEGATED_SOURCE_REVIEW",
+  "decision_time_jst": "2026-12-25T02:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION"
+}
