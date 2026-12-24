@@ -130,8 +130,10 @@ def scan_busy(command=subprocess.run):
         for run in page['workflow_runs']:
             if run['status'] == 'completed' or str(run['id']) == os.getenv('GITHUB_RUN_ID'):
                 continue
-            if run['status'] != 'in_progress':
-                return True
+            # A workflow waiting for the serialized wake job can report pending
+            # even after its scan completed. Inspect the actual scan job before
+            # deciding that any paper-processing work is active. An absent job
+            # still blocks dispatch (the workflow may not have started yet).
             jobs = [job for part in pages(f"runs/{run['id']}/jobs?per_page=100")
                     for job in part['jobs'] if job['name'] == 'scan']
             if not jobs or any(j['status'] != 'completed' for j in jobs):
