@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "decision_time_jst": "2026-12-24T23:45:00+09:00",
-  "observed_at": "2026-12-25T01:21:07.569418+09:00",
+  "observed_at": "2026-12-25T01:25:21.371823+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1946,7 +1946,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "9829902077410004b74dc8c26b220d9a9d4c0fe6d19510c1e9fea63529d9d114",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -2049,44 +2049,51 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "41a6b43ea2590f9e82ebad4d2105ad455306c5aa86a58927e7e7914af7d812ed",
-      "packet_sha256": "20a49dd63e5dc8aaab0b6010cfac472bb8ccbab26d360e8cb6c7b84d9a16678e",
-      "saved_path": "input/review_inbox/2026-12-24/LOGI.json"
+      "packet_sha256": "20a49dd63e5dc8aaab0b6010cfac472bb8ccbab26d360e8cb6c7b84d9a16678e"
     },
     {
       "symbol": "MP",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "b3a531f2f4d81b737e4171df5ba2ed550f51c4b7b90166a0b1ace1f720ee2c49",
       "reasons": [
-        "guidance_not_lowered: The provided documents do not contain explicit numerical revenue guidance or statements reaffirming previous revenue guidance.",
-        "decline_explanation_verified: The provided documents do not contain information or verification regarding a stock price decline or market/sector explanations for such a decline."
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "The provided documents do not contain explicit numerical revenue guidance or statements reaffirming previous revenue guidance."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+          "excerpt": "saleable magnet deliveries and revenue beginning in the fourth quarter.",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "rationale": "未完了のGemini審査項目の補完。8/6のQ2開示で磁石顧客認定と納入準備進捗、11/5 Q3開示でGM認定完了、Q4有償納入・収益開始を確認。数値売上ガイダンスは非開示、既存の定性的事業見通しは前進し、下方修正の公式発表なし。12/17の最新8-Kは取締役就任。根拠比較: https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "The provided documents do not contain information or verification regarding a stock price decline or market/sector explanations for such a decline."
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
+          "excerpt": "risks related to changes in trade policy in the United States, China or other countries",
+          "published_at": "2026-11-05T23:13:56.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "rationale": "11/16株価下落はUSARの格下げを起点とするレアアース株同時安、12/23-24の反落は米中貿易休戦延長による供給制約プレミアムの剥落と報道。公式10-Qの貿易政策・価格変動リスクと整合。企業固有の重大事業毀損と断定する根拠なし。https://www.marketwatch.com/story/rare-earth-stocks-sinks-deeper-into-the-red-heres-the-latest-catalyst-3033c8d0 ; https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-extend-rally-china-trade-truce-santa-rally/card/rare-earth-stocks-slide-on-extension-of-u-s-china-trade-truce-AoFesLc9LykI91B5RgqV 。当日-3%条件は正式価格判定で独立検証し、承認で免除しない。"
         },
         "no_material_business_impairment": {
           "value": true,
-          "rationale": "Latest disclosures show effective disclosure controls, no material pending or threatened legal proceedings, strong liquidity ($1.34B in cash, cash equivalents, and short-term investments), and no going-concern or bankruptcy issues.",
+          "rationale": "既存Geminiの公式SEC根拠を保持・再照合。Q3現金・短期投資13.38億ドル、売上・調整EBITDA増、GM認定完了。一方で設備投資・米国政府支援・価格変動リスクは存在。最新12/17開示は取締役選任。確認可能な公式開示で重大事業毀損は認められない。",
           "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
           "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
           "excerpt": "concluded that the Company’s disclosure controls and procedures were effective as of September 30, 2026",
           "published_at": "2026-11-05T23:13:56.000Z",
-          "checked_at": "2026-12-24T22:42:58.664544+09:00"
+          "checked_at": "2026-12-24T16:18:21+00:00"
         },
         "next_earnings": {
           "value": true,
-          "rationale": "The next earnings date is unannounced in the provided documents. The latest actual earnings release date for Q3 2026 results was November 5, 2026, which is within 60 calendar days of the decision date (2026-12-25).",
+          "rationale": "公式IRのUpcoming EventsでQ4決算ウェブキャスト日時未定と表示、前回2026-11-05決算より60日以内。https://investors.mpmaterials.com/events-and-presentations/default.aspx",
           "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
           "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
           "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026.",
           "published_at": "2026-11-05T21:04:34.000Z",
-          "checked_at": "2026-12-24T22:42:58.664544+09:00",
+          "checked_at": "2026-12-24T16:18:21+00:00",
           "date": "",
           "next_date_unannounced": true,
           "last_earnings_date": "2026-11-05"
@@ -2155,14 +2162,16 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "298c7eb77f98ed24cfa614467e8e5de77d58626548b405f6978bf509da03f9a8"
+      "assessment_sha256": "1145c4b90fdf11a533273b36975ab55c751f7f069c4e5421f05622aaffb38647",
+      "packet_sha256": "30bae284fd2c4c53b1580df61672db8cdf7eebfafde3c098fd6999de7ee17a9b",
+      "saved_path": "input/review_inbox/2026-12-24/MP.json"
     },
     {
       "symbol": "MPTI",
       "status": "PASS",
       "financial_evidence_sha256": "67f5612a9640d846857aeca90483e11b2592fa89a7b6710fea2d62f861d41591",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -2268,9 +2277,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "98a14b9dadae664f30d1fc3d7b27e00d3544ac492e11ca84b09284fdc989cccc",
-      "packet_sha256": "c1019f637318d86a5c6e887a7b49b4fe54443cce128a87c6e24a7f7f21c11a3f",
-      "saved_path": "input/review_inbox/2026-12-24/MPTI.json"
+      "packet_sha256": "c1019f637318d86a5c6e887a7b49b4fe54443cce128a87c6e24a7f7f21c11a3f"
     },
     {
       "symbol": "MRP",
@@ -2565,7 +2572,7 @@
       "status": "PASS",
       "financial_evidence_sha256": "dae64d4d766afb1b5dc8d0ac071c37f589411f0bcb775b1f79131016d37c98b6",
       "reasons": [
-        "All four explicit assertions validated"
+        "Existing intake and earnings policy verified"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -2668,9 +2675,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "5762c36e5264e404d9ed385b7cf0ced9ea13318c36075c4bcae27c07ef284ad0",
-      "packet_sha256": "b5079f87225d307fd442d398568258aad985d9cb593ec5e1e4d10be1b86d5d95",
-      "saved_path": "input/review_inbox/2026-12-24/POWI.json"
+      "packet_sha256": "b5079f87225d307fd442d398568258aad985d9cb593ec5e1e4d10be1b86d5d95"
     },
     {
       "symbol": "PRLB",
@@ -3051,19 +3056,18 @@
       "assessment_sha256": "f917a652f761d37909777128a16ea085877ae4aaa30905b50d45c7152670a7d3"
     }
   ],
-  "saved_count": 3,
-  "local_readback_count": 3,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 6,
+    "PASS": 7,
     "FAIL": 3,
-    "INSUFFICIENT_EVIDENCE": 22
+    "INSUFFICIENT_EVIDENCE": 21
   },
   "financial_pass_count": 31,
   "unreviewed_unheld": [],
   "reviewed_unheld_holds": [
-    "MP",
     "UUUU",
     "MRP",
     "LNN",
@@ -3090,7 +3094,6 @@
   ],
   "direct_review_focus": [],
   "pending_review_queue": [
-    "MP",
     "UUUU",
     "MRP",
     "LNN",
@@ -3113,7 +3116,7 @@
     "LINC",
     "PRLB"
   ],
-  "active_pass_count": 6,
+  "active_pass_count": 7,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-24T22:38:32.789119+09:00",
