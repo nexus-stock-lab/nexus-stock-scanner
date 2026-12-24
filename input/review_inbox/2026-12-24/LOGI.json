@@ -1,0 +1,52 @@
+{
+  "symbol": "LOGI",
+  "rules_version": "nexus_rules_20261105_v3",
+  "financial_evidence_sha256": "9829902077410004b74dc8c26b220d9a9d4c0fe6d19510c1e9fea63529d9d114",
+  "reviewed_at": "2026-12-24T16:12:34+00:00",
+  "reviewer_id": "codex-delegated",
+  "delegation_id": "owner_20261107_paper_only",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+      "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+      "excerpt": "This range includes an estimated negative impact to net sales from the supplier incident of approximately $70 to $80 million.",
+      "published_at": "2026-10-27T20:07:31.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "7/28発表ではQ3影響額最大$200M、10/27発表では$70–80Mに改善。Q2実績は会社の営業益予想185–210Mを超過。Q3の新規売上見通しは前年同期比減を含むが、既発表同一期間のガイダンス引下げは確認されず。"
+    },
+    "decline_explanation_verified": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+      "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+      "excerpt": "We expect the impact of the supplier incident to be largely resolved by Q4.",
+      "published_at": "2026-10-27T20:07:31.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "10/28の終値−12.12%（当日researchの既存日足）について、Reutersはマージン懸念・欧州消費弱さ・利益確定を報道。半導体供給先事故による短期売上影響を公式資料と照合。https://www.reuters.com/business/logitech-sheds-2-bln-market-cap-margin-concerns-overshadow-profit-beat-2026-10-28/"
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+      "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+      "excerpt": "The facility opened in September and began ramping up production.",
+      "published_at": "2026-10-27T20:07:31.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "財務PASS、売上3%増、営業益・EPS増、現金1.51B、供給先は再稼働済み。マージン低下リスクを監視するが、現時点で不可逆的な重大事業毀損と判断しない。"
+    },
+    "next_earnings": {
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+      "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+      "excerpt": "October 27, 2026",
+      "published_at": "2026-10-27T20:07:31.000Z",
+      "checked_at": "2026-12-24T16:12:34+00:00",
+      "rationale": "公式IRの決算およびイベント一覧を確認、次回決算の確定発表日は確認されず、前回10/27から58日で60日以内。https://ir.logitech.com/events-presentations/all-events-presentations/default.aspx",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-27"
+    }
+  },
+  "kind": "DELEGATED_SOURCE_REVIEW",
+  "decision_time_jst": "2026-12-25T02:45:00+09:00",
+  "approval_scope": "US_REGULAR_SESSION"
+}
