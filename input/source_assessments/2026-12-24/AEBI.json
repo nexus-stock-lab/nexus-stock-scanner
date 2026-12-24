@@ -4,25 +4,31 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "63913f210daf384cef7364e2fdf3e59ffa0b56cfa33719db45c8e6b51c2df3b7",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:05:43+00:00",
   "generated_at": "2026-12-24T22:38:41.766015+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/2048519/000117184326007367/exh_991.htm",
+      "evidence_sha256": "0c19957d07754c5706c2049c51d858568cfbfefb3e59fcf5e1926149811730ff",
+      "excerpt": "Aebi Schmidt Group updates full-year 2026 guidance 2 to Net Sales of $1.95b to $2.00b, Adjusted EBITDA 1 of $170m to $180m",
+      "published_at": "2026-11-12T12:00:18.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "8/13公表の売上1.95–2.15B・調整後EBITDA175–195Mから11月公表の1.95–2.00B・170–180Mに引下げ。既存下方修正なし条件に不適合。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "供給網、インフレや地域需要低下を会社が説明しているが、株価の具体的な下落との時期照合は未実施。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "受注残と利益増は確認したが通期予想を引下げており、重大な事業毀損の最終判定は保留。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/11決算発表・11/12SEC提出は確認したが、次回確定日のIR予定照合未実施。不承認。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }

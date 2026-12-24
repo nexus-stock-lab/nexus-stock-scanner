@@ -4,25 +4,31 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "529b2309e2f246d87571ed0b48fb9770699c3c884007c532641ab5fe04d34ab9",
   "financial_evidence_sha256": "e39feda100bf51fe04582993fad4f3bc5d62aad4bd8ba7623cf8642db26a0e5f",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-24T16:05:43+00:00",
   "generated_at": "2026-12-24T22:39:18.999103+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/1319947/000131994726000054/q320268-kex991pressrelease.htm",
+      "evidence_sha256": "9b999f1f76ce1f4f4f6414129b486f603bdb863ea01a1a4f4b8e2d3b6e0572fb",
+      "excerpt": "Designer Brands Change in Net Sales Flat to Up 1% Flat to Down 1%",
+      "published_at": "2026-12-08T11:50:28.000Z",
+      "checked_at": "2026-12-24T16:05:43+00:00",
+      "rationale": "12/8決算でEPS予想は維持する一方、通期売上予想を横ばい～1%増から横ばい～1%減に変更。下方修正なし条件に不適合。"
     },
     "decline_explanation_verified": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "売上見通し引下げと消費環境の厳しさは確認したが、株価下落と直接結び付ける報道・価格照合は未実施。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "粗利益増・負債減は確認したがガイダンス条件が明確に不適合、事業毀損の最終判定は保留。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "12/8決算確認済みだが、次回確定日のIR予定照合未実施。不承認。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only"
 }
