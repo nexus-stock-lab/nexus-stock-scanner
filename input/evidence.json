@@ -50910,6 +50910,1186 @@
         "previous_close": 13.5,
         "rules_version": "nexus_rules_20261105_v3"
       }
+    },
+    {
+      "symbol": "MP",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 31.6299991607666,
+      "target_price": 48.665000915527344,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 175.7175134913077, 'operating_income': -22058000.0, 'prior_operating_income': -67023000.0}; 未完了のGemini審査項目の補完。8/6のQ2開示で磁石顧客認定と納入準備進捗、11/5 Q3開示でGM認定完了、Q4有償納入・収益開始を確認。数値売上ガイダンスは非開示、既存の定性的事業見通しは前進し、下方修正の公式発表なし。12/17の最新8-Kは取締役就任。根拠比較: https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "rationale": "公式IRのUpcoming EventsでQ4決算ウェブキャスト日時未定と表示、前回2026-11-05決算より60日以内。https://investors.mpmaterials.com/events-and-presentations/default.aspx",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-05",
+          "elapsed_calendar_days": 49,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "rationale": "11/16株価下落はUSARの格下げを起点とするレアアース株同時安、12/23-24の反落は米中貿易休戦延長による供給制約プレミアムの剥落と報道。公式10-Qの貿易政策・価格変動リスクと整合。企業固有の重大事業毀損と断定する根拠なし。https://www.marketwatch.com/story/rare-earth-stocks-sinks-deeper-into-the-red-heres-the-latest-catalyst-3033c8d0 ; https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-extend-rally-china-trade-truce-santa-rally/card/rare-earth-stocks-slide-on-extension-of-u-s-china-trade-truce-AoFesLc9LykI91B5RgqV 。当日-3%条件は正式価格判定で独立検証し、承認で免除しない。",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MP",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MP",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MP",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MP",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MP",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 147655000,
+        "prior_revenue": 53553000,
+        "operating_income": -22058000,
+        "prior_operating_income": -67023000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 175.7175134913077,
+          "operating_income": -22058000.0,
+          "prior_operating_income": -67023000.0
+        },
+        "checked_at": "2026-12-24T22:34:52.456262+09:00",
+        "published_at": "2026-11-05T23:13:56.000Z",
+        "evidence_sha256": "b3a531f2f4d81b737e4171df5ba2ed550f51c4b7b90166a0b1ace1f720ee2c49",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001801368-26-000057"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "780dc5c0202e6753d29933c5e3137bb7b922efa961d926ae9c8f5ea6f7873e4c",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801368.json",
+        "cik": "0001801368",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mp-20261105.htm",
+            "evidence_sha256": "9b8c33195608e4140e82765319ff1b3ce1939fb2d2afe66008b7a1b44656926f",
+            "published_at": "2026-11-05T21:04:34.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+            "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+            "published_at": "2026-11-05T21:04:34.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mp-20260806.htm",
+            "evidence_sha256": "e60107a6e03832588f33f5221b725f9d00dbffa6973ae7b72af76016e8e8efbe",
+            "published_at": "2026-08-06T20:04:33.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm",
+            "evidence_sha256": "3da2104b2dd530a76f5963aabb1c271bdd0a1d14c51d252df4afd7a28822d70f",
+            "published_at": "2026-08-06T20:04:33.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+            "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
+            "published_at": "2026-11-05T23:13:56.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000048/mp-20260630.htm",
+            "evidence_sha256": "f2767148ff1bb62934900cade390f72b2303de3228f796914348e2dda3dfac2e",
+            "published_at": "2026-08-06T22:15:49.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000059/mp-20261217.htm",
+            "evidence_sha256": "979341fdab92488b050f259210089b59c2fd3067eed1cd1cb4fc458135f66c75",
+            "published_at": "2026-12-17T21:19:54.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000059/mpmcexhibit991121726.htm",
+            "evidence_sha256": "c4b11a71fc1483de56b55fe05a76437e9eb5a3ed9e66ab85c3a33747fc55023a",
+            "published_at": "2026-12-17T21:19:54.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MP",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "b3a531f2f4d81b737e4171df5ba2ed550f51c4b7b90166a0b1ace1f720ee2c49",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+          "excerpt": "saleable magnet deliveries and revenue beginning in the fourth quarter.",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "rationale": "未完了のGemini審査項目の補完。8/6のQ2開示で磁石顧客認定と納入準備進捗、11/5 Q3開示でGM認定完了、Q4有償納入・収益開始を確認。数値売上ガイダンスは非開示、既存の定性的事業見通しは前進し、下方修正の公式発表なし。12/17の最新8-Kは取締役就任。根拠比較: https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
+          "excerpt": "risks related to changes in trade policy in the United States, China or other countries",
+          "published_at": "2026-11-05T23:13:56.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "rationale": "11/16株価下落はUSARの格下げを起点とするレアアース株同時安、12/23-24の反落は米中貿易休戦延長による供給制約プレミアムの剥落と報道。公式10-Qの貿易政策・価格変動リスクと整合。企業固有の重大事業毀損と断定する根拠なし。https://www.marketwatch.com/story/rare-earth-stocks-sinks-deeper-into-the-red-heres-the-latest-catalyst-3033c8d0 ; https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-extend-rally-china-trade-truce-santa-rally/card/rare-earth-stocks-slide-on-extension-of-u-s-china-trade-truce-AoFesLc9LykI91B5RgqV 。当日-3%条件は正式価格判定で独立検証し、承認で免除しない。"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "rationale": "既存Geminiの公式SEC根拠を保持・再照合。Q3現金・短期投資13.38億ドル、売上・調整EBITDA増、GM認定完了。一方で設備投資・米国政府支援・価格変動リスクは存在。最新12/17開示は取締役選任。確認可能な公式開示で重大事業毀損は認められない。",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "evidence_sha256": "7be8097f0fd395c558e607a440dab5bdeadcb2224281d81d276e275a0aed78d4",
+          "excerpt": "concluded that the Company’s disclosure controls and procedures were effective as of September 30, 2026",
+          "published_at": "2026-11-05T23:13:56.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00"
+        },
+        "next_earnings": {
+          "value": true,
+          "rationale": "公式IRのUpcoming EventsでQ4決算ウェブキャスト日時未定と表示、前回2026-11-05決算より60日以内。https://investors.mpmaterials.com/events-and-presentations/default.aspx",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "f1ce9afdd2dc390672e5791eeccc1b1c8c4c8a4dec06975264a6ab488bc54bab",
+          "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026.",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-24T16:18:21+00:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
+        },
+        "review_packet_sha256": "30bae284fd2c4c53b1580df61672db8cdf7eebfafde3c098fd6999de7ee17a9b",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:18:21+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 31.6299991607666,
+        "target_price": 48.665000915527344,
+        "price_date": "2026-12-23",
+        "previous_close": 40.08000183105469,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "CALX",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 29.510000228881836,
+      "target_price": 38.709999084472656,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 13.666143001917597, 'operating_income': 16553000.0, 'prior_operating_income': 17405000.0}; 会社の通期売上成長率目標15–20%の上限寄り19%を維持。11/2の公式書簡でQ4粗利率も前四半期の中間値を維持しており、当日取得資料・公式IR確認範囲に下方修正なし。",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "rationale": "公式IRのイベント一覧（検索取得時点の最新版では予定なし）と決算IRを照合。次回決算確定日未発表、前回11/2から52日で60日以内。https://investor-relations.calix.com/news-events/ir-calendar",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-02",
+          "elapsed_calendar_days": 52,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "rationale": "11/3の決算後下落は売上の市場予想未達とメモリ原価負担に対する懸念が一因との判断。会社書簡は価格転嫁が原価上昇を一部相殺することを明示。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-calix-beats-q3-2026-eps-forecast-as-stock-falls-93CH-4926188 ; https://www.kalkine.com/news/technology/what-calix-nysecalx-investors-should-know-as-shares-trade-7-lower-today-on-memory-costs-and-appliance-margins",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:CALX",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:CALX",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:CALX",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:CALX",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "CALX",
+        "period_end": "2026-09-26",
+        "prior_period_end": "2025-09-27",
+        "revenue": 301712000,
+        "prior_revenue": 265437000,
+        "operating_income": 16553000,
+        "prior_operating_income": 17405000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 13.666143001917597,
+          "operating_income": 16553000.0,
+          "prior_operating_income": 17405000.0
+        },
+        "checked_at": "2026-12-24T22:35:23.796359+09:00",
+        "published_at": "2026-11-03T21:05:50.000Z",
+        "evidence_sha256": "96e72330458976939dc78739468101bc47fe60af1d2a009376e1597d5697a05f",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001406666-26-000044"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "247fc74cab93d82cade0ff5432fd683b491238a02d43fc4d85e74b64638a2551",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001406666.json",
+        "cik": "0001406666",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/calx-20261102.htm",
+            "evidence_sha256": "9a627fce88978b50224aad9f5df43e726f6bab3199286b74089af221e45f04b7",
+            "published_at": "2026-11-02T22:07:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex991pressrelease26q3.htm",
+            "evidence_sha256": "d1e2b2dff41e4e93e0d5a3be3ae41a97493d8604aeffeabe64531c8cb87672c6",
+            "published_at": "2026-11-02T22:07:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+            "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+            "published_at": "2026-11-02T22:07:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000028/calx-20260720.htm",
+            "evidence_sha256": "53657d3a0a63ebf19d845c1c44d630a29c95f746f4a07b795ebd5e3cec768f4a",
+            "published_at": "2026-07-20T21:06:18.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000028/ex991pressrelease26q2.htm",
+            "evidence_sha256": "bacb774ec7f70bcfd13510b73233a125efff3332933166a0b7debf8aa9aac315",
+            "published_at": "2026-07-20T21:06:18.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000028/ex992stockholderletter26q2.htm",
+            "evidence_sha256": "d0d0b1b12a8e511de745bb15e7793b38fc7077c71b32ea87e33e58d9003e8856",
+            "published_at": "2026-07-20T21:06:18.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000044/calx-20260926.htm",
+            "evidence_sha256": "94857af0d9fe20ad1c0ceb854934d1677664861fb20c91f61c25badf95c8eee5",
+            "published_at": "2026-11-03T21:05:50.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000034/calx-20260627.htm",
+            "evidence_sha256": "758aa0335ea7f163c7e099f89682cae34f3f38e9c010393d2a7308bf4da302de",
+            "published_at": "2026-07-21T20:03:41.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "CALX",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "96e72330458976939dc78739468101bc47fe60af1d2a009376e1597d5697a05f",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "Based on the midpoint of our fourth-quarter 2026 revenue guidance, we expect full-year 2026 revenue growth of approximately 19%, at the higher end of the 15% to 20% range we set at the beginning of the year.",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "会社の通期売上成長率目標15–20%の上限寄り19%を維持。11/2の公式書簡でQ4粗利率も前四半期の中間値を維持しており、当日取得資料・公式IR確認範囲に下方修正なし。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "The gross margin guidance primarily reflects continued increases in 8 memory component costs",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "11/3の決算後下落は売上の市場予想未達とメモリ原価負担に対する懸念が一因との判断。会社書簡は価格転嫁が原価上昇を一部相殺することを明示。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-calix-beats-q3-2026-eps-forecast-as-stock-falls-93CH-4926188 ; https://www.kalkine.com/news/technology/what-calix-nysecalx-investors-should-know-as-shares-trade-7-lower-today-on-memory-costs-and-appliance-margins"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "We continue to expect both operating and free cash flow to remain positive even as we continue to make inventory investments.",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "財務PASS、売上前年比14%増、ソフトウェア売上とRPO増、営業・FCF黒字見通しを維持。原価・在庫増リスクを認識しつつ事業継続性の重大な毀損とは判断しない。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1406666/000140666626000040/ex992stockholderletter26q3.htm",
+          "evidence_sha256": "7aa857c789a53541c0cd6d1ab1c672089ebabdf74b7f93a26689ddda7c0d1272",
+          "excerpt": "November 2, 2026 Fellow Calix stockholders:",
+          "published_at": "2026-11-02T22:07:55.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "公式IRのイベント一覧（検索取得時点の最新版では予定なし）と決算IRを照合。次回決算確定日未発表、前回11/2から52日で60日以内。https://investor-relations.calix.com/news-events/ir-calendar",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-02"
+        },
+        "review_packet_sha256": "8258ce2617141b696079ce924f52d033f9c64aa5573b228b91e21ef113f39507",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:05:43+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 29.510000228881836,
+        "target_price": 38.709999084472656,
+        "price_date": "2026-12-23",
+        "previous_close": 37.34000015258789,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "LOGI",
+      "signal": "反発初動",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 88.43000030517578,
+      "target_price": 113.05999755859375,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 2.7639504374161072, 'operating_income': 200556000.0, 'prior_operating_income': 191291000.0}; 7/28発表ではQ3影響額最大$200M、10/27発表では$70–80Mに改善。Q2実績は会社の営業益予想185–210Mを超過。Q3の新規売上見通しは前年同期比減を含むが、既発表同一期間のガイダンス引下げは確認されず。",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "rationale": "公式IRの決算およびイベント一覧を確認、次回決算の確定発表日は確認されず、前回10/27から58日で60日以内。https://ir.logitech.com/events-presentations/all-events-presentations/default.aspx",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-10-27",
+          "elapsed_calendar_days": 58,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "rationale": "10/28の終値−12.12%（当日researchの既存日足）について、Reutersはマージン懸念・欧州消費弱さ・利益確定を報道。半導体供給先事故による短期売上影響を公式資料と照合。https://www.reuters.com/business/logitech-sheds-2-bln-market-cap-margin-concerns-overshadow-profit-beat-2026-10-28/",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:LOGI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:LOGI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:LOGI",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:LOGI",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "LOGI",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 1218838000,
+        "prior_revenue": 1186056000,
+        "operating_income": 200556000,
+        "prior_operating_income": 191291000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 2.7639504374161072,
+          "operating_income": 200556000.0,
+          "prior_operating_income": 191291000.0
+        },
+        "checked_at": "2026-12-24T22:36:06.287948+09:00",
+        "published_at": "2026-10-28T20:18:31.000Z",
+        "evidence_sha256": "9829902077410004b74dc8c26b220d9a9d4c0fe6d19510c1e9fea63529d9d114",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001032975-26-000063"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "99ba9c8da1e0486e0f3ad00788c6ad8b6cb5289156f245be9e80e1e7b5079537",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001032975.json",
+        "cik": "0001032975",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/logi-20261027.htm",
+            "evidence_sha256": "a01af4f91520f67b8a386b1cda0b337570834c99a45cbb2be933c1fecf080ff6",
+            "published_at": "2026-10-27T20:07:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+            "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+            "published_at": "2026-10-27T20:07:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000047/logi-20260728.htm",
+            "evidence_sha256": "7ce2f3de87979fd9dbbf98d176059237aca6e82c40cde7d3ac7c1b6cc3a4f90a",
+            "published_at": "2026-07-28T20:08:19.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000047/exhibit991q1fy27.htm",
+            "evidence_sha256": "49273724f61024db265cb232adaee12a861562a3b2d06caa42d5b959e4c565d2",
+            "published_at": "2026-07-28T20:08:19.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000063/logi-20260930.htm",
+            "evidence_sha256": "ac05a098d2ad653ba085db6edf4c1f529125727722810b80c71eb9642ab07820",
+            "published_at": "2026-10-28T20:18:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000050/logi-20260630.htm",
+            "evidence_sha256": "6786db72ad60db550ab851fba91bc9e9c1621d02ab59376109a06521ad47fec6",
+            "published_at": "2026-07-29T20:39:34.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000056/logi-20261012.htm",
+            "evidence_sha256": "ef636b41c3bd4c9324e9a0704f718d172f53bcf28953e5479e82890032b9c2a8",
+            "published_at": "2026-10-13T20:30:57.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000053/logi-20260908.htm",
+            "evidence_sha256": "1e03d20a168aa8b8dfdb50f67b9fcb279d66b699d3ec6cd9aad1b16b702c7bb5",
+            "published_at": "2026-09-10T20:09:46.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "LOGI",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "9829902077410004b74dc8c26b220d9a9d4c0fe6d19510c1e9fea63529d9d114",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+          "excerpt": "This range includes an estimated negative impact to net sales from the supplier incident of approximately $70 to $80 million.",
+          "published_at": "2026-10-27T20:07:31.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "7/28発表ではQ3影響額最大$200M、10/27発表では$70–80Mに改善。Q2実績は会社の営業益予想185–210Mを超過。Q3の新規売上見通しは前年同期比減を含むが、既発表同一期間のガイダンス引下げは確認されず。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+          "excerpt": "We expect the impact of the supplier incident to be largely resolved by Q4.",
+          "published_at": "2026-10-27T20:07:31.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "10/28の終値−12.12%（当日researchの既存日足）について、Reutersはマージン懸念・欧州消費弱さ・利益確定を報道。半導体供給先事故による短期売上影響を公式資料と照合。https://www.reuters.com/business/logitech-sheds-2-bln-market-cap-margin-concerns-overshadow-profit-beat-2026-10-28/"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+          "excerpt": "The facility opened in September and began ramping up production.",
+          "published_at": "2026-10-27T20:07:31.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "財務PASS、売上3%増、営業益・EPS増、現金1.51B、供給先は再稼働済み。マージン低下リスクを監視するが、現時点で不可逆的な重大事業毀損と判断しない。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1032975/000103297526000059/exhibit991q2fy27.htm",
+          "evidence_sha256": "54e92624291c858d4c4ce0c344a26953525910045e484168f7c7ca0515636676",
+          "excerpt": "October 27, 2026",
+          "published_at": "2026-10-27T20:07:31.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "公式IRの決算およびイベント一覧を確認、次回決算の確定発表日は確認されず、前回10/27から58日で60日以内。https://ir.logitech.com/events-presentations/all-events-presentations/default.aspx",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-27"
+        },
+        "review_packet_sha256": "20a49dd63e5dc8aaab0b6010cfac472bb8ccbab26d360e8cb6c7b84d9a16678e",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:12:34+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 88.43000030517578,
+        "target_price": 113.05999755859375,
+        "price_date": "2026-12-23",
+        "previous_close": 98.61000061035156,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "POWI",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 36.63687953762109,
+      "target_price": 55.582186713272165,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 5.5138371496564975, 'operating_income': 19125000.0, 'prior_operating_income': -3953000.0}; 8/5 Q3売上予想122–130Mに対し実績125.5M、Q4新規予想118–126Mで前四半期比減だが、同一期間の既発表予想の引下げではない。Q4粗利率・営業利益率見通しは改善。12月の報酬・株式枠届出も確認し業績予想引下げは見当たらず。",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+          "rationale": "会社IR四半期決算とイベント一覧の直近公開内容を照合、次回確定日未発表。前回11/4から50日・60日以内。https://investors.powerint.com/events-and-presentations/default.aspx",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-04",
+          "elapsed_calendar_days": 50,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000156/powi-20260930.htm",
+          "rationale": "11/5終値−17.01%（当日research日足）と同日目標株価引下げ報道を照合。消費者向け需要・在庫負担および部品制約が懸念材料。https://ca.investing.com/news/stock-market-news/needham-cuts-power-integrations-stock-price-target-on-inventory-93CH-4933943",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "13999503bb72309bfc2384207cb743bd1b8894652f3b008698f13f3098b5526c"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:POWI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:POWI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:POWI",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:POWI",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "POWI",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 125476000,
+        "prior_revenue": 118919000,
+        "operating_income": 19125000,
+        "prior_operating_income": -3953000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 5.5138371496564975,
+          "operating_income": 19125000.0,
+          "prior_operating_income": -3953000.0
+        },
+        "checked_at": "2026-12-24T22:36:36.464790+09:00",
+        "published_at": "2026-11-05T21:02:00.000Z",
+        "evidence_sha256": "dae64d4d766afb1b5dc8d0ac071c37f589411f0bcb775b1f79131016d37c98b6",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0000833640-26-000156"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "ef46e62298b2ed22f1ad0d7a5cd6348fec8b076ed7bb0d4162d3ecf73b955b37",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000833640.json",
+        "cik": "0000833640",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104.htm",
+            "evidence_sha256": "cb2acf5cf611457f9c6bc4592d50f04a7efe75f1829bf912b4c61b9225446e82",
+            "published_at": "2026-11-04T21:02:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+            "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464",
+            "published_at": "2026-11-04T21:02:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000141/powi-20260805.htm",
+            "evidence_sha256": "32ba51565925a41584a3d1a85d80c86cc4de0df48d489feb15527fae1a57bb7c",
+            "published_at": "2026-08-05T20:02:41.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000141/powi-20260805xexx991.htm",
+            "evidence_sha256": "750ff6f735e98f46877c2d231ac982be9b11d86f5610e5ebc85d59402190884c",
+            "published_at": "2026-08-05T20:02:41.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000156/powi-20260930.htm",
+            "evidence_sha256": "13999503bb72309bfc2384207cb743bd1b8894652f3b008698f13f3098b5526c",
+            "published_at": "2026-11-05T21:02:00.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000145/powi-20260630.htm",
+            "evidence_sha256": "5443b8e11134c212d6f1541987224270bee9e88c0acab8b927f6e7df09cce3c4",
+            "published_at": "2026-08-06T20:02:41.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000121390026130504/ea0315448-8k_power.htm",
+            "evidence_sha256": "5915ef35ad77aea33c00752d00a89249a396e898331412fa14dcea9ec87fe842",
+            "published_at": "2026-12-17T21:05:39.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000158/powi-20261201.htm",
+            "evidence_sha256": "d70f98c3625325f5606b782d610fe6f12332e2825daabeb39876055529c146c6",
+            "published_at": "2026-12-04T21:19:42.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "POWI",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "dae64d4d766afb1b5dc8d0ac071c37f589411f0bcb775b1f79131016d37c98b6",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+          "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464",
+          "excerpt": "Revenue is expected to be in a range of $118.0 million to $126.0 million",
+          "published_at": "2026-11-04T21:02:28.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "8/5 Q3売上予想122–130Mに対し実績125.5M、Q4新規予想118–126Mで前四半期比減だが、同一期間の既発表予想の引下げではない。Q4粗利率・営業利益率見通しは改善。12月の報酬・株式枠届出も確認し業績予想引下げは見当たらず。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000156/powi-20260930.htm",
+          "evidence_sha256": "13999503bb72309bfc2384207cb743bd1b8894652f3b008698f13f3098b5526c",
+          "excerpt": "softness in the housing market, which affects demand for consumer appliances",
+          "published_at": "2026-11-05T21:02:00.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "11/5終値−17.01%（当日research日足）と同日目標株価引下げ報道を照合。消費者向け需要・在庫負担および部品制約が懸念材料。https://ca.investing.com/news/stock-market-news/needham-cuts-power-integrations-stock-price-target-on-inventory-93CH-4933943"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+          "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464",
+          "excerpt": "Cash flow from operations for the third quarter was $42.6 million",
+          "published_at": "2026-11-04T21:02:28.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "財務PASS、前年赤字から黒字転換、営業CF42.6M、工業向け需要成長・増配。消費需要と報酬株式発行、法務費用のリスクは認識するが重大な事業毀損は認めず。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/833640/000083364026000152/powi-20261104xexx991.htm",
+          "evidence_sha256": "150e33c345cd5462a513c222167416854c70584c2d56fc57a8d1c277b0049464",
+          "excerpt": "November 4, 2026",
+          "published_at": "2026-11-04T21:02:28.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "会社IR四半期決算とイベント一覧の直近公開内容を照合、次回確定日未発表。前回11/4から50日・60日以内。https://investors.powerint.com/events-and-presentations/default.aspx",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-04"
+        },
+        "review_packet_sha256": "b5079f87225d307fd442d398568258aad985d9cb593ec5e1e4d10be1b86d5d95",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:12:34+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 36.63687953762109,
+        "target_price": 55.582186713272165,
+        "price_date": "2026-12-23",
+        "previous_close": 46.22999954223633,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "MPTI",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 58.0,
+      "target_price": 79.42500305175781,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 11.086803105151732, 'operating_income': 2441000.0, 'prior_operating_income': 2550000.0}; 8/12と11/12決算の両方を比較。数値の通期ガイダンスは提示していないが前回の成長・受注の定性見通しを維持し、既発表予想引下げを確認せず。12/9投資家会議の公式発表も確認。",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "rationale": "会社IR最新ニュース・イベント一覧を照合し次回決算確定日未発表。11/12から42日・60日以内。https://ir.mtron.com/events-and-presentations/default.aspx",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-12",
+          "elapsed_calendar_days": 42,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+          "rationale": "8月決算後の株価下落は増資希薄化・採用費、粗利率の圧力に対する期待修正と判断。11/6報道と公式Q2のEPS減18.9%・非現金報酬が一致。11/12開示でQ3粗利・EPS回復確認。https://www.earningswhispers.com/article/MPTI/22998",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "evidence_sha256": "febc5f408f22ef4db260c0eb549e4e17e0281a41b6d2756dcb2467fd8193d7ec"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MPTI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MPTI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MPTI",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:MPTI",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MPTI",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 15741000,
+        "prior_revenue": 14170000,
+        "operating_income": 2441000,
+        "prior_operating_income": 2550000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 11.086803105151732,
+          "operating_income": 2441000.0,
+          "prior_operating_income": 2550000.0
+        },
+        "checked_at": "2026-12-24T22:36:47.830501+09:00",
+        "published_at": "2026-11-12T13:56:51.000Z",
+        "evidence_sha256": "67f5612a9640d846857aeca90483e11b2592fa89a7b6710fea2d62f861d41591",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001437749-26-036399"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "11ba54cb673f91ddfcfbbd07019c3b55fa76211e0a45bdb4d226f0b193236587",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001902314.json",
+        "cik": "0001902314",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/mpti20260814_8k.htm",
+            "evidence_sha256": "9fc4167aaf4f18ccfb351ae7bfb0ea50a563562d46559253ee5701e70ad3f397",
+            "published_at": "2026-11-12T13:55:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+            "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac",
+            "published_at": "2026-11-12T13:55:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/mpti20260706_8k.htm",
+            "evidence_sha256": "d399b203ecd8e8c3968264a78bb587c1046fe460ec727f174014e02819e51e36",
+            "published_at": "2026-08-12T21:03:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+            "evidence_sha256": "febc5f408f22ef4db260c0eb549e4e17e0281a41b6d2756dcb2467fd8193d7ec",
+            "published_at": "2026-08-12T21:03:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036399/mpti20260930_10q.htm",
+            "evidence_sha256": "acdaea7fbe275d960c34ca54d4cd83c45520c50f24ca88ff50e5d5927aba0a0b",
+            "published_at": "2026-11-12T13:56:51.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027371/mpti20260630_10q.htm",
+            "evidence_sha256": "d0d39e8ba8a3fd1538311d4089063e8150c96eb8796fba32c41fde93c6a16f31",
+            "published_at": "2026-08-12T21:04:47.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926029252/mpti20260814c_8k.htm",
+            "evidence_sha256": "7af3f0ab3a14f1d464f974046cc37d61df69e403a078a188ac11fb6ebb936c95",
+            "published_at": "2026-08-31T13:05:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926029252/ex_1005216.htm",
+            "evidence_sha256": "b121105ae2d8abc3674e5b4ba634167edfe3a07e99926eb0af93115bd1331913",
+            "published_at": "2026-08-31T13:05:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MPTI",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "67f5612a9640d846857aeca90483e11b2592fa89a7b6710fea2d62f861d41591",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac",
+          "excerpt": "We are continuing to invest in our team and capabilities to support the growth opportunities we see ahead.",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "8/12と11/12決算の両方を比較。数値の通期ガイダンスは提示していないが前回の成長・受注の定性見通しを維持し、既発表予想引下げを確認せず。12/9投資家会議の公式発表も確認。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+          "evidence_sha256": "febc5f408f22ef4db260c0eb549e4e17e0281a41b6d2756dcb2467fd8193d7ec",
+          "excerpt": "The decrease in diluted earnings per share is due to the increase in weighted shares outstanding related to the rights offering that was completed in April 2026.",
+          "published_at": "2026-08-12T21:03:48.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "8月決算後の株価下落は増資希薄化・採用費、粗利率の圧力に対する期待修正と判断。11/6報道と公式Q2のEPS減18.9%・非現金報酬が一致。11/12開示でQ3粗利・EPS回復確認。https://www.earningswhispers.com/article/MPTI/22998"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac",
+          "excerpt": "Backlog was $84.9 million as of September 30, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "財務PASS、Q3売上11.1%増、粗利率44.5%、受注残84.9M、EPS増。営業利益の伸び悩み・利子収入寄与・希薄化及び2027年採用コストのリスクは監視。現状の重大な事業毀損とは判断せず。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "616dffd98a00f6797177a3cce5e30c15a5be4209228b356498025f5c6fa403ac",
+          "excerpt": "November 12, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-24T16:12:34+00:00",
+          "rationale": "会社IR最新ニュース・イベント一覧を照合し次回決算確定日未発表。11/12から42日・60日以内。https://ir.mtron.com/events-and-presentations/default.aspx",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-12"
+        },
+        "review_packet_sha256": "c1019f637318d86a5c6e887a7b49b4fe54443cce128a87c6e24a7f7f21c11a3f",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:12:34+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 58.0,
+        "target_price": 79.42500305175781,
+        "price_date": "2026-12-23",
+        "previous_close": 66.41999816894531,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "ASYS",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "prepared_at": "2026-12-25T02:06:22.112677+09:00",
+      "stop_price": 9.960000038146973,
+      "target_price": 18.25,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 20.37093034976314, 'operating_income': 1341000.0, 'prior_operating_income': 1840000.0}; 前回8/5のQ4売上予想22.5–24M・EBITDA率low-to-mid teensに対しQ4売上23.9M、次Q1は25–26.5M・同率見通し。Q4実績利益の予想未達は認識するが、会社が既発表の同一期間売上・利益予想を引き下げた事実は確認せず。12/16会議情報と会社公式IRも照合。",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "rationale": "公式イベント一覧に今後の予定なし。前回12/9から15日、60日以内。https://www.amtechsystems.com/investors/events",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-12-09",
+          "elapsed_calendar_days": 15,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "rationale": "12/9の決算後時間外約4%下落は利益未達・棚卸資産調整が主因との報道。公式の非現金調整1.1Mドルと一致。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-amtech-systems-misses-q4-2026-eps-forecast-shares-fall-4-93CH-5005516",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:ASYS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:ASYS",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:ASYS",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-24.json#daily-bars:ASYS",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-25T02:06:22.112677+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "ASYS",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 23884000,
+        "prior_revenue": 19842000,
+        "operating_income": 1341000,
+        "prior_operating_income": 1840000,
+        "revenue_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 20.37093034976314,
+          "operating_income": 1341000.0,
+          "prior_operating_income": 1840000.0
+        },
+        "checked_at": "2026-12-24T22:37:06.878648+09:00",
+        "published_at": "2026-12-09T21:10:29.000Z",
+        "evidence_sha256": "6f03e2f9cdc66e3793ec066bd85ef9428cf8bcaca571a96e8d200ced946af792",
+        "comparison_basis": "UNAMBIGUOUS_CROSS_FILING",
+        "comparison_accessions": [
+          "0000720500-26-000010",
+          "0000720500-26-000015"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "ff1e6275b4baadce6ad1a2a57bdae94ec0cc811217000cfaf6d4983c665deb9c",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000720500.json",
+        "cik": "0000720500",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-20261209.htm",
+            "evidence_sha256": "c9f2abf815b38dcb90df38f0d0d40729fe0f2c63331dce6df074683a3bb1f94f",
+            "published_at": "2026-12-09T21:05:09.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+            "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+            "published_at": "2026-12-09T21:05:09.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000009/asys-20260805.htm",
+            "evidence_sha256": "9fcb1d1d3561feb75a7a46f35d3be675eac93e2530704f21075b2ca6b5e24c98",
+            "published_at": "2026-08-05T20:00:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000009/asys-ex99_1.htm",
+            "evidence_sha256": "09a333b5815abc27fcf78b484f84917616ebea8d847c60e98244bf8d0b014414",
+            "published_at": "2026-08-05T20:00:55.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000015/asys-20260930.htm",
+            "evidence_sha256": "7bb01bac3cf4529463a5eaa4bc05b6a7b2233dcc35c8af4703932ce1831b347b",
+            "published_at": "2026-12-09T21:10:29.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000010/asys-20260630.htm",
+            "evidence_sha256": "751b63ff454711f05807d210293251137c4f25f45494f66bd3eace0772bc91fe",
+            "published_at": "2026-08-05T20:06:56.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000119312526457305/asys-20261105.htm",
+            "evidence_sha256": "562299906a41ab7a2c075f596485359f3dd821825f7a1de8ff66c748bb21620a",
+            "published_at": "2026-11-12T15:16:13.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000011/asys-20260804.htm",
+            "evidence_sha256": "1d6bf210a60fe90b6b4a8d21a75a360383f0d70477bca2a7e8c70233aa66543c",
+            "published_at": "2026-08-05T20:15:29.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "ASYS",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "6f03e2f9cdc66e3793ec066bd85ef9428cf8bcaca571a96e8d200ced946af792",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "the Company expects revenues in the range of $25.0 million to $26.5 million. The Company’s Adjusted EBITDA margin for the period is expected to be in the low to mid-teens.",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "前回8/5のQ4売上予想22.5–24M・EBITDA率low-to-mid teensに対しQ4売上23.9M、次Q1は25–26.5M・同率見通し。Q4実績利益の予想未達は認識するが、会社が既発表の同一期間売上・利益予想を引き下げた事実は確認せず。12/16会議情報と会社公式IRも照合。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "Fourth-quarter profitability, however, was below our expectations, reflecting approximately $1.1 million of charges recorded in the quarter primarily related to non-cash inventory adjustments and reserves included in cost of sales.",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "12/9の決算後時間外約4%下落は利益未達・棚卸資産調整が主因との報道。公式の非現金調整1.1Mドルと一致。https://ca.investing.com/news/stock-market-news/earnings-call-transcript-amtech-systems-misses-q4-2026-eps-forecast-shares-fall-4-93CH-5005516"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "Backlog of $41.2 million at end of September 2026, up 47% from $28.0 million at end of June 2026",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "財務PASS、Q4売上20.4%増・営業黒字、現金83.5M、受注残47%増。棚卸資産調整と成熟ノード分野の需要弱さ・増資希薄化は監視するがAI需要と受注残を踏まえ重大な事業毀損とは判断しない。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/720500/000072050026000014/asys-ex99_1.htm",
+          "evidence_sha256": "b2c1eef282e0fad7969dea4eff66342d8aea46d3208c44b55903b2c1d31a6b12",
+          "excerpt": "December 9, 2026",
+          "published_at": "2026-12-09T21:05:09.000Z",
+          "checked_at": "2026-12-24T16:05:43+00:00",
+          "rationale": "公式イベント一覧に今後の予定なし。前回12/9から15日、60日以内。https://www.amtechsystems.com/investors/events",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-12-09"
+        },
+        "review_packet_sha256": "cad2fe27bb8b17ce175b10d9468391283b47059df061f742f59f8d553deca2ec",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-24T16:05:43+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-25T02:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 9.960000038146973,
+        "target_price": 18.25,
+        "price_date": "2026-12-23",
+        "previous_close": 13.5,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
     }
   ],
   "quotes": [
@@ -56826,6 +58006,125 @@
       "reference_age_seconds": 29.313835,
       "provider_verified": true,
       "corporate_evidence_uri": "input/market_evidence/663b2341227597cb8d4543f5bb4d4822f673f390e88bdb0011ca935737a9051f.json"
+    },
+    {
+      "symbol": "MP",
+      "kind": "trade",
+      "entry_policy": "nexus_asof_60s_v1",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "market_time": "2026-12-24T17:44:59.845025609Z",
+      "retrieved_at": "2026-12-25T03:01:05.467319+09:00",
+      "price": 40.99,
+      "source": "Alpaca historical SIP",
+      "evidence_uri": "input/market_evidence/91a73fdabc70f3939dbc1184ccbddfffdb0f74eaa323c3a676a1ba0ac46ef996.json",
+      "history_complete": true,
+      "sale_conditions_verified": true,
+      "latest_valid_trade_verified": true,
+      "provider_verified": true,
+      "trade_id": 71675241248825,
+      "exchange": "D",
+      "tape": "A",
+      "conditions": [
+        " "
+      ],
+      "update_state": null,
+      "reference_age_seconds": 0.154974391,
+      "warning": "Paper reference as observed at retrieval; later vendor revisions may differ.",
+      "provider_validation": "Alpaca historical SIP; complete pagination; sale/update conditions; XNYS regular session",
+      "corporate_evidence_uri": "input/market_evidence/55d034d7ae007e6148dd8fc260c54245232e939fdf958d8bf2da5e2b7e10e3cf.json"
+    },
+    {
+      "symbol": "CALX",
+      "kind": "trade",
+      "entry_policy": "nexus_asof_60s_v1",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "market_time": "2026-12-24T17:44:57.421425865Z",
+      "retrieved_at": "2026-12-25T03:01:06.002170+09:00",
+      "price": 38.14,
+      "source": "Alpaca historical SIP",
+      "evidence_uri": "input/market_evidence/239042143d3f664b0ea6254a57a8fae88c19ea6ec2b042c2644330c4f1d2bd26.json",
+      "history_complete": true,
+      "sale_conditions_verified": true,
+      "latest_valid_trade_verified": true,
+      "provider_verified": true,
+      "trade_id": 52983543772726,
+      "exchange": "N",
+      "tape": "A",
+      "conditions": [
+        " "
+      ],
+      "update_state": null,
+      "reference_age_seconds": 2.578574135,
+      "warning": "Paper reference as observed at retrieval; later vendor revisions may differ.",
+      "provider_validation": "Alpaca historical SIP; complete pagination; sale/update conditions; XNYS regular session",
+      "corporate_evidence_uri": "input/market_evidence/8b07e68dbe57a72310514daeef42e2c924ea4d9f94a2844dbd68ff3ea320fec3.json"
+    },
+    {
+      "symbol": "POWI",
+      "kind": "trade",
+      "entry_policy": "nexus_asof_60s_v1",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "market_time": "2026-12-24T17:44:57.387571011Z",
+      "retrieved_at": "2026-12-25T03:01:07.363476+09:00",
+      "price": 44.91,
+      "source": "Alpaca historical SIP",
+      "evidence_uri": "input/market_evidence/3c5cd209427c0c1476cf273895ec31f720b35d3ff4309c505bacd3f146dd1fc0.json",
+      "history_complete": true,
+      "sale_conditions_verified": true,
+      "latest_valid_trade_verified": true,
+      "provider_verified": true,
+      "trade_id": 22,
+      "exchange": "U",
+      "tape": "C",
+      "conditions": [
+        "@",
+        "F"
+      ],
+      "update_state": null,
+      "reference_age_seconds": 2.612428989,
+      "warning": "Paper reference as observed at retrieval; later vendor revisions may differ.",
+      "provider_validation": "Alpaca historical SIP; complete pagination; sale/update conditions; XNYS regular session",
+      "corporate_evidence_uri": "input/market_evidence/47c5dc77ca965a46d7576e9dc97bdf0aff7ae95402a6b37817bd17cb3a3996b7.json"
+    },
+    {
+      "symbol": "MPTI",
+      "kind": "regular_market_price",
+      "entry_policy": "public_regular_market_20m_v1",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "market_time": "2026-12-24T17:59:01+00:00",
+      "retrieved_at": "2026-12-25T03:01:08.165548+09:00",
+      "price": 67.19,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/MPTI",
+      "evidence_uri": "input/market_evidence/cc15e3febf7388c5cb64b283ac09334f79fef69acfe0aaad3a52cb4ee7e1edc4.json",
+      "reference_age_seconds": 127.165548,
+      "provider_verified": true,
+      "corporate_evidence_uri": "input/market_evidence/2009b60e78ded317bcb2c20f80eeae99ee4fdc7ca3aaf465a955b66eda32704a.json"
+    },
+    {
+      "symbol": "ASYS",
+      "kind": "trade",
+      "entry_policy": "nexus_asof_60s_v1",
+      "decision_time_jst": "2026-12-25T02:45:00+09:00",
+      "market_time": "2026-12-24T17:44:55.953705621Z",
+      "retrieved_at": "2026-12-25T03:01:08.838522+09:00",
+      "price": 13.76,
+      "source": "Alpaca historical SIP",
+      "evidence_uri": "input/market_evidence/0775d0fef57b0514cc0f097797824346cf8ddb73d67317885f3925f2010fc5c8.json",
+      "history_complete": true,
+      "sale_conditions_verified": true,
+      "latest_valid_trade_verified": true,
+      "provider_verified": true,
+      "trade_id": 1098,
+      "exchange": "D",
+      "tape": "C",
+      "conditions": [
+        "@"
+      ],
+      "update_state": null,
+      "reference_age_seconds": 4.046294379,
+      "warning": "Paper reference as observed at retrieval; later vendor revisions may differ.",
+      "provider_validation": "Alpaca historical SIP; complete pagination; sale/update conditions; XNYS regular session",
+      "corporate_evidence_uri": "input/market_evidence/ad690d239b25e6e7072960d94d88a77e13aa53ac0f01801fcb1d42ac1f3eef0b.json"
     }
   ],
   "streams": {},
@@ -100080,6 +101379,294 @@
         "selected_exit_trades": [],
         "min_price": 25.13,
         "max_price": 25.24
+      }
+    },
+    {
+      "trade_id": "LINC-2026-11-10T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/e1b3ab14edc5d6942db2c3c5962237727277560705deaf6ac252155d0743fd43.json,input/market_evidence/28c3718552374aad77ad1bc848be73c07fc79aad3eabb4f11ae11055bc4922ee.json,input/market_evidence/cb361f0bbbe62af1d5ca9431b88a1e7a9eb600fc56f1f7624386269c6d3637bd.json,input/market_evidence/a6eebf2d2dd15ac843c9a5cf1d61eee718a61140a35d1b4b1c788e8843316590.json,input/market_evidence/a26ecce9243af686d5d7872c910db79ac2d8012294b7b65ca2db727d06286af8.json,input/market_evidence/cc2abb57519e4449781304004214e147334c24b51639d94ef5edea2b168f60e3.json,input/market_evidence/8fd864a8f03b0bbd7f9300f106fcc7f803ec93a924d07bcdb0e3a4961d943efb.json,input/market_evidence/d616ad14b0fdf845f83c7b06de94353219145d057bddd9d0e4176f60ac86fda2.json,input/market_evidence/e7efc0648a08b9be94df4e7e795c814d766e131277761da3cb15891830f246d8.json,input/market_evidence/5881be8a2d9131259f6f1f2f0c1001dbfe0139ed543d786c9f3855954732853f.json,input/market_evidence/92397b06829982ee0d8ed2a698c976a6ec828191b036445046e681ec2448e740.json",
+        "trade_count": 62,
+        "trades_sha256": "7ab0de720f7c5a376c4a60cdb8553bea8a04a9a3feb60bfcc0f8d57bb47f0777",
+        "selected_exit_trades": [],
+        "min_price": 26.71,
+        "max_price": 27.105
+      }
+    },
+    {
+      "trade_id": "CW-2026-12-03T03:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/cf7d49f07479a4244c36db60f46bf9481a1e898a80df0993a16f357e7e4598da.json,input/market_evidence/ae43796b6e8f9ebc222375c1fc5d47b4ce71003487bffbb7f257c8b6e0300cb4.json,input/market_evidence/729d6be08841578c211dc4b359142e8f41929185eff6dd027a5bbb067ba6b0fc.json,input/market_evidence/75ca920df762164ffc187bc9882fb55dd603d7ad558709beaa0c40dde8683bed.json,input/market_evidence/decd15c9aedc3f9d4c00bafe7d6e140cbcc508a8bd838ce1bf72ac61350890f1.json,input/market_evidence/c3040239cde6fe57ce50b4c8ec36d78defcc8aed688e79bcc623c05a23911cd3.json,input/market_evidence/3a24e26651334db03ecceac036a3ef7674ee1b825103177f8314d8bbbe2ef3e5.json,input/market_evidence/4fbd045cbc4f0f7add4c8a2963196df93b7a9f411cc5802adfc2efca87756fb9.json,input/market_evidence/11fab70456839611bba10a324f90306e61438bc950b5bca4b00ca8574554a607.json,input/market_evidence/89f2399ba214148064625cd310e84385bbfda88e58dec3136a929e6601c3e826.json,input/market_evidence/e78aa086e18407759ddad6791530393bde97adbad7abcbe96e13c01513c5a3c8.json",
+        "trade_count": 227,
+        "trades_sha256": "626214f154a5af8cd77ac910d0521b11cace961ee619f6dd92f4177cc4352e11",
+        "selected_exit_trades": [],
+        "min_price": 510.31,
+        "max_price": 512.755
+      }
+    },
+    {
+      "trade_id": "IPGP-2026-12-08T00:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/92b4b049d28465a2bd29fc095c49176f7d9efdd2d7ee86d4097cced14082a6af.json,input/market_evidence/42510db30e9f84593217dd7e94f594b8432cccce7b36f5d90accf1bcff2418a8.json,input/market_evidence/648fefb6069bda85d0f478a7ef717bf306c425341420c7a4dff97191658f1c03.json,input/market_evidence/545c2a22ce866d69d8874b81f5299b17d8318a9bdf94c9b4b6f44133288a81d1.json,input/market_evidence/95043f63ef3df3e5e282428225adf4b0887e6ce212543564bbbf9b7e273d1f9f.json,input/market_evidence/541375ae635f3ffb8fb34ef0bcdbdbbbd8aa6145018f1da8b4a05f9e466b18eb.json,input/market_evidence/151656fd86f19ee9be8ef902ba831a56d463af85c054ddfa879d132d9e042530.json,input/market_evidence/f95d51f4b3042b91abffde6ca993ce8259374e95cb2ce3fc7191e24528a274f1.json,input/market_evidence/6bf18072f7242f5ba9fc594a8d1306964de2de19a3c6c2210312dad7980e512e.json,input/market_evidence/3c339c0690a737898779522d0e0d538ccce10f465c7ee48447e2de0104a1eacd.json,input/market_evidence/ce12ff6164f5db4572a82a4b7c2da4cd168305f72d147b21e92b8ecafd25c34b.json",
+        "trade_count": 66,
+        "trades_sha256": "b462a7be9abc7ac13e0de175f082898286234ab0fbfb148f3c37fa3e2df5eb0e",
+        "selected_exit_trades": [],
+        "min_price": 65.73,
+        "max_price": 66.52
+      }
+    },
+    {
+      "trade_id": "PRLB-2026-12-10T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/b49a29a2a6f249e1ee7ea7bebf548b93a07e5daaf60180cb19066c4e0e792fcd.json,input/market_evidence/b8d973b3362856c973a56c5f35a64958a2d8e40e1eb6e516d056d3bee6bc37dd.json,input/market_evidence/cd766f8b66a0f369b58f1cecfad8afbeefb1fbb833f9b9e82fc2706ae156f176.json,input/market_evidence/850286de1a859a06c7d5525a3be0b2d7b8a79426f1014ae89645166706ad0bc0.json,input/market_evidence/d609a39c6e1ffcfc5a5368cf46f333fdb8abb48c1f0d93b4a7157d93897da85e.json,input/market_evidence/01f3def07c003c9a2e419be4474ee9662f32f4d40952bb2b73f7744ad4143d1f.json,input/market_evidence/772218b34ea27dc0aad39dd01cd12010f1fdd7e052acf15b959811870423692c.json,input/market_evidence/0fbb59cefbf47f6f172a8611e2339395fe09a0dd4cb02e33d2dd09d6351a1b36.json,input/market_evidence/a30e98bf48fdac4b38a48f1312d381286f84a21caa61f3563f1b1517de7ae5ae.json,input/market_evidence/1aec29c6958913689058f909193d90c50aa6491ac8758c9c60f515b4f677ea51.json,input/market_evidence/1687dd91f1e542e28a6791c039e40ffb7966ed3e4fc56371917ee4a887406845.json",
+        "trade_count": 73,
+        "trades_sha256": "bd04a508c4ddde39999d8f8e52af1760384df1fc7352900b69253f090a09fb6e",
+        "selected_exit_trades": [],
+        "min_price": 77.65,
+        "max_price": 78.506
+      }
+    },
+    {
+      "trade_id": "GTES-2026-12-10T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/48533461424bc4f89bc91cb56ba60347aec3ecf3a7945f53afbf20c0b1d1dc09.json,input/market_evidence/bb1d34b278847043c3fa9771ac7f8aa55875375f5a36b934e463cdbe9f67f21f.json,input/market_evidence/260df8197a4bbf76b166879acf14c9be52ce9b6e37dec1a19dd28f3e822a7905.json,input/market_evidence/d72830d8fd92e5a3ee197203acb630b4a622a9af0d69a91099539c479590acee.json,input/market_evidence/edc75fd110afdace7cc722fe1445ebe5550689b502dd6008c7d56c31df5ebfc6.json,input/market_evidence/f1576387c17236be7d8bc04ef77b3bc266073c0cbde2a616e349552ee2caffdd.json,input/market_evidence/b5e120161c4277e15f190d580f339a97d9927c3e16cd72300894d81fd138758b.json,input/market_evidence/e356c80d8798cdc007de6b6c410610857ef85965f90af2bbc5d279b1fa306388.json,input/market_evidence/f81df90b86fcb96e26f1546884c0ee7631934787151c794a21f6b5e7428d67b1.json,input/market_evidence/42f65a0ea065768f0b8161d5ced693680317898d707f37f11a4f101be0e189e7.json,input/market_evidence/01ac04264c897b5314c997585d3b5aa6f125d6f8f68d33df946778e514a1cb5a.json",
+        "trade_count": 748,
+        "trades_sha256": "78af0d96ee211e4afbbd0c05c9703f12ba40cd3a879ba374a064cc84422cf02b",
+        "selected_exit_trades": [],
+        "min_price": 23.355,
+        "max_price": 23.535
+      }
+    },
+    {
+      "trade_id": "TKR-2026-12-11T03:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/9617daf8c61c031212b56eb8237ce2531867d8f6dfe03565f3905865b38b59a6.json,input/market_evidence/cd118c371d90883f2898adfcbd30cc9af489ab4873c12694b02690e9f0ec6ee1.json,input/market_evidence/293248b6a4e88b524ccac81386b1c0e7661c50c32fadb6a3cfe3d82d9c5f3838.json,input/market_evidence/3769127b879731215342214fcbac04bd3e3d2885262fd9d6f21f5e834a545250.json,input/market_evidence/4d47ce174cad5a0791744a9d8440b01b0bffc0202d72e8689582077b6438c992.json,input/market_evidence/c39095ab5efd586fe10f888ed8b435dcb28e8d5cb46bf14ae000d8fbf26f4cd5.json,input/market_evidence/c83d8982d9bf3ba1e62c92939ed02da1f9e4aee11aa863b0542b9eb63d687dab.json,input/market_evidence/418b87039f76c48d6705df04701b00054a20bdd18dfb50c770bb8b0f4dada62f.json,input/market_evidence/e5884e518524a34c7a13f23632d098002ff1b4ea0b021324c9f24699aef4fcde.json,input/market_evidence/ae4631426822ff59c8e2c8923f8c6d6174afabc7953d361ce7b9a8112b31fc02.json,input/market_evidence/11321c606934251a224cc875233e7167fb24df5351441a9cec7b55a78ebe1916.json",
+        "trade_count": 299,
+        "trades_sha256": "b92c519210f1c4683c9b725991edb11db54d41d7759c61dbb9e421c984c3bd85",
+        "selected_exit_trades": [],
+        "min_price": 110.14,
+        "max_price": 110.655
+      }
+    },
+    {
+      "trade_id": "KMT-2026-12-11T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/676d7d02cf63403a2a94ec75c4253b0f9b41fcce97f5d7bee157273866b9db60.json,input/market_evidence/320482f5913438571fbcd22daa4b9d54d3457243aea50078dd570fca61ef20e7.json,input/market_evidence/b5f9a43d1504f4e515bd5876f98854470d48f2c39e8f9e360ff338afb74802fb.json,input/market_evidence/4e41a5462d2ec8d7126c2e3d75b0a689b9876f8e00c668c56bf81c085816d800.json,input/market_evidence/9a6b825e671c67459e4342a584b7f92e3178029d8d67377791d17bb8396cfee8.json,input/market_evidence/141e546466f939e174cd7ddfacff69d73aad789f34249ef0096bd768e6b7c846.json,input/market_evidence/c97e5fa1dec6c33218750d3606afa93c9c6ba67295534bb35755b2dc1da8785a.json,input/market_evidence/55e1bb97236eb69f12ce729876a9c38af2c3d2633980a494c892c7bcc6b7336b.json,input/market_evidence/5c223d42d8be2d3889f941e434c90c1b7d41bdc6e4a7581a905820eefbf2291e.json,input/market_evidence/1025570bff8bbd9d0902a4c66da705aea19db71cdd274cdcd8eeb1c6b605dcfd.json,input/market_evidence/5f70750452845e3b84a37f26b3efabbd76d2c2b7ab18681a9df1e0b85aafb1dc.json",
+        "trade_count": 553,
+        "trades_sha256": "3f7433fbef0811cc85d0d1235228f8a3a67d50395c18969a12b088eadd9cd1f8",
+        "selected_exit_trades": [],
+        "min_price": 25.42,
+        "max_price": 25.525
+      }
+    },
+    {
+      "trade_id": "CAL-2026-12-14T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/51f8ac6bc26fbe9d2a61a37847e4911f6fba18df340a73a31ab76eb5d3bf668a.json,input/market_evidence/6a5d177e0f9e84980ea7e8e6a240b9d1053f586d2d921d1dd24c1945ea1b069a.json,input/market_evidence/eb9d96126b289c5d6e82a24f5894b7f5b43452bbd1287d4959dfa6a8658a53d3.json,input/market_evidence/8571a399b11ede8d5110a329f82c56aebdc65d28bedec1b84a59a2d0ec35bda1.json,input/market_evidence/6f875750ee2a1d7d765b6c3f62027d794ec0ee207dc99ce2dd470a65434a6265.json,input/market_evidence/749d67d2f0f826449683201ed64171e5e02afa896b7c27c847a1b62fbd0221ed.json,input/market_evidence/25bc49cb4cdd7a51db51f66d173803b4df913c76c9ebafcddb9140f077c1eb52.json,input/market_evidence/f39c2e852c32c603914081d7965ee1426f8e28c2b486b1e359d98a1583de722e.json,input/market_evidence/564e0ef324e2d2a3534b8b333210c7a4bbe1e144aa83cc93eac196951068efa3.json,input/market_evidence/6bb93b5c8761b6cbd04330e315df36fb74a409554c1a0845b58fe5839d216c30.json,input/market_evidence/da16d169cffd4c15b8785072d57379305e83ff0cfb7e7265dc50ec7c50ba7d13.json",
+        "trade_count": 386,
+        "trades_sha256": "efbc6f634f0e3d82648fd914f4a02cf6ca847e46a92c9d9287254a3359ae1f50",
+        "selected_exit_trades": [],
+        "min_price": 9.235,
+        "max_price": 9.325
+      }
+    },
+    {
+      "trade_id": "GDDY-2026-12-14T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/0e991bf7a3f6ad95f0b6bcbe485393afd6bf93555ed9a9db701efc1a2cb9bb03.json,input/market_evidence/bc22a1211da9745a10a15551cb382cb136d60a2b53ecc1d98b41f4fff0972b6d.json,input/market_evidence/4f5c25828ef39987a630e6df00cfe465adcb88351136ed723e2af6a640707dd2.json,input/market_evidence/e6bba5fee60c88ca5c82c9fb00e7d1b50283f2d8293e6e8f8019a49c4b88a8a7.json,input/market_evidence/9cab50d7f3f92f49f25681fb7fc835fd719441b07edcc11bcd99eb92e41ced5c.json,input/market_evidence/b00dd0e661909b8a06e483ac0b0d6ff33fd741d8c902cde76d1b87abbc4bdc95.json,input/market_evidence/f94f8b9a0c85d1b0e3f8a07139e830668005a74e1080df33bb3f2571bec09082.json,input/market_evidence/3f083eb3c895fa42168547631111815edcbb130772292685f7a2591266cc3336.json,input/market_evidence/1c3070c12e98286a09a0c529fb1244a24cdc80b6e9c4d9723ed0238df8eda601.json,input/market_evidence/a191c19896452a9bd442193c61e28582bf3557d78e98a5182f4f55c1c15e5344.json,input/market_evidence/f9e22ffa6431ca48a637e258227e74bd582c580432d34082a7f0fb3c6e8fa99f.json",
+        "trade_count": 208,
+        "trades_sha256": "73846ff4ddab804acc2d687437b3df179f6eaf60001bec909abef251f1c7b27b",
+        "selected_exit_trades": [],
+        "min_price": 105.25,
+        "max_price": 105.5433
+      }
+    },
+    {
+      "trade_id": "XPER-2026-12-15T01:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/9fa1b4b0a580da6c944bb28aa5d12034e48e3f7b9f1212079ba900a12471e970.json,input/market_evidence/5e5b91b0723834abbc2ea8931b09a1d537f1ce1ab9260b3b31d81659ce9ab38e.json,input/market_evidence/99cd2106023781b990c2b62d530e74309ee88df8cfd553717e453e211dad4835.json,input/market_evidence/31a8fe5ab7c445b4908cc426c0322c855ddeba3a0407220be46d3974acf2c625.json,input/market_evidence/6a614ab65baec8a359a0fdca872bffc75ebee5ca33a81d94b17b5911d3b26115.json,input/market_evidence/684c05e38c3626479e8a51ecfbadcd7f838ebe7418117c4bb070ce6686dad450.json,input/market_evidence/fab61ff38f1165419dc2d043916d0aa47aad84875ef18c1629fbd02ae65bc6ae.json,input/market_evidence/4ee85d375e7364cac47517f88d27aa9632b772f5ce093cfc1fa02be6992cc79b.json,input/market_evidence/f4d7eebc46e817751e5796ec4edca26e18e96051efb8e7464d78b3a5f51a7c36.json,input/market_evidence/2856ef32251c1f6b32469bce982010c48b1adbc3a656f2c0f0371d5a99488f03.json,input/market_evidence/4fc33067e13205e1bd76451458560668e21d595ae3e1801fbd7218b8adcd45cc.json",
+        "trade_count": 136,
+        "trades_sha256": "5feed1828078dadf83f491552d793625caf38161c8be4e487ac3d78b3cc1be23",
+        "selected_exit_trades": [],
+        "min_price": 6.01,
+        "max_price": 6.085
+      }
+    },
+    {
+      "trade_id": "ACAD-2026-12-15T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/909d3bc8b48488e80ee63888fe5290d8a9e3aa454655b8fc7eb0e55c87f0db8e.json,input/market_evidence/bf6e7b63d59059aa6d3a2db32a86fb4d507dd73278656a6de7704e373bf1a15a.json,input/market_evidence/1355b01534f0520206a5e2b9a98cbeb798cb5bb878142226ac3fefa16613ca5f.json,input/market_evidence/80b17dc026a36ab2db7d6276c2f72c838adf6a3dafe4e2153688196bc393569d.json,input/market_evidence/b09524aa15d742b49055bd859d9622c50e818a6267b39c9412d2a81995fe3912.json,input/market_evidence/14d448af14e855a8baf96cccb2b12762fbfda35c0565c8bd91c4782ca3a8a078.json,input/market_evidence/ca24d804a1d1d807f8ec58a321a1b102aae8d65d65b87567408ba8531c7e2339.json,input/market_evidence/905b02a442321c6ffab9979d345016333b10fb0e2d57597ca49d4cb74273a8a8.json,input/market_evidence/baa35d3bffccb91299d55d1d448254b9ba9a4eeca10386e36fd27390aa8f349e.json,input/market_evidence/4cceda8a7453244337251008d1c68dd8c32e43933d1dd7a03daaea03d48a7dd4.json,input/market_evidence/fe3df43948d9f932cd20ee2043caf0e008303887ec7e14591d34bc303705f690.json",
+        "trade_count": 624,
+        "trades_sha256": "9fc5290b9f14c3ef33e36ba6b47fb451e2b4365d5e9915724ed4522edf7163cc",
+        "selected_exit_trades": [],
+        "min_price": 18.67,
+        "max_price": 18.78
+      }
+    },
+    {
+      "trade_id": "HXL-2026-12-15T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/0e85e2c09735af42985742b2ff66a647fd71878479f3b28de29d031acfb1c6e1.json,input/market_evidence/ec0b51f8f5862d0151cebde31c24d9ca435c4b13199ab50be8e13c9d32260c07.json,input/market_evidence/adf72e9605ec64022a47dac1aa695ce9196a47b5c53568a174fd674316ba104e.json,input/market_evidence/04c29b6bfdafa93d9b36e94b509cf08a67b7aa41ca39ae4ffb08f3e69640664f.json,input/market_evidence/27fa8c042544e928df65d17fff48d90a39dccb15ef6b9533c589ac3ff2813c1a.json,input/market_evidence/ae7f5b5685900bddced81b7271a8607e483ad757a49c2e4649208080cb66d56c.json,input/market_evidence/e4bdeaca75350683f9f6b57479743be4966aa934729ac69a90756a78174cd61b.json,input/market_evidence/f2f55ba9b22874400f44d5f2bb04165ce68db5c103eeaba8a26b0290eda8b7e4.json,input/market_evidence/7a715b8825cca755980e351ff694ad9b52871436683faaca2dd4d107e3bdd98d.json,input/market_evidence/c6b09ac7866bcf3e7bfe5d392cd676dcfabc4537a5fcd0a58b70b35eb829d498.json,input/market_evidence/624e7ac0fad9c12071894d730637fd1488c2020b2cc475931658bfbfe1d0dcce.json",
+        "trade_count": 241,
+        "trades_sha256": "9656130ecde43431bb55b21dd3f0607954edc6cf91eae779967b3e7b71293219",
+        "selected_exit_trades": [],
+        "min_price": 81.72,
+        "max_price": 82.225
+      }
+    },
+    {
+      "trade_id": "ORCL-2026-12-16T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/04ef615738f0bee2647a9d88c054a38fb86a29f1e8a5c924de19566a5e20a55f.json,input/market_evidence/b1f0318ed19855dcd6a7ac3f0bed578e74a563fa528dfb6f3df9a23abb6f864b.json,input/market_evidence/26b4ebfe75669ccd32f6eb105c6748b6095668642b8cf1ee19382e7ba17630ff.json,input/market_evidence/878fa111030acc3700ae31eab8556aa153958f181bda537b444efa01112f5bd8.json,input/market_evidence/0ced1c1aa5494199efd2401b9f6007a2a6763bd5818c1654a4f99a0fb1041579.json,input/market_evidence/a912dfa20e76b1b55d556942a109ff4a50ee0b4b9e74285c71aed4419d30e9e4.json,input/market_evidence/64333ec0e2feebc269c96cf45af3475cc63d2a6720ac69ab19ae99ff6810edfb.json,input/market_evidence/a2876b4ed48b001adf0e94109501ee924647e3b06628508115691a902d5c9541.json,input/market_evidence/78e35d2aa5d59ddb44af5c18b43d4c1f452a0ab52f301bca1fa2bdcc52ebe212.json,input/market_evidence/15335da0e6102086673ffd1acf2f251fce18e940839323160d0b31967edcc442.json,input/market_evidence/e3fc700d56abcedb1a7b53995937b80b0ab436ae9cd239fa597cc78d6eca6e2b.json",
+        "trade_count": 5340,
+        "trades_sha256": "7ed268642742ee3c1f1b78e34eb0f594834c05ad1eb9dd8553bb99aa20f29bac",
+        "selected_exit_trades": [],
+        "min_price": 119.69,
+        "max_price": 120.26
+      }
+    },
+    {
+      "trade_id": "PHAT-2026-12-16T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/c2bb96e692d2d0d96fe8bcfd6185d5047569188656fc3db6f34f01d989f92cca.json,input/market_evidence/bd36089b105c9eb847d8ec72f945b99e2b219d92ef62f25f0e1ed8dd0fb3c00b.json,input/market_evidence/cbfd2d5729e55a10b5837cd0eb9960f2c4156e579e0e65dd27dfb97aea21519f.json,input/market_evidence/45db2dd6f2eb7ce4106d902e8e37ab32cf2499604f80a4c6d36f0abb8210e171.json,input/market_evidence/e1a21a038f4b245a16695313f6450bcf59264d96e5043811d2a708d8c14db159.json,input/market_evidence/4503ea03209abe91557da379b8e23be87f4ab73183d647681838604872751293.json,input/market_evidence/2c8d351209326596a9db45bfb4214944bb6139e461c52eb65072704b10ccefdb.json,input/market_evidence/cb331427b869966cd313ed769b8e9d93caa5f6cbd4a3e41b4e34dcdfbed7ad12.json,input/market_evidence/aa4da68830b29a1b6db72947ad8ce3c8673e3fc135b637f37123d1d1443b16f2.json,input/market_evidence/fb3c4d8bd581e9a648db7f87260d31a6c5058947a5a429c3f89b6cc2c5d5c91e.json,input/market_evidence/f5de44b47939ebb96b8dbebb7061fc9913a86841a782c7a22614842205718d0d.json",
+        "trade_count": 640,
+        "trades_sha256": "77cae523a83f41db9a8a2be193df10c3a502eeee672b6049d033da48686302d0",
+        "selected_exit_trades": [],
+        "min_price": 5.71,
+        "max_price": 5.83
+      }
+    },
+    {
+      "trade_id": "FLEX-2026-12-16T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/3c93b6064a459276dfe32975dcdb2db01b20055d5b431cb36b45c670be9dc9f4.json,input/market_evidence/9ea36758d513acf76eadc9a015af6002e54ad6e140be7ddd95ac589dca012960.json,input/market_evidence/e37018fd606ce61f00bac26e524484f7ff61f459371cee04511a1d61f65afe81.json,input/market_evidence/6bb7765b67c3566d2fbfd49170a198d88b26aea9d5eab083c995fc4901828286.json,input/market_evidence/65b7e9c6f12a085215d7ccd18f486eaeae278bd92844910ebcb8f814f384e816.json,input/market_evidence/daef52f89638de2590fca5c65cc58b8942cc0bf25e346317111eeb1ea4bd11c3.json,input/market_evidence/d97849c1229ccd7face6031264fe62ec16e69d81d4e9b0e029d21735813e6664.json,input/market_evidence/da7e87bb536f98eb9e5a4fac9e1570865bf9369ec669abf1f250e526eb52a346.json,input/market_evidence/3c237e9fa8917e9bbbba7f7ac3f83d75f602e1a4655ad68ae7e4814b22de0270.json,input/market_evidence/0a7ab731776997ff1e893fe762566bb3bed651c8795afc979d9e5cc1af3401fb.json,input/market_evidence/8353f60bf605ff48722c6a32d24bf1d159b7665c54771102e89752ae5a3aa75f.json",
+        "trade_count": 2731,
+        "trades_sha256": "eac74e90734e786c7c2a7244e37f9fbd369c107ba4b1f71f9334a5c1b632deb8",
+        "selected_exit_trades": [],
+        "min_price": 84.9119,
+        "max_price": 85.94
+      }
+    },
+    {
+      "trade_id": "CIEN-2026-12-18T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/751606751b502c51319043c0a8cec69e89993c2f20b72c39951152212b5f8302.json,input/market_evidence/b0833b09993922e473bdc0db894b5eae1d4a2a837d23bafb36ae279c352527a5.json,input/market_evidence/ece9dcd48fe748a5ec416377741444b1df2b7951b9692e65d6bc7cc1db2e9f2d.json,input/market_evidence/a439bc16848937ac49c1fc2c84f013b3711eee458d0ce559accd9ba0f7f7c554.json,input/market_evidence/a64f0200f51868039436a8d985294ff07c6de8021a6d6fd919570dbccf2850f3.json,input/market_evidence/5df2bfae49198898c5ae9eacdca9fce76f21f95f000973eb7414ca89d0e1affd.json,input/market_evidence/18eda27d1c9928eb888c7ac585ba42da8b850d8a81a11cc463e17fcd51ac13ba.json,input/market_evidence/70b6182ca93e30148b0261559ebe499f26be5c4ec24e552209acd269cd4e13ee.json,input/market_evidence/d4eec695eaa6c802d320e09f1ed61fb9d68be3cbaebb34845ceacc919919880d.json,input/market_evidence/9ba75ce2790aeb9237d4091995eedfb45c9cf3b5caa1f6500cfe0a46c15e803f.json,input/market_evidence/0346ceef3f357c06deeda486f8340317b54c8c28b0df3c896d8506008c79a7ac.json",
+        "trade_count": 2120,
+        "trades_sha256": "824cb99018da9639915c4a491a42f085412a6a05c0222081c742234a2865d2a5",
+        "selected_exit_trades": [],
+        "min_price": 268.295,
+        "max_price": 271.8799
+      }
+    },
+    {
+      "trade_id": "HSTM-2026-12-18T23:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T01:52:07.583889+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/2cbb8441ba5cac079ad60dc46488e8150988f555a11e13205f439432fa06ad8b.json,input/market_evidence/c747a69102e051262324899dcae114ae6f8790561becdf3e7b9aaa661b554b9e.json,input/market_evidence/003a80ed2ba37992f0df72eec6734e1c8d2afb42d9a3eeb106facb3d1980287d.json,input/market_evidence/d8bca30757c07bc2ac7d4ffa236d470674a23247263b7f1b5cd31d11a5571af0.json,input/market_evidence/4083221554b2b7f3948121c34542b179bea1668253389aae501c5cd69937c960.json,input/market_evidence/e0842f08177a7d53403e54251cb80d73312184c32e0e9b50d4c50c21a21889e5.json,input/market_evidence/11f32d0c22eb75e7c9548d4fb3e5cc46981abfa8dcfce041d93b690458a9c737.json,input/market_evidence/5f66dd29ec86ee663fcfc9d1bf0d89a46eb861def89eb7bc49be3ad607626807.json,input/market_evidence/fb2bfeab9bc181242861ccb17b921cbad2dba12dc817468ebf4b44f4c6fb45a3.json,input/market_evidence/9f7c1e4c101fedacbf06ad561d2d403da201fee93c0d66733cb03ef357547753.json,input/market_evidence/f105f4a959ea66691f4a9697e474f71056fc74fad13483fd6477a1e06201aef5.json",
+        "trade_count": 21,
+        "trades_sha256": "98b21e828d6f082fe02e48f3199d287b42dc33eed4f593556ae7a25f6dde6556",
+        "selected_exit_trades": [],
+        "min_price": 25.29,
+        "max_price": 25.3886
+      }
+    },
+    {
+      "trade_id": "AVO-2026-12-25T01:45:00+09:00",
+      "stream": {
+        "coverage_start": "2026-12-25T02:06:20.683252+09:00",
+        "coverage_end": "2026-12-25T02:46:52.322445+09:00",
+        "complete": true,
+        "corporate_actions_clear": true,
+        "source": "Alpaca historical SIP",
+        "evidence_uri": "input/market_evidence/3bc52c9576d8e3a8bf6f28d60aa6c423eb47a004ac7aa1c4dc557ead855afb23.json,input/market_evidence/ab5147c226eaaed1351fe83300ad73dbd45c2c3595bb9c24240e05c1a7a766af.json,input/market_evidence/f393d74961964ca3ee21cba380ccab4160f8edab33590a7b9dbbec89a902358a.json,input/market_evidence/7b89315226e89190028a6771079c9007129467f14c96748df14cdfaaa95bf218.json,input/market_evidence/6f7389462888eae94c719da66412d27332ad2da34a930bee7400f6bf6e06dddf.json,input/market_evidence/765e8866b45caa598ee64fae01133b275fcb612ddb1c2223552a9ff68252a33d.json,input/market_evidence/e5fae98221f87f6c79386e4fecdbb5ed0a4f44f124925b05dc6c4acbb4e15475.json,input/market_evidence/1e4b9775cae7d633f3634a81d2945bf96d1d2780eb905b20f7dbab2219c41ce7.json,input/market_evidence/fd6e28a62bf14e98173e0e892e2e5471efde5780f0438cefdb395a53bf4f1cff.json",
+        "trade_count": 109,
+        "trades_sha256": "0cae4d95af8f122b1d9c389d82ad55b5a7f7668ab75e87d4e89fcfa394de0b56",
+        "selected_exit_trades": [],
+        "min_price": 11.57,
+        "max_price": 11.635
       }
     }
   ]
