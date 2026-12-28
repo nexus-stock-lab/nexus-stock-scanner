@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "0515b0f18454872bd4f349cfc8d05216f4f8794d4a0a55a92b2ec3364932e4b5",
   "decision_time_jst": "2026-12-28T23:45:00+09:00",
-  "observed_at": "2026-12-29T05:04:04.106399+09:00",
+  "observed_at": "2026-12-29T06:03:59.659999+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1858,6 +1858,8 @@
   "local_readback_count": 0,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
+  "session_status": "CLOSED",
+  "may_register": false,
   "counts": {
     "PASS": 0,
     "FAIL": 0,
@@ -1889,32 +1891,9 @@
     "PRLB",
     "AVO"
   ],
-  "direct_review_focus": [
-    "MP",
-    "ALKT"
-  ],
-  "pending_review_queue": [
-    "XPER",
-    "MP",
-    "ALKT",
-    "CW",
-    "HXL",
-    "GTES",
-    "KMT",
-    "TKR",
-    "ORCL",
-    "ACAD",
-    "CAL",
-    "CIEN",
-    "FLEX",
-    "GDDY",
-    "HSTM",
-    "IPGP",
-    "LINC",
-    "PHAT",
-    "PRLB",
-    "AVO"
-  ],
+  "direct_review_focus": [],
+  "pending_review_queue": [],
+  "historical_pass_count": 0,
   "active_pass_count": 0,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
@@ -2077,7 +2056,5 @@
       "LINC": "SOURCE_CHANGE"
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
-  },
-  "codex_pending_count": 2,
-  "codex_queue_path": "input/review_reports/2026-12-28/codex_queue.json"
+  }
 }
