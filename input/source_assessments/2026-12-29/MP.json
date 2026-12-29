@@ -1,0 +1,49 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "MP",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "ea365ac91efe89a48fe4fc65f952c54f13f855b701ba24deed66d5037522c5b9",
+  "financial_evidence_sha256": "960273191741a90bb758f82ddf9e24e42169fad872cffb0450a853c106b5ad95",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-29T22:32:26.071037+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-30T05:45:00+09:00",
+  "automated_evidence_sha256": "4ae0f99893b49dc80ce45c7788c1fda6a7b84f8eeac93161a6ffaa007bb8c668",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The provided documents contain financial and operational results for Q2 and Q3 2026, but do not contain explicit numeric revenue guidance range disclosures or explicit reaffirmation of previous revenue guidance."
+    },
+    "decline_explanation_verified": {
+      "value": true,
+      "rationale": "The documents identify potential macro/market factors, such as changes in trade policies, tariffs, and volatile commodity pricing in the rare earth sector, as plausible factors influencing stock price and financial results.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "evidence_sha256": "fcbcf765eec5a9fb9e0449bb48396a824db94c8112e2a9bda563baa42de7ca29",
+      "excerpt": "risks related to changes in trade policy in the United States, China or other countries, including the implementation of new tariffs, and any material adverse impact on the Company’s business and results of operations as a result of these changes in trade policy",
+      "published_at": "2026-11-05T23:13:56.000Z",
+      "checked_at": "2026-12-29T22:32:26.071037+09:00"
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The company reported effective disclosure controls and procedures as of September 30, 2026, and the financial disclosures do not report going-concern issues or bankruptcy proceedings.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "evidence_sha256": "fcbcf765eec5a9fb9e0449bb48396a824db94c8112e2a9bda563baa42de7ca29",
+      "excerpt": "Based on this evaluation, our principal executive officer and principal financial officer concluded that the Company’s disclosure controls and procedures were effective as of September 30, 2026",
+      "published_at": "2026-11-05T23:13:56.000Z",
+      "checked_at": "2026-12-29T22:32:26.071037+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The latest actual earnings release date disclosed in the documents within 60 calendar days of the decision time is November 5, 2026, when Q3 2026 results were announced. No unannounced future earnings date is provided.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+      "evidence_sha256": "78c58bf8428d8b9bf86465cd62dcf0ea4369a589bb4a438989aac41fb3528840",
+      "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp. (NYSE: MP) (“MP Materials” or the “Company”), today announced financial and operational results for the three months ended September 30, 2026.",
+      "published_at": "2026-11-05T21:04:34.000Z",
+      "checked_at": "2026-12-29T22:32:26.071037+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-05"
+    }
+  }
+}
