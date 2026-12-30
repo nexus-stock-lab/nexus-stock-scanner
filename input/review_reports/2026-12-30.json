@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edfbf99bf5ccf40ff277e7810d77316d030a99dccf4ec3d996903958dd84eb59",
   "decision_time_jst": "2026-12-30T23:45:00+09:00",
-  "observed_at": "2026-12-30T18:04:43.257079+09:00",
+  "observed_at": "2026-12-30T18:09:29.494369+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -280,30 +280,39 @@
     },
     {
       "symbol": "BUR",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "d622052db2172251648a2e50a575d5383e2a395f33aefac032c4a8e3869d3476",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "no_material_business_impairment: 9か月のYPF判決逆転関連の24億ドル評価損、資産価値の重大減額。Q3黒字回復・現金回収・減債は認めるが既存重大事業毀損なし条件は満たさない。",
+        "guidance_not_lowered: 11/4のQ3経営報告は改善と現金回収を示すが、比較可能な会社通期ガイダンスとその維持を確認できない。",
+        "next_earnings: 11/4最新決算は確認。公式IRの翌日12/31掲載イベントの内容と次回決算告知を確定できず、未確定日を承認理由にしない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/4のQ3経営報告は改善と現金回収を示すが、比較可能な会社通期ガイダンスとその維持を確認できない。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000112/bur-20260930.htm",
+          "evidence_sha256": "eb3b6ee0be8899d82e64efc07706b8fb600a19df834e2550e6c894d5739d5cae",
+          "excerpt": "the balance sheet fair value of the YPF-related assets has been significantly reduced",
+          "published_at": "2026-11-04T13:00:54.000Z",
+          "checked_at": "2026-12-30T09:05:16+00:00",
+          "rationale": "3/27米控訴裁判所でYPF事件の判決が覆され、当日株価が約47%下落（https://www.wsj.com/world/americas/court-hands-argentinas-milei-a-victory-rejecting-16-billion-verdict-be67e43d）。公式3/27発表 https://investors.burfordcapital.com/news/news-details/2026/Burford-Capital-Statement-Re-YPF-Appeal-Decision/default.aspx と最新10-QでFV減額を照合。会社固有の重大損失と判定。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000112/bur-20260930.htm",
+          "evidence_sha256": "eb3b6ee0be8899d82e64efc07706b8fb600a19df834e2550e6c894d5739d5cae",
+          "excerpt": "Includes a capital provision loss of $ 2.4 billion",
+          "published_at": "2026-11-04T13:00:54.000Z",
+          "checked_at": "2026-12-30T09:05:16+00:00",
+          "rationale": "9か月のYPF判決逆転関連の24億ドル評価損、資産価値の重大減額。Q3黒字回復・現金回収・減債は認めるが既存重大事業毀損なし条件は満たさない。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "11/4最新決算は確認。公式IRの翌日12/31掲載イベントの内容と次回決算告知を確定できず、未確定日を承認理由にしない。"
         }
       },
       "official_documents": [
@@ -369,7 +378,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "a5e9d8679ab2fe7da4f35733565fe3e582e7d8c3c931ae46aa6eb8af2116107f"
+      "assessment_sha256": "63209ae4295402a50e2e9cef8be1acbf7e51a702766ede7204bf0688bd248405"
     },
     {
       "symbol": "BXC",
@@ -835,27 +844,31 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "86c12c809511141b92912bf75968a8d9aa05aa4fe888b431d766620a5b338271",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "guidance_not_lowered: Q2にはLakelandとBroward/Davieの実質完成をQ3予定としたがQ3はQ4後ろ倒し。明確な通期数値見通しの維持を立証できず、遅延の収益影響を確認保留。",
+        "no_material_business_impairment: Q3純損失16.5万ドル、持分NOI前年比5%減、集合住宅NOI12%減・産業商業NOI28%減。Q2から賃貸苦戦継続、開発竣工後の収益化未確認。一方鉱業ロイヤルティ+10%、賃貸契約増など改善材料あり。重大毀損なしを現時点で判断保留。",
+        "next_earnings: 公式IRイベントのQ3は11/5、8-K受理は11/4夜。前回結果の実発表日時と引用日が異なるため、次回日程と60日例外の根拠を照合するまで明示保留。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q2にはLakelandとBroward/Davieの実質完成をQ3予定としたがQ3はQ4後ろ倒し。明確な通期数値見通しの維持を立証できず、遅延の収益影響を確認保留。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000090/frph-20261104xexx99.htm",
+          "evidence_sha256": "a8a96a7e9a42bafeb883bb7ea7a421ed83629f5d00c5ec87300799ceff9e5a66",
+          "excerpt": "continued leasing challenges in our Washington, DC multifamily assets and Maryland industrial portfolio",
+          "published_at": "2026-11-04T22:03:39.000Z",
+          "checked_at": "2026-12-30T09:05:16+00:00",
+          "rationale": "Q2とQ3公式決算の集合住宅・産業不動産の低稼働率、NOI減少、増加費用、金利収益減が株価下落の合理的な要因と推定。鉱業ロイヤルティ成長およびQ3リース進展は確認。株価の個別日の因果を断定しない。"
         },
         "no_material_business_impairment": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "Q3純損失16.5万ドル、持分NOI前年比5%減、集合住宅NOI12%減・産業商業NOI28%減。Q2から賃貸苦戦継続、開発竣工後の収益化未確認。一方鉱業ロイヤルティ+10%、賃貸契約増など改善材料あり。重大毀損なしを現時点で判断保留。"
         },
         "next_earnings": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "公式IRイベントのQ3は11/5、8-K受理は11/4夜。前回結果の実発表日時と引用日が異なるため、次回日程と60日例外の根拠を照合するまで明示保留。"
         }
       },
       "official_documents": [
@@ -918,7 +931,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "f4c1f1f0f2e2303de8ae53729bf9fedab7a005797b9cbd7708f32329d25ff4e9"
+      "assessment_sha256": "3377892bad56b4372184902655e0a3c8845d2004a21af74d67850c50e081c911"
     },
     {
       "symbol": "GDDY",
@@ -1690,27 +1703,47 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "599c8450cfde236dd8e31c2404e967db987a044a6bd67e5ff2fb932d5db129f7",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "ValueError: last results date is later than its evidence publication"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/60519/000006051926000040/q32026ex991pressrelease.htm",
+          "evidence_sha256": "a38abbb506394c99140200ac4f931bb36193c0ecf162b0e93cc0163f07cdf901",
+          "excerpt": "$270-280 million",
+          "published_at": "2026-11-03T00:22:23.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "8/5発表の通期連結調整EBITDA255–270百万ドル→11/3発表で270–280百万ドル、Siding売上1.65–1.67→1.66–1.67十億ドル、Siding EBITDA410–425→415–425百万ドル、OSB損失120→95百万ドル。Q4利益率は低下見通しだが通期見通しは改善。12/1開示は予定されていたCCO交代。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/60519/000006051926000033/q22026ex991pressrelease.htm",
+          "evidence_sha256": "041e0a6daa730b81d0e437f1731bfbd612b4b0af123a6f1dae94b301cf20eef5",
+          "excerpt": "margin pressure from raw material inflation",
+          "published_at": "2026-08-05T01:36:29.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "Q2売上/利益減速、OSB売上前年比68百万ドル減、資材インフレを開示。Q3は住宅建設需要弱さとOSB価格・生産調整によりQ4利益率低下見通し。11/3決算後株価反応は弱いOSB/Q4見通しへの警戒という市場報道 https://ca.investing.com/news/stock-market-news/earnings-call-transcript-louisianapacific-tops-q3-2026-estimates-as-siding-shines-93CH-4926504 。52週高値からの下落全体の単一原因は断定不可。住宅/商品市況・利益率見通しの調整が主因と推定。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/60519/000006051926000040/q32026ex991pressrelease.htm",
+          "evidence_sha256": "a38abbb506394c99140200ac4f931bb36193c0ecf162b0e93cc0163f07cdf901",
+          "excerpt": "Maintained total liquidity of approximately $1 billion",
+          "published_at": "2026-11-03T00:22:23.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "Q3 Siding売上+7%で過去最高、連結営業利益29百万ドル（前年18）、営業CF112百万ドル、現金等総流動性約10億ドル。OSB赤字・住宅需要減速は実在するが短期循環要因と評価し、通期連結EBITDA見通し改善、12/1予定されたCCO交代で引継ぎ継続。新規重大な事業毀損の公式開示なし。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/60519/000006051926000040/q32026ex991pressrelease.htm",
+          "evidence_sha256": "a38abbb506394c99140200ac4f931bb36193c0ecf162b0e93cc0163f07cdf901",
+          "excerpt": "November 3, 2026",
+          "published_at": "2026-11-03T00:22:23.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "公式イベント一覧 https://investor.lpcorp.com/news-events/events とIRニュース https://investor.lpcorp.com/news-events/news-releases を照合。次の決算日告知未確認。直近11/3結果から57暦日、現行の60日条件内。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-03"
         }
       },
       "official_documents": [
@@ -1776,14 +1809,14 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "1d17bcd09a6ce4a474ca1b0ec56109a5676b44cd0c533c2537586e566cf4ee5b"
+      "assessment_sha256": "c76ff613b02707d713efef4b82507427b3ae0dfbbab01d7d0fc38f59379c204a"
     },
     {
       "symbol": "MP",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "2477e48aa58717b2d4012544190a37148649a014fc2789bf9309b6ceafa48eef",
       "reasons": [
-        "ValueError: no future checkpoint in explicitly approved session"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -1889,34 +1922,56 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "3e324d1fdcb9408211ed3a58227880721cefc256aa7cc439b88470e78a57c65a"
+      "assessment_sha256": "a8790a2eeb6b3f105fa7e71970eb1dfc855970f36a9c4da001e9d2a82f0ab958",
+      "packet_sha256": "6d15af99fe010605dbe7989f698d6b5e2eba596abeee5c200bd988a9c9aafac7",
+      "saved_path": "input/review_inbox/2026-12-30/MP.json"
     },
     {
       "symbol": "MPTI",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "9d1254ea59df31ee9b01078ebc32e6f04e7c6f80c325a013be7834a59a909671",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "continued strength of demand across our defense and aerospace markets",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "8/12 Q2開示ではバックログ84.0百万ドルで需要が堅調、11/12 Q3開示では84.9百万ドルに増加、売上前年比+11.1%、粗利率44.5%へ回復。公式開示の定性的成長方針に下方修正なし。12/3公式IRは投資家会議参加と主要市場の継続的な勢いを記載。https://ir.mtron.com/news/news-details/2026/M-tron-Industries-Inc--to-Present-at-the-Sidoti-Year-End-Virtual-Investor-Conference-on-December-9-2026/default.aspx"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+          "evidence_sha256": "ced9ad4423455349cbe4f99762be6e44cae5bc2c732d528f0e07cfea136101cd",
+          "excerpt": "The decrease in diluted earnings per share is due to the increase in weighted shares outstanding related to the rights offering",
+          "published_at": "2026-08-12T21:03:48.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "会社が説明したのは株価ではなくEPSの低下。ここからの推定として、4月の権利募集による1株利益の希薄化、Q2粗利率41.2%（前年比-2.4ポイント）、利益成長期待の調整が8月以降の株価下落の有力要因。11/6市場分析ではQ2決算後株価約32%下落、粗利率と希薄化への警戒を指摘 https://www.earningswhispers.com/article/MPTI/22998 。Q3 EPS+16.7%、粗利率44.5%、受注残増加、営業利益は前年比4.3%減ながら黒字。会社固有の破綻等と断定できず、株価原因の直接立証ではない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "Backlog was $84.9 million as of September 30, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "Q3売上+11.1%、粗利率44.5%、営業利益244.1万ドル（前年255.0万ドル）、調整EBITDA+12.9%、受注残84.9百万ドル（前年同期比+44.3%）を確認。費用増・希薄化・金利収益依存はリスクだが、公式10-Qでは関税による需要への影響は現時点でないと記載。確認できる最新開示に重大事業毀損は認められない。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "November 12, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "公式IRの最新ニュース12/3とイベント一覧 https://ir.mtron.com/events-and-presentations/default.aspx を照合。2027年2/10の掲載2イベントはいずれも投資家会議で決算ではない。次回決算日未発表、前回11/12から48暦日で既存60日条件内。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-12"
         }
       },
       "official_documents": [
@@ -1982,7 +2037,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "a3bc839149bb5c81b3164af67910850abe450c5be4eda1e9a2261d28f42ca3be"
+      "assessment_sha256": "aa78e3ad6fc811703d39145a5c9ac77a141677d1245c48134738432fdc13d68e",
+      "packet_sha256": "aa1b2d432da0f25ddff2f630d61a368cc5c263f20d95418205c100385e05d203",
+      "saved_path": "input/review_inbox/2026-12-30/MPTI.json"
     },
     {
       "symbol": "ORCL",
@@ -2439,30 +2496,49 @@
     },
     {
       "symbol": "TPR",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "d6b179c5f27800dcade89ea5e11f16247d7f30ba84b34cc097dfcf5bb67b4348",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "Tapestry is raising its Fiscal 2027 outlook",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "11/5公式Q1決算は8/13通期見通しに対し売上84–85億ドル→85–86億ドル、営業利益率拡大50bp→100bp、調整EPS7.80–7.90→8.25–8.35ドルに上方修正。FCF17億ドルは維持。IR最新ニュース確認、後続業績下方修正なし。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_ex99-1.htm",
+          "evidence_sha256": "5c48fcac6abb8dfb03cb778826c7a237d10c83a495299674d33dee0d6190c8b4",
+          "excerpt": "Mid-Single Digit Revenue Growth",
+          "published_at": "2026-08-13T10:46:05.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "8/10高値後8/13通期見通しを受け調整後終値-16.49%。Reuters https://www.reuters.com/business/retail-consumer/tapestry-forecasts-strong-annual-profit-coach-draws-young-shoppers-2026-08-13/ はKate Spade低迷と消費減速を要因として報道。12/10はTPR-5.06%、S&P500-2.91%、アパレル同業も下落（https://www.trefis.com/stock/tpr/articles/634279/why-did-coach-owner-tapestry-s-stock-move/2026-12-11）。業績想定・市場需給の影響が有力と推定。11/5に通期上方修正済みで、会社が株価要因を直接断定したものではない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "Exceeded First Quarter Revenue, Gross Margin, Operating Margin, and EPS Guidance",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "公式11/5 Q1売上+11%、GAAP営業利益+29%、EPS+38%、Coach+16%、FCF見通し維持。Kate Spade弱さと流通最適化費用は認識するが、全社事業を毀損する規模の新事象は公式ニュース・決算から確認されず、全社見通しは上方修正。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "February 4, 2027",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "11/5公式決算リリースのUpcoming Eventsで2027年2/4次回決算予定を確認。12/30正式枠から3営業日除外期間外。",
+          "date": "2027-02-04",
+          "next_date_unannounced": false
         }
       },
       "official_documents": [
@@ -2528,7 +2604,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "8ab85de5c54f9fbc1590938665350e8a30be9bd9d22983b39789fb0446583930"
+      "assessment_sha256": "16623373309be21a834ebf3a273ec677cb4f7f58c5a1f578479ec074a26cd25b",
+      "packet_sha256": "e0d9ad6ecd6049ca538be3ccfca36c764d75b00aaf13664de83544dbb80bf6d6",
+      "saved_path": "input/review_inbox/2026-12-30/TPR.json"
     },
     {
       "symbol": "UUUU",
@@ -2711,22 +2789,17 @@
       "assessment_sha256": "d8bbd64d77c4488f443a3fe0bf853dbec689f412aeca4dc4fbc2fcf6a05b3618"
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 3,
+  "local_readback_count": 3,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 29
+    "PASS": 3,
+    "FAIL": 1,
+    "INSUFFICIENT_EVIDENCE": 25
   },
   "financial_pass_count": 29,
   "unreviewed_unheld": [
-    "MP",
-    "FRPH",
-    "BUR",
-    "TPR",
-    "MPTI",
     "UUUU",
     "LPX",
     "BXC",
@@ -2734,6 +2807,7 @@
     "RDDT"
   ],
   "reviewed_unheld_holds": [
+    "FRPH",
     "HLIT"
   ],
   "held_pending": [
@@ -2757,17 +2831,13 @@
     "XPER"
   ],
   "direct_review_focus": [
-    "MP",
-    "FRPH",
-    "BUR"
+    "UUUU",
+    "LPX",
+    "BXC"
   ],
   "pending_review_queue": [
-    "MP",
     "FRPH",
-    "BUR",
-    "TPR",
     "HXL",
-    "MPTI",
     "HLIT",
     "UUUU",
     "LPX",
@@ -2792,7 +2862,7 @@
     "TKR",
     "XPER"
   ],
-  "active_pass_count": 0,
+  "active_pass_count": 3,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-30T11:35:39.701381+09:00",
@@ -2997,6 +3067,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 10,
+  "codex_pending_count": 5,
   "codex_queue_path": "input/review_reports/2026-12-30/codex_queue.json"
 }
