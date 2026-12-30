@@ -1,0 +1,348 @@
+{
+  "decision_time_jst": "2026-12-30T23:45:00+09:00",
+  "plan_sha256": "aabcb9da7dcffa2f117a555168db048181f99a772e33108208df12358e0c88da",
+  "observed_at": "2026-12-31T00:01:00.769810+09:00",
+  "report": {
+    "decision_time_jst": "2026-12-30T23:45:00+09:00",
+    "paper_only": true,
+    "pending_evidence": [
+      "Official guidance/decline-cause review where evidence is missing"
+    ],
+    "prices": [
+      {
+        "symbol": "MP",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/db95169d69f96a42ef0605250086f4e6ad72eb462496a10ceef81031d9d8df78.json",
+        "price": 42.05,
+        "market_time": "2026-12-30T14:44:54.611180371Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-31T00:01:03.336426+09:00",
+        "reference_age_seconds": 5.388819629,
+        "provider_verified": true,
+        "previous_close": 42.77000045776367,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "MPTI",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/10f10e421a4a03d2bb1a8f1f6e89e12a7f0e4a3bc42893ec83b68044a0f40569.json",
+        "price": 71.65,
+        "market_time": "2026-12-30T14:44:50.149648744Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-31T00:01:03.904674+09:00",
+        "reference_age_seconds": 9.850351256,
+        "provider_verified": true,
+        "previous_close": 70.37000274658203,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "TPR",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/5df4af94816b76cd9287c47d354a0f23112e9446518283e7723efc99b5be4f42.json",
+        "price": 133.49,
+        "market_time": "2026-12-30T15:00:51+00:00",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/TPR",
+        "retrieved_at": "2026-12-31T00:01:04.860466+09:00",
+        "reference_age_seconds": 13.860466,
+        "provider_verified": true,
+        "previous_close": 133.8300018310547,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "LPX",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/919a323284332f5a52bc60bca259016b2983bb6f9162a9b60cb82b7d2bd9e42e.json",
+        "price": 68.58,
+        "market_time": "2026-12-30T14:44:50.04350787Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-31T00:01:05.478482+09:00",
+        "reference_age_seconds": 9.95649213,
+        "provider_verified": true,
+        "previous_close": 68.61000061035156,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "BXC",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/8001f988b6d31bcfde9e3ece52c38cd98151ac7776816d30eb0cc96c93d92ea5.json",
+        "price": 50.53,
+        "market_time": "2026-12-30T15:00:02+00:00",
+        "source": "https://query1.finance.yahoo.com/v8/finance/chart/BXC",
+        "retrieved_at": "2026-12-31T00:01:06.362017+09:00",
+        "reference_age_seconds": 64.362017,
+        "provider_verified": true,
+        "previous_close": 51.040000915527344,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      },
+      {
+        "symbol": "AMSC",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/6a6c8b33f0410254fa720939310ba06ad50e5ad30b6d34882848af3013758a59.json",
+        "price": 25.18,
+        "market_time": "2026-12-30T14:44:24.315563053Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2026-12-31T00:01:06.953866+09:00",
+        "reference_age_seconds": 35.684436947,
+        "provider_verified": true,
+        "previous_close": 25.489999771118164,
+        "previous_close_date": "2026-12-29",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      }
+    ],
+    "registered": 3,
+    "session": {
+      "open": true,
+      "session": "2026-12-30",
+      "market_open": "2026-12-30T14:30:00+00:00",
+      "market_close": "2026-12-30T21:00:00+00:00",
+      "source": "exchange_calendars XNYS",
+      "version": "4.13.4"
+    },
+    "research_candidates": 29,
+    "plan_audit": [
+      {
+        "symbol": "NB",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "VELO",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "FRPH",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "NTR",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "HLIT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "UUUU",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "MDXG",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "UA",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "CLB",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "OTF",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ZUMZ",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "BUR",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "BGSI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "WGO",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "TBN",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PUK",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "MITT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "HXL",
+        "status": "ALREADY_OPEN",
+        "reason": "Open paper position; no new entry plan"
+      },
+      {
+        "symbol": "ARTV",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "LTBR",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "PCT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "RDDT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ONDS",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      }
+    ],
+    "disclosure_checks": [
+      {
+        "symbol": "MP",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001801368.json",
+        "evidence_sha256": "b242556ac8310977d361cd10a1a1080d42127d48fb5a95d54922f9e8528c26cf",
+        "retrieved_at": "2026-12-31T00:01:01.289204+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "MPTI",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001902314.json",
+        "evidence_sha256": "8146ee72f670a3d4d266ce1baf0721a32a01cb03962cc90a2a60a49d1e3aa8ba",
+        "retrieved_at": "2026-12-31T00:01:01.698467+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "TPR",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001116132.json",
+        "evidence_sha256": "00a89a494a05b5ae7f49bfcdcdf18877a8f8a8ad7cd6f4b279cd94c85ccd392a",
+        "retrieved_at": "2026-12-31T00:01:02.013990+09:00",
+        "registered": false,
+        "may_register": false
+      },
+      {
+        "symbol": "LPX",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0000060519.json",
+        "evidence_sha256": "e024830dfdc94cd6bb08e691bb8160844c6364a5e97bfe2171d792bb962fee82",
+        "retrieved_at": "2026-12-31T00:01:02.324626+09:00",
+        "registered": true,
+        "may_register": true
+      },
+      {
+        "symbol": "BXC",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001301787.json",
+        "evidence_sha256": "adfda75b073093d1fe972fce464b866687788bf31301035a65800b20aedec135",
+        "retrieved_at": "2026-12-31T00:01:02.657488+09:00",
+        "registered": true,
+        "may_register": true
+      },
+      {
+        "symbol": "AMSC",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0000880807.json",
+        "evidence_sha256": "c6f8443d0f78bbe583915c2962c391141110b9d2f199c67c02342cb7ab6d373e",
+        "retrieved_at": "2026-12-31T00:01:03.011172+09:00",
+        "registered": true,
+        "may_register": true
+      }
+    ],
+    "price_diagnostics_deferred": 23,
+    "verified_quote_count": 6,
+    "status": "VERIFIED_INPUT_READY",
+    "entry_audit": [
+      {
+        "symbol": "MP",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 0.6333974082831719
+      },
+      {
+        "symbol": "MPTI",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 0.6318595040381718
+      },
+      {
+        "symbol": "TPR",
+        "status": "BLOCKED",
+        "reason": "R:R below 1.5",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 0.5586172094988822
+      },
+      {
+        "symbol": "LPX",
+        "status": "REGISTERED",
+        "trade_id": "LPX-2026-12-30T23:45:00+09:00",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 7.1888821486530645
+      },
+      {
+        "symbol": "BXC",
+        "status": "REGISTERED",
+        "trade_id": "BXC-2026-12-30T23:45:00+09:00",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 14.236284586827743
+      },
+      {
+        "symbol": "AMSC",
+        "status": "REGISTERED",
+        "trade_id": "AMSC-2026-12-30T23:45:00+09:00",
+        "decision_time_jst": "2026-12-30T23:45:00+09:00",
+        "rr": 3.0484572726711145
+      }
+    ],
+    "may_register": true
+  },
+  "sha256": "0fffbfc701fcf917ca2353b3aa12e386cee93706062c521a1bf2747a2e56ee03"
+}
