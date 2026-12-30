@@ -1,0 +1,730 @@
+{
+  "decision_time_jst": "2026-12-31T04:45:00+09:00",
+  "rules_version": "nexus_rules_20261105_v3",
+  "plans": [
+    {
+      "symbol": "MP",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-31T04:45:00+09:00",
+      "prepared_at": "2026-12-31T04:01:04.988308+09:00",
+      "stop_price": 31.6299991607666,
+      "target_price": 48.650001525878906,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 175.7175134913077, 'operating_income': -22058000.0, 'prior_operating_income': -67023000.0}; 8/6 Q2公式発表では顧客向け磁石認定・追加納入試験と10X建設が進展。11/5 Q3ではGM認定完了、Q4有償納入開始予定。数値通期予想は示されておらず、確認できる定性的事業計画は進展。12/17公式8-Kは取締役選任で、この後のIRニュース一覧にも下方修正発表なし。Q2根拠 https://investors.mpmaterials.com/investor-news/news-details/2026/MP-Materials-Reports-Second-Quarter-2026-Results/default.aspx",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "rationale": "公式IRニュース2026年18件一覧（最新12/17 https://investors.mpmaterials.com/investor-news/default.aspx）と公式イベント一覧 https://investors.mpmaterials.com/events-and-presentations/default.aspx を確認。次回正式日程発表は確認されず、直近11/5決算から本日55暦日、既存60日例外の範囲内。",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-05",
+          "elapsed_calendar_days": 55,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "rationale": "公式10-Qは貿易政策・レアアース価格と需要変動をリスクと記載。原因の会社断定ではなく当日調査からの推定：12/23輸出制限観測でMP・USAR・CRMLが同時上昇（Reuters https://www.reuters.com/world/china/us-rare-earth-miners-rally-after-reuters-report-china-export-curbs-2026-12-23/）、12/24米中休戦延長で同セクターが反落（https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html）、12/28再び政策材料に伴う同時上昇。5月高値からの下落全体を単一原因とすることはできないが、直近の下落は供給制約プレミアムの変動・セクター需給が有力と推定。現在確認できる企業開示は重大悪化を立証しない。当日価格・R:R・-3%ゲートは別途判定する。",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "evidence_sha256": "1e1cba2a6002bea5647cbcf53e58efe9a2802ec161cb0a915fb327bf756652be"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MP",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MP",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MP",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MP",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MP",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 147655000,
+        "prior_revenue": 53553000,
+        "operating_income": -22058000,
+        "prior_operating_income": -67023000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 175.7175134913077,
+          "operating_income": -22058000.0,
+          "prior_operating_income": -67023000.0
+        },
+        "checked_at": "2026-12-30T09:27:31.964324+09:00",
+        "published_at": "2026-11-05T23:13:56.000Z",
+        "evidence_sha256": "2477e48aa58717b2d4012544190a37148649a014fc2789bf9309b6ceafa48eef",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001801368-26-000057"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "c0447bb7a383e6dcd4d49f41ce2a0764cdc7c71c70296dc141f40ea6113039a5",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001801368.json",
+        "cik": "0001801368",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mp-20261105.htm",
+            "evidence_sha256": "59a64f6fa36c6ec75a08105aafe45971c782df7ddea73625a45f0349603c63f2",
+            "published_at": "2026-11-05T21:04:34.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+            "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c",
+            "published_at": "2026-11-05T21:04:34.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mp-20260806.htm",
+            "evidence_sha256": "2db2001cc599518252a93ffbbe2a6595dcf064ebd477507a3f149132d0531c14",
+            "published_at": "2026-08-06T20:04:33.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm",
+            "evidence_sha256": "04c983771b800c58d611f274cb552f11f09081e4ce47f9f80cf4810f77b291c8",
+            "published_at": "2026-08-06T20:04:33.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+            "evidence_sha256": "1e1cba2a6002bea5647cbcf53e58efe9a2802ec161cb0a915fb327bf756652be",
+            "published_at": "2026-11-05T23:13:56.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000048/mp-20260630.htm",
+            "evidence_sha256": "bbd28055d54d047a740f6cf98fb7fd8ac75f06f29c9e18708cb469a8c9ad667b",
+            "published_at": "2026-08-06T22:15:49.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000059/mp-20261217.htm",
+            "evidence_sha256": "c035a6d53f31abfa773b8b05b4642144dc7f50d8880798d0a418008b7079010e",
+            "published_at": "2026-12-17T21:19:54.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000059/mpmcexhibit991121726.htm",
+            "evidence_sha256": "6cfb3dd2070fad1e6d77ca0a1b6d1ec41a91047d932b0d5b4c4a7d8a67f696fa",
+            "published_at": "2026-12-17T21:19:54.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MP",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "2477e48aa58717b2d4012544190a37148649a014fc2789bf9309b6ceafa48eef",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c",
+          "excerpt": "saleable magnet deliveries and revenue beginning in the fourth quarter.",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "rationale": "8/6 Q2公式発表では顧客向け磁石認定・追加納入試験と10X建設が進展。11/5 Q3ではGM認定完了、Q4有償納入開始予定。数値通期予想は示されておらず、確認できる定性的事業計画は進展。12/17公式8-Kは取締役選任で、この後のIRニュース一覧にも下方修正発表なし。Q2根拠 https://investors.mpmaterials.com/investor-news/news-details/2026/MP-Materials-Reports-Second-Quarter-2026-Results/default.aspx"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+          "evidence_sha256": "1e1cba2a6002bea5647cbcf53e58efe9a2802ec161cb0a915fb327bf756652be",
+          "excerpt": "risks related to changes in trade policy in the United States, China or other countries",
+          "published_at": "2026-11-05T23:13:56.000Z",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "rationale": "公式10-Qは貿易政策・レアアース価格と需要変動をリスクと記載。原因の会社断定ではなく当日調査からの推定：12/23輸出制限観測でMP・USAR・CRMLが同時上昇（Reuters https://www.reuters.com/world/china/us-rare-earth-miners-rally-after-reuters-report-china-export-curbs-2026-12-23/）、12/24米中休戦延長で同セクターが反落（https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html）、12/28再び政策材料に伴う同時上昇。5月高値からの下落全体を単一原因とすることはできないが、直近の下落は供給制約プレミアムの変動・セクター需給が有力と推定。現在確認できる企業開示は重大悪化を立証しない。当日価格・R:R・-3%ゲートは別途判定する。"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c",
+          "excerpt": "Consolidated revenue increased 176% year over year to $147.7 million",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "rationale": "Q3決算の売上+176%、営業損失22.06百万ドルへ改善（前年67.02百万ドルの損失）、調整EBITDA 41.1百万ドル、NdPr増産、GM認定完了を確認。GAAP赤字、在庫引当、設備投資と政策依存は残るが、新たな重大事業毀損と判断できる公式開示なし。12/17の最新公式発表は取締役選任。https://www.sec.gov/Archives/edgar/data/1801368/000180136826000059/mpmcexhibit991121726.htm"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm",
+          "evidence_sha256": "006678ee9352c6c69321f97b8640c96f0d1065db06dce483fe419ba8bbdd724c",
+          "excerpt": "LAS VEGAS, November 5, 2026 – MP Materials Corp.",
+          "published_at": "2026-11-05T21:04:34.000Z",
+          "checked_at": "2026-12-30T09:01:33+00:00",
+          "rationale": "公式IRニュース2026年18件一覧（最新12/17 https://investors.mpmaterials.com/investor-news/default.aspx）と公式イベント一覧 https://investors.mpmaterials.com/events-and-presentations/default.aspx を確認。次回正式日程発表は確認されず、直近11/5決算から本日55暦日、既存60日例外の範囲内。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
+        },
+        "review_packet_sha256": "6d15af99fe010605dbe7989f698d6b5e2eba596abeee5c200bd988a9c9aafac7",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-30T09:01:33+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-31T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 31.6299991607666,
+        "target_price": 48.650001525878906,
+        "price_date": "2026-12-29",
+        "previous_close": 42.77000045776367,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "MPTI",
+      "signal": "反発確認",
+      "decision_time_jst": "2026-12-31T04:45:00+09:00",
+      "prepared_at": "2026-12-31T04:01:04.988308+09:00",
+      "stop_price": 62.26499938964844,
+      "target_price": 77.58000183105469,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 11.086803105151732, 'operating_income': 2441000.0, 'prior_operating_income': 2550000.0}; 8/12 Q2開示ではバックログ84.0百万ドルで需要が堅調、11/12 Q3開示では84.9百万ドルに増加、売上前年比+11.1%、粗利率44.5%へ回復。公式開示の定性的成長方針に下方修正なし。12/3公式IRは投資家会議参加と主要市場の継続的な勢いを記載。https://ir.mtron.com/news/news-details/2026/M-tron-Industries-Inc--to-Present-at-the-Sidoti-Year-End-Virtual-Investor-Conference-on-December-9-2026/default.aspx",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "rationale": "公式IRの最新ニュース12/3とイベント一覧 https://ir.mtron.com/events-and-presentations/default.aspx を照合。2027年2/10の掲載2イベントはいずれも投資家会議で決算ではない。次回決算日未発表、前回11/12から48暦日で既存60日条件内。",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "policy": "UNANNOUNCED_NEXT_DATE_LAST_RESULTS_60D",
+          "last_earnings_date": "2026-11-12",
+          "elapsed_calendar_days": 48,
+          "next_earnings_date": null
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+          "rationale": "会社が説明したのは株価ではなくEPSの低下。ここからの推定として、4月の権利募集による1株利益の希薄化、Q2粗利率41.2%（前年比-2.4ポイント）、利益成長期待の調整が8月以降の株価下落の有力要因。11/6市場分析ではQ2決算後株価約32%下落、粗利率と希薄化への警戒を指摘 https://www.earningswhispers.com/article/MPTI/22998 。Q3 EPS+16.7%、粗利率44.5%、受注残増加、営業利益は前年比4.3%減ながら黒字。会社固有の破綻等と断定できず、株価原因の直接立証ではない。",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "evidence_sha256": "ced9ad4423455349cbe4f99762be6e44cae5bc2c732d528f0e07cfea136101cd"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MPTI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MPTI",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MPTI",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:MPTI",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "MPTI",
+        "period_end": "2026-09-30",
+        "prior_period_end": "2025-09-30",
+        "revenue": 15741000,
+        "prior_revenue": 14170000,
+        "operating_income": 2441000,
+        "prior_operating_income": 2550000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 11.086803105151732,
+          "operating_income": 2441000.0,
+          "prior_operating_income": 2550000.0
+        },
+        "checked_at": "2026-12-30T09:27:49.478548+09:00",
+        "published_at": "2026-11-12T13:56:51.000Z",
+        "evidence_sha256": "9d1254ea59df31ee9b01078ebc32e6f04e7c6f80c325a013be7834a59a909671",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001437749-26-036399"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "85d19dd2ecac758661cf27416c9c8cc01255767b357b930d9fea96e8e7d2a2a9",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001902314.json",
+        "cik": "0001902314",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/mpti20260814_8k.htm",
+            "evidence_sha256": "f66b8d2c27bed13e8d4440163c63d54b70d4f7665bf66368c5a6e6cf9e98c22d",
+            "published_at": "2026-11-12T13:55:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+            "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+            "published_at": "2026-11-12T13:55:36.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/mpti20260706_8k.htm",
+            "evidence_sha256": "ebcc2f217abe5561aab34354bce4c0910388d185a1672d405d79f97bcd268784",
+            "published_at": "2026-08-12T21:03:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+            "evidence_sha256": "ced9ad4423455349cbe4f99762be6e44cae5bc2c732d528f0e07cfea136101cd",
+            "published_at": "2026-08-12T21:03:48.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036399/mpti20260930_10q.htm",
+            "evidence_sha256": "f7ed54adafa4b327ea322839d20a2be52e9bd5b3b3cfcd11294c684fef106361",
+            "published_at": "2026-11-12T13:56:51.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027371/mpti20260630_10q.htm",
+            "evidence_sha256": "204be307b71cfd88d317f36c604bae85e29a87b18131383a4034d7900fb6e941",
+            "published_at": "2026-08-12T21:04:47.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926029252/mpti20260814c_8k.htm",
+            "evidence_sha256": "ce43bbc9055e30b266b7584ee0fcaaecb0cb4192bcdf0e0db3e3bdf8fef681c8",
+            "published_at": "2026-08-31T13:05:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926029252/ex_1005216.htm",
+            "evidence_sha256": "5eb434d40c5c2f471ea3cdae29cc802b86a74c1417552d5507fa447376bf8288",
+            "published_at": "2026-08-31T13:05:59.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "MPTI",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "9d1254ea59df31ee9b01078ebc32e6f04e7c6f80c325a013be7834a59a909671",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "continued strength of demand across our defense and aerospace markets",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "8/12 Q2開示ではバックログ84.0百万ドルで需要が堅調、11/12 Q3開示では84.9百万ドルに増加、売上前年比+11.1%、粗利率44.5%へ回復。公式開示の定性的成長方針に下方修正なし。12/3公式IRは投資家会議参加と主要市場の継続的な勢いを記載。https://ir.mtron.com/news/news-details/2026/M-tron-Industries-Inc--to-Present-at-the-Sidoti-Year-End-Virtual-Investor-Conference-on-December-9-2026/default.aspx"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926027369/ex_984906.htm",
+          "evidence_sha256": "ced9ad4423455349cbe4f99762be6e44cae5bc2c732d528f0e07cfea136101cd",
+          "excerpt": "The decrease in diluted earnings per share is due to the increase in weighted shares outstanding related to the rights offering",
+          "published_at": "2026-08-12T21:03:48.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "会社が説明したのは株価ではなくEPSの低下。ここからの推定として、4月の権利募集による1株利益の希薄化、Q2粗利率41.2%（前年比-2.4ポイント）、利益成長期待の調整が8月以降の株価下落の有力要因。11/6市場分析ではQ2決算後株価約32%下落、粗利率と希薄化への警戒を指摘 https://www.earningswhispers.com/article/MPTI/22998 。Q3 EPS+16.7%、粗利率44.5%、受注残増加、営業利益は前年比4.3%減ながら黒字。会社固有の破綻等と断定できず、株価原因の直接立証ではない。"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "Backlog was $84.9 million as of September 30, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "Q3売上+11.1%、粗利率44.5%、営業利益244.1万ドル（前年255.0万ドル）、調整EBITDA+12.9%、受注残84.9百万ドル（前年同期比+44.3%）を確認。費用増・希薄化・金利収益依存はリスクだが、公式10-Qでは関税による需要への影響は現時点でないと記載。確認できる最新開示に重大事業毀損は認められない。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1902314/000143774926036398/ex_1005210.htm",
+          "evidence_sha256": "9edc1c4a91caf0fb0cc4e25792ce411ce78d6325fa0af67bd8df4b16c07b62fe",
+          "excerpt": "November 12, 2026",
+          "published_at": "2026-11-12T13:55:36.000Z",
+          "checked_at": "2026-12-30T09:02:55+00:00",
+          "rationale": "公式IRの最新ニュース12/3とイベント一覧 https://ir.mtron.com/events-and-presentations/default.aspx を照合。2027年2/10の掲載2イベントはいずれも投資家会議で決算ではない。次回決算日未発表、前回11/12から48暦日で既存60日条件内。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-12"
+        },
+        "review_packet_sha256": "aa1b2d432da0f25ddff2f630d61a368cc5c263f20d95418205c100385e05d203",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-30T09:02:55+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-31T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 62.26499938964844,
+        "target_price": 77.58000183105469,
+        "price_date": "2026-12-29",
+        "previous_close": 70.37000274658203,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    },
+    {
+      "symbol": "TPR",
+      "signal": "反発初動",
+      "decision_time_jst": "2026-12-31T04:45:00+09:00",
+      "prepared_at": "2026-12-31T04:01:04.988308+09:00",
+      "stop_price": 115.16999816894531,
+      "target_price": 143.7238683008782,
+      "checks": {
+        "fundamentals": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "rationale": "{'pass': True, 'revenue_growth_pct': 11.085043988269794, 'operating_income': 424000000.0, 'prior_operating_income': 328000000.0}; 11/5公式Q1決算は8/13通期見通しに対し売上84–85億ドル→85–86億ドル、営業利益率拡大50bp→100bp、調整EPS7.80–7.90→8.25–8.35ドルに上方修正。FCF17億ドルは維持。IR最新ニュース確認、後続業績下方修正なし。",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d"
+        },
+        "earnings": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "rationale": "11/5公式決算リリースのUpcoming Eventsで2027年2/4次回決算予定を確認。12/30正式枠から3営業日除外期間外。",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "policy": "ANNOUNCED_DATE_3_SESSION_EXCLUSION"
+        },
+        "decline_cause": {
+          "status": "PASS",
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_ex99-1.htm",
+          "rationale": "8/10高値後8/13通期見通しを受け調整後終値-16.49%。Reuters https://www.reuters.com/business/retail-consumer/tapestry-forecasts-strong-annual-profit-coach-draws-young-shoppers-2026-08-13/ はKate Spade低迷と消費減速を要因として報道。12/10はTPR-5.06%、S&P500-2.91%、アパレル同業も下落（https://www.trefis.com/stock/tpr/articles/634279/why-did-coach-owner-tapestry-s-stock-move/2026-12-11）。業績想定・市場需給の影響が有力と推定。11/5に通期上方修正済みで、会社が株価要因を直接断定したものではない。",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "evidence_sha256": "5c48fcac6abb8dfb03cb778826c7a237d10c83a495299674d33dee0d6190c8b4"
+        },
+        "liquidity": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:TPR",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "signal": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:TPR",
+          "rationale": "Frozen prior-session scan; original signal and liquidity thresholds",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "stop": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:TPR",
+          "rationale": "Minimum low of prior 20 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        },
+        "target": {
+          "status": "PASS",
+          "source": "input/research/2026-12-30.json#daily-bars:TPR",
+          "rationale": "Maximum high of prior 60 completed US sessions",
+          "checked_at": "2026-12-31T04:01:04.988308+09:00"
+        }
+      },
+      "rules_version": "nexus_rules_20261105_v3",
+      "financials": {
+        "symbol": "TPR",
+        "period_end": "2026-09-26",
+        "prior_period_end": "2025-09-27",
+        "revenue": 1894000000,
+        "prior_revenue": 1705000000,
+        "operating_income": 424000000,
+        "prior_operating_income": 328000000,
+        "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "quality": {
+          "pass": true,
+          "revenue_growth_pct": 11.085043988269794,
+          "operating_income": 424000000.0,
+          "prior_operating_income": 328000000.0
+        },
+        "checked_at": "2026-12-30T09:28:19.563430+09:00",
+        "published_at": "2026-11-05T11:47:28.000Z",
+        "evidence_sha256": "d6b179c5f27800dcade89ea5e11f16247d7f30ba84b34cc097dfcf5bb67b4348",
+        "comparison_basis": "SAME_LATEST_FILING",
+        "comparison_accessions": [
+          "0001116132-26-000031"
+        ],
+        "rules_version": "nexus_rules_20261105_v3",
+        "submissions_sha256": "cf2ac7b1c45d3208cc273e7eac3cab8ed71e83ff9ba3f2eaa97cc25b276a9b2d",
+        "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001116132.json",
+        "cik": "0001116132",
+        "official_documents": [
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_8k.htm",
+            "evidence_sha256": "08c0abc9e1767490a2fc5f2aa845170c50168aa7ded4873791112f08263660e2",
+            "published_at": "2026-11-05T11:45:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+            "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+            "published_at": "2026-11-05T11:45:31.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_8k.htm",
+            "evidence_sha256": "357e4552d46182920ce20fc93e2aa70c80003b7d347babb12a73172c31a3fe74",
+            "published_at": "2026-08-13T10:46:05.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_ex99-1.htm",
+            "evidence_sha256": "5c48fcac6abb8dfb03cb778826c7a237d10c83a495299674d33dee0d6190c8b4",
+            "published_at": "2026-08-13T10:46:05.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000111613226000031/tpr-20260926.htm",
+            "evidence_sha256": "81a6e887ff10b6dde3cbad65217858fd3931d32b6e21cb4264ee73cdf344f074",
+            "published_at": "2026-11-05T11:47:28.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000111613226000018/tpr-20260627.htm",
+            "evidence_sha256": "ec615b8ff729b61b7e0a3e7cce17a81aab8516d507337b4b33d1f15fe10d72e5",
+            "published_at": "2026-08-13T10:48:43.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126013349/ef20069891_8k.htm",
+            "evidence_sha256": "b12ff1002d6c4439b752fd0f0500b0042870104a2777a9a608a1d7c9c14ed8a7",
+            "published_at": "2026-04-06T20:15:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126013349/ef20069891_ex99-1.htm",
+            "evidence_sha256": "f45d5d3d7e579cdb51e197c6e8f05d6112ed933b899b15e2898e936b6cd88066",
+            "published_at": "2026-04-06T20:15:27.000Z",
+            "status": "ARCHIVED_NOT_REVIEWED"
+          },
+          {
+            "status": "DEFERRED_SOURCE_BUDGET"
+          }
+        ]
+      },
+      "official_review": {
+        "symbol": "TPR",
+        "rules_version": "nexus_rules_20261105_v3",
+        "financial_evidence_sha256": "d6b179c5f27800dcade89ea5e11f16247d7f30ba84b34cc097dfcf5bb67b4348",
+        "guidance_not_lowered": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "Tapestry is raising its Fiscal 2027 outlook",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "11/5公式Q1決算は8/13通期見通しに対し売上84–85億ドル→85–86億ドル、営業利益率拡大50bp→100bp、調整EPS7.80–7.90→8.25–8.35ドルに上方修正。FCF17億ドルは維持。IR最新ニュース確認、後続業績下方修正なし。"
+        },
+        "decline_explanation_verified": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_ex99-1.htm",
+          "evidence_sha256": "5c48fcac6abb8dfb03cb778826c7a237d10c83a495299674d33dee0d6190c8b4",
+          "excerpt": "Mid-Single Digit Revenue Growth",
+          "published_at": "2026-08-13T10:46:05.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "8/10高値後8/13通期見通しを受け調整後終値-16.49%。Reuters https://www.reuters.com/business/retail-consumer/tapestry-forecasts-strong-annual-profit-coach-draws-young-shoppers-2026-08-13/ はKate Spade低迷と消費減速を要因として報道。12/10はTPR-5.06%、S&P500-2.91%、アパレル同業も下落（https://www.trefis.com/stock/tpr/articles/634279/why-did-coach-owner-tapestry-s-stock-move/2026-12-11）。業績想定・市場需給の影響が有力と推定。11/5に通期上方修正済みで、会社が株価要因を直接断定したものではない。"
+        },
+        "no_material_business_impairment": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "Exceeded First Quarter Revenue, Gross Margin, Operating Margin, and EPS Guidance",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "公式11/5 Q1売上+11%、GAAP営業利益+29%、EPS+38%、Coach+16%、FCF見通し維持。Kate Spade弱さと流通最適化費用は認識するが、全社事業を毀損する規模の新事象は公式ニュース・決算から確認されず、全社見通しは上方修正。"
+        },
+        "next_earnings": {
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+          "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+          "excerpt": "February 4, 2027",
+          "published_at": "2026-11-05T11:45:31.000Z",
+          "checked_at": "2026-12-30T09:04:10+00:00",
+          "rationale": "11/5公式決算リリースのUpcoming Eventsで2027年2/4次回決算予定を確認。12/30正式枠から3営業日除外期間外。",
+          "date": "2027-02-04",
+          "next_date_unannounced": false
+        },
+        "review_packet_sha256": "e0d9ad6ecd6049ca538be3ccfca36c764d75b00aaf13664de83544dbb80bf6d6",
+        "reviewer_id": "codex-delegated",
+        "reviewed_at": "2026-12-30T09:04:10+00:00",
+        "approval_scope": "US_REGULAR_SESSION",
+        "approval_expires_at": "2026-12-31T05:45:00+09:00",
+        "review_kind": "DELEGATED_SOURCE_REVIEW",
+        "delegation_id": "owner_20261107_paper_only"
+      },
+      "technical_levels": {
+        "stop_price": 115.16999816894531,
+        "target_price": 143.7238683008782,
+        "price_date": "2026-12-29",
+        "previous_close": 133.8300018310547,
+        "rules_version": "nexus_rules_20261105_v3"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "symbol": "NB",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "VELO",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "FRPH",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "NTR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "HLIT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "UUUU",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MDXG",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "UA",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "CLB",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "OTF",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ZUMZ",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BUR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "BGSI",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "WGO",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "TBN",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PUK",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "MITT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "LPX",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "BXC",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "HXL",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "ARTV",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "AMSC",
+      "status": "ALREADY_OPEN",
+      "reason": "Open paper position; no new entry plan"
+    },
+    {
+      "symbol": "LTBR",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "PCT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "RDDT",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    },
+    {
+      "symbol": "ONDS",
+      "status": "BLOCKED",
+      "reason": "official guidance, decline and earnings evidence missing"
+    }
+  ],
+  "prepared_at": "2026-12-31T04:01:06.194644+09:00",
+  "sha256": "b19cf75e9be15c7c8529d7938fad9b8dc7671afc170b06d09a37b15d30939d72"
+}
