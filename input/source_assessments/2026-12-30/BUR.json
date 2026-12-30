@@ -4,25 +4,38 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edfbf99bf5ccf40ff277e7810d77316d030a99dccf4ec3d996903958dd84eb59",
   "financial_evidence_sha256": "d622052db2172251648a2e50a575d5383e2a395f33aefac032c4a8e3869d3476",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-30T09:05:16+00:00",
   "generated_at": "2026-12-30T09:30:29.425110+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/4のQ3経営報告は改善と現金回収を示すが、比較可能な会社通期ガイダンスとその維持を確認できない。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000112/bur-20260930.htm",
+      "evidence_sha256": "eb3b6ee0be8899d82e64efc07706b8fb600a19df834e2550e6c894d5739d5cae",
+      "excerpt": "the balance sheet fair value of the YPF-related assets has been significantly reduced",
+      "published_at": "2026-11-04T13:00:54.000Z",
+      "checked_at": "2026-12-30T09:05:16+00:00",
+      "rationale": "3/27米控訴裁判所でYPF事件の判決が覆され、当日株価が約47%下落（https://www.wsj.com/world/americas/court-hands-argentinas-milei-a-victory-rejecting-16-billion-verdict-be67e43d）。公式3/27発表 https://investors.burfordcapital.com/news/news-details/2026/Burford-Capital-Statement-Re-YPF-Appeal-Decision/default.aspx と最新10-QでFV減額を照合。会社固有の重大損失と判定。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/1714174/000171417426000112/bur-20260930.htm",
+      "evidence_sha256": "eb3b6ee0be8899d82e64efc07706b8fb600a19df834e2550e6c894d5739d5cae",
+      "excerpt": "Includes a capital provision loss of $ 2.4 billion",
+      "published_at": "2026-11-04T13:00:54.000Z",
+      "checked_at": "2026-12-30T09:05:16+00:00",
+      "rationale": "9か月のYPF判決逆転関連の24億ドル評価損、資産価値の重大減額。Q3黒字回復・現金回収・減債は認めるが既存重大事業毀損なし条件は満たさない。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "11/4最新決算は確認。公式IRの翌日12/31掲載イベントの内容と次回決算告知を確定できず、未確定日を承認理由にしない。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-31T05:45:00+09:00"
 }

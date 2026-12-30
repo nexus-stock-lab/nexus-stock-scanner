@@ -4,25 +4,50 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edfbf99bf5ccf40ff277e7810d77316d030a99dccf4ec3d996903958dd84eb59",
   "financial_evidence_sha256": "d6b179c5f27800dcade89ea5e11f16247d7f30ba84b34cc097dfcf5bb67b4348",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-30T09:04:10+00:00",
   "generated_at": "2026-12-30T09:32:07.952099+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+      "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+      "excerpt": "Tapestry is raising its Fiscal 2027 outlook",
+      "published_at": "2026-11-05T11:45:31.000Z",
+      "checked_at": "2026-12-30T09:04:10+00:00",
+      "rationale": "11/5公式Q1決算は8/13通期見通しに対し売上84–85億ドル→85–86億ドル、営業利益率拡大50bp→100bp、調整EPS7.80–7.90→8.25–8.35ドルに上方修正。FCF17億ドルは維持。IR最新ニュース確認、後続業績下方修正なし。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126032624/ef20079840_ex99-1.htm",
+      "evidence_sha256": "5c48fcac6abb8dfb03cb778826c7a237d10c83a495299674d33dee0d6190c8b4",
+      "excerpt": "Mid-Single Digit Revenue Growth",
+      "published_at": "2026-08-13T10:46:05.000Z",
+      "checked_at": "2026-12-30T09:04:10+00:00",
+      "rationale": "8/10高値後8/13通期見通しを受け調整後終値-16.49%。Reuters https://www.reuters.com/business/retail-consumer/tapestry-forecasts-strong-annual-profit-coach-draws-young-shoppers-2026-08-13/ はKate Spade低迷と消費減速を要因として報道。12/10はTPR-5.06%、S&P500-2.91%、アパレル同業も下落（https://www.trefis.com/stock/tpr/articles/634279/why-did-coach-owner-tapestry-s-stock-move/2026-12-11）。業績想定・市場需給の影響が有力と推定。11/5に通期上方修正済みで、会社が株価要因を直接断定したものではない。"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+      "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+      "excerpt": "Exceeded First Quarter Revenue, Gross Margin, Operating Margin, and EPS Guidance",
+      "published_at": "2026-11-05T11:45:31.000Z",
+      "checked_at": "2026-12-30T09:04:10+00:00",
+      "rationale": "公式11/5 Q1売上+11%、GAAP営業利益+29%、EPS+38%、Coach+16%、FCF見通し維持。Kate Spade弱さと流通最適化費用は認識するが、全社事業を毀損する規模の新事象は公式ニュース・決算から確認されず、全社見通しは上方修正。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1116132/000114036126042034/ef20084882_ex99-1.htm",
+      "evidence_sha256": "ae0b984e85f6970baab65b352e3d28dd68c941d173a730ecb46ac49c89c7d52d",
+      "excerpt": "February 4, 2027",
+      "published_at": "2026-11-05T11:45:31.000Z",
+      "checked_at": "2026-12-30T09:04:10+00:00",
+      "rationale": "11/5公式決算リリースのUpcoming Eventsで2027年2/4次回決算予定を確認。12/30正式枠から3営業日除外期間外。",
+      "date": "2027-02-04",
+      "next_date_unannounced": false
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-31T05:45:00+09:00"
 }

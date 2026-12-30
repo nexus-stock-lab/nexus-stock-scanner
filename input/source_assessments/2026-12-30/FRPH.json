@@ -4,25 +4,33 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "edfbf99bf5ccf40ff277e7810d77316d030a99dccf4ec3d996903958dd84eb59",
   "financial_evidence_sha256": "86c12c809511141b92912bf75968a8d9aa05aa4fe888b431d766620a5b338271",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-30T09:05:16+00:00",
   "generated_at": "2026-12-30T09:30:51.194827+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q2にはLakelandとBroward/Davieの実質完成をQ3予定としたがQ3はQ4後ろ倒し。明確な通期数値見通しの維持を立証できず、遅延の収益影響を確認保留。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000090/frph-20261104xexx99.htm",
+      "evidence_sha256": "a8a96a7e9a42bafeb883bb7ea7a421ed83629f5d00c5ec87300799ceff9e5a66",
+      "excerpt": "continued leasing challenges in our Washington, DC multifamily assets and Maryland industrial portfolio",
+      "published_at": "2026-11-04T22:03:39.000Z",
+      "checked_at": "2026-12-30T09:05:16+00:00",
+      "rationale": "Q2とQ3公式決算の集合住宅・産業不動産の低稼働率、NOI減少、増加費用、金利収益減が株価下落の合理的な要因と推定。鉱業ロイヤルティ成長およびQ3リース進展は確認。株価の個別日の因果を断定しない。"
     },
     "no_material_business_impairment": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "Q3純損失16.5万ドル、持分NOI前年比5%減、集合住宅NOI12%減・産業商業NOI28%減。Q2から賃貸苦戦継続、開発竣工後の収益化未確認。一方鉱業ロイヤルティ+10%、賃貸契約増など改善材料あり。重大毀損なしを現時点で判断保留。"
     },
     "next_earnings": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "公式IRイベントのQ3は11/5、8-K受理は11/4夜。前回結果の実発表日時と引用日が異なるため、次回日程と60日例外の根拠を照合するまで明示保留。"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2026-12-31T05:45:00+09:00"
 }
