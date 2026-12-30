@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "edfbf99bf5ccf40ff277e7810d77316d030a99dccf4ec3d996903958dd84eb59",
   "decision_time_jst": "2026-12-30T23:45:00+09:00",
-  "observed_at": "2026-12-30T09:39:23.918009+09:00",
+  "observed_at": "2026-12-30T11:43:17.879959+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1108,27 +1108,42 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "a07ca3692c5e53ac9bb6b501401115fa24da55a6d439a03661630b5256c83c60",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "decline_explanation_verified: No stock price decline or explanation of market/temporary factors causing a stock drop is documented in the provided disclosures."
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The company raised its full-year 2026 revenue guidance in its latest Q3 2026 results press release from $505 million - $525 million (given in Q2 2026) to $545 million - $555 million.",
+          "source": "https://www.sec.gov/Archives/edgar/data/851310/000119312526443647/hlit-ex99_1.htm",
+          "evidence_sha256": "411cf107c32fe4f13b21191765ba4e7baecb1c83e6fedc9eba4ab2fb73b0c90e",
+          "excerpt": "Company raises full-year 2026 revenue outlook to $545 million - $555 million",
+          "published_at": "2026-11-02T21:07:41.000Z",
+          "checked_at": "2026-12-30T11:43:17.393910+09:00"
         },
         "decline_explanation_verified": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "No stock price decline or explanation of market/temporary factors causing a stock drop is documented in the provided disclosures."
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "Latest disclosures for Q3 2026 demonstrate raised full-year guidance, no going-concern issues, no bankruptcy filings, and no major accounting problems.",
+          "source": "https://www.sec.gov/Archives/edgar/data/851310/000119312526443647/hlit-ex99_1.htm",
+          "evidence_sha256": "411cf107c32fe4f13b21191765ba4e7baecb1c83e6fedc9eba4ab2fb73b0c90e",
+          "excerpt": "Company raises full-year 2026 revenue outlook to $545 million - $555 million",
+          "published_at": "2026-11-02T21:07:41.000Z",
+          "checked_at": "2026-12-30T11:43:17.393910+09:00"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "rationale": "The company released its actual third-quarter 2026 earnings results on November 2, 2026, which is within 60 calendar days of the decision time (2026-12-31 JST). An unannounced future date is not estimated.",
+          "source": "https://www.sec.gov/Archives/edgar/data/851310/000119312526443647/hlit-20261102.htm",
+          "evidence_sha256": "a27fd1077b99be5a500aa0464d604a9eef8cda3ab08100790aff561cead6c1c9",
+          "excerpt": "On November 2, 2026, Harmonic Inc. (the “ Company ”) issued a press release regarding its preliminary unaudited financial results for the quarter ended October 2, 2026.",
+          "published_at": "2026-11-02T21:07:41.000Z",
+          "checked_at": "2026-12-30T11:43:17.393910+09:00",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-02"
         }
       },
       "official_documents": [
@@ -1194,7 +1209,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "36050f10d10f6a2aff5a25665abf155dc63bbd442e1f2c06c76c5b2073dae2cb"
+      "assessment_sha256": "444f025e71005837da496e74f1e578dec7706ed227ef3a712b8009af0e9ba2c9"
     },
     {
       "symbol": "HSTM",
@@ -2692,14 +2707,15 @@
     "BUR",
     "TPR",
     "MPTI",
-    "HLIT",
     "UUUU",
     "LPX",
     "BXC",
     "AMSC",
     "RDDT"
   ],
-  "reviewed_unheld_holds": [],
+  "reviewed_unheld_holds": [
+    "HLIT"
+  ],
   "held_pending": [
     "HXL",
     "CAL",
@@ -2759,190 +2775,180 @@
   "active_pass_count": 0,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
-    "observed_at": "2026-12-30T09:30:14.443264+09:00",
+    "observed_at": "2026-12-30T11:35:39.701381+09:00",
     "reviewer_id": "gemini-delegated",
     "model": "gemini-3.8-flash",
     "results": [
       {
-        "symbol": "MP",
-        "status": "HELD",
-        "reason": "GEMINI_TIMEOUT_UNVERIFIED",
-        "attempted_roles": [
-          "primary",
-          "primary"
-        ]
-      },
-      {
-        "symbol": "MPTI",
-        "status": "HELD",
-        "reason": "GEMINI_HTTP_503",
-        "attempted_roles": [
-          "primary"
-        ],
-        "provider_diagnostics": {
-          "retry_after_seconds": 30
-        }
-      },
-      {
-        "symbol": "FRPH",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "BUR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
-        "symbol": "TPR",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
-      },
-      {
         "symbol": "HLIT",
-        "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
-        "attempted_roles": []
+        "status": "INSUFFICIENT_EVIDENCE"
       },
       {
         "symbol": "UUUU",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LPX",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "BXC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AMSC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "RDDT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MP",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "FRPH",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "BUR",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "TPR",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
+        "attempted_roles": []
+      },
+      {
+        "symbol": "MPTI",
+        "status": "HELD",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HXL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CAL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CW",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "KMT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ACAD",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "AVO",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "CIEN",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "FLEX",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GDDY",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "GTES",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "HSTM",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "IPGP",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "LINC",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "ORCL",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PHAT",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "PRLB",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "TKR",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       },
       {
         "symbol": "XPER",
         "status": "HELD",
-        "reason": "GEMINI_PROVIDER_DEFERRED",
+        "reason": "DAILY_REVIEW_BUDGET_DEFERRED",
         "attempted_roles": []
       }
     ],
@@ -2971,6 +2977,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 11,
+  "codex_pending_count": 10,
   "codex_queue_path": "input/review_reports/2026-12-30/codex_queue.json"
 }
