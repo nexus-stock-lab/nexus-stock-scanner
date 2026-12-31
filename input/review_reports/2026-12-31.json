@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
   "decision_time_jst": "2026-12-31T23:45:00+09:00",
-  "observed_at": "2026-12-31T18:21:58.223083+09:00",
+  "observed_at": "2026-12-31T20:42:22.157952+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -649,30 +649,46 @@
     },
     {
       "symbol": "DMC",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "FAIL",
       "financial_evidence_sha256": "056514be95a23f18610027fd60da7653924d924e632bd5225f1811d93e35c80b",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "next_earnings: 公式IRイベント https://investorrelations.freshdelmonte.com/events-and-presentations/ に次回決算日なし。10/28実決算から12/31 NY日64暦日、60日条件外。",
+        "guidance_not_lowered: 7/29・10/28公式決算を照合。Q3増収・利益改善だが同一期間の明示的な売上見通し維持を確認できない。12/18計画的CEO交代は売上見通しではない。"
       ],
       "assertions": {
         "guidance_not_lowered": {
           "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "rationale": "7/29・10/28公式決算を照合。Q3増収・利益改善だが同一期間の明示的な売上見通し維持を確認できない。12/18計画的CEO交代は売上見通しではない。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000047/october282026-earningspr.htm",
+          "evidence_sha256": "cdac76dc41010b4ac22bfb913687fcc14b3bbcedd21409812e1a77cdfc504b28",
+          "excerpt": "volume, foreign currency, and cost pressures",
+          "published_at": "2026-10-28T10:02:03.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "10/29調整終値-4.24%（当日research）。Q3売上11.0億ドルは市場予想11.6億ドルを下回り、数量・為替・原価圧力と買収統合負担を考慮し収益期待の修正を合理的要因と推定。株価因果は断定しない。https://www.investing.com/news/earnings/del-monte-meets-earnings-view-but-revenue-falls-short-93CH-4978153"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000050/fdp-20260925.htm",
+          "evidence_sha256": "75c08309ed53f01265ecfaca57e9a2f39d689ed29cda154ee36f47ef7e2278c5",
+          "excerpt": "we were in compliance with all the covenants contained in the 2026 Amended Credit Agreement",
+          "published_at": "2026-10-28T20:21:08.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "Q3売上+7.2%、営業黒字29.1百万ドル、債務契約遵守。買収で負債増・農場閉鎖・CEO退職金は注意点、12/18後継者就任は計画的人事。買収対象の破産と上場発行体を区別。確認資料から重大事業毀損の新事実なし。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": false,
+          "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000047/october282026-earningspr.htm",
+          "evidence_sha256": "cdac76dc41010b4ac22bfb913687fcc14b3bbcedd21409812e1a77cdfc504b28",
+          "excerpt": "October 28, 2026",
+          "published_at": "2026-10-28T10:02:03.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "公式IRイベント https://investorrelations.freshdelmonte.com/events-and-presentations/ に次回決算日なし。10/28実決算から12/31 NY日64暦日、60日条件外。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-10-28"
         }
       },
       "official_documents": [
@@ -738,7 +754,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "12e0b578eee123eb47ff18648fbd4e043bc527344a753a1cc23fdc00c024b33f"
+      "assessment_sha256": "94cbae6971ae27c5b188b6bd2e77d81a4a1ada20c6dee2b1c37873192016d603"
     },
     {
       "symbol": "FLEX",
@@ -1033,27 +1049,47 @@
       "status": "INSUFFICIENT_EVIDENCE",
       "financial_evidence_sha256": "db047908a6f47449917ca82ef80efcf322511bdb3060694b59afe400f11e5ac0",
       "reasons": [
-        "guidance_not_lowered: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "decline_explanation_verified: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "no_material_business_impairment: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。",
-        "next_earnings: 公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+        "ValueError: announced earnings date missing from official quote"
       ],
       "assertions": {
         "guidance_not_lowered": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526448527/glue-ex99_1.htm",
+          "evidence_sha256": "f4f8cb3bba4aec42da8a12b7e41d37115d6079161fd6d30c0d4bd17c7cb872b2",
+          "excerpt": "Monte Rosa expects its collaborator, Novartis, to initiate additional Phase 2 studies",
+          "published_at": "2026-11-05T12:02:56.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "8/6 Q2はNovartis複数Phase2開始を2026年予想、11/5 Q3で2件開始、50百万+37.5百万ドルの提携収益マイルストーン成立。追加試験によるマイルストーン収益機会の見通し維持、資金見通し2029年まで維持。数値年間売上予想は未発表のため提携収益の定性的見通しを判定根拠とした。GFORCE-2開始は2027年上期へ後ろ倒しだが当該提携収益とは別。11/30・12/7公式IRで臨床進展継続、売上見通し下方修正なし。"
         },
         "decline_explanation_verified": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526478493/d69962d8k.htm",
+          "evidence_sha256": "0cf0e15e5871795f2e3e60c9b649d5fe3c189604574d90cf88370d5a2cbd9952",
+          "excerpt": "“at the market” equity offering program",
+          "published_at": "2026-11-25T21:08:51.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "10/2 -6.75%は良好な臨床発表翌日、11/12 -9.70%、12/8 -9.20%（当日research調整終値）。12/8個別悪材料なしとの報道、同業一部下落もまちまち https://www.gurufocus.com/news/9245702/monte-rosa-therapeutics-glue-stock-is-down-90-today-without-company-news 。11/25公式ATM増資開示による潜在希薄化と先行上昇後の期待剥落・需給を合理的要因として推定。実発行や事業毀損とは区別し下落全期間の因果を断定しない。"
         },
         "no_material_business_impairment": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526448568/glue-20260930.htm",
+          "evidence_sha256": "6689a4265a34877c1b865208afacdfc498bd9ef1042f53b5c6dfd60df6822cb5",
+          "excerpt": "We anticipate that our existing cash and cash equivalents and marketable securities support our cash runway into 2029.",
+          "published_at": "2026-11-05T12:13:34.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "Q3提携収益54.4百万ドル（前年12.8）、営業損失1.94百万ドル（前年32.98）、現金等582.6百万ドル、資金2029年まで。11/25 ATM潜在希薄化はあるが資金調達手段で実発行を断定しない。11/30公式更新 https://ir.monterosatx.com/news-releases/news-release-details/monte-rosa-therapeutics-announces-updated-phase-12-data-showing と12/7公式IR https://ir.monterosatx.com/investor-relations で臨床進展確認。重大な新規毀損は公式資料に確認されない。臨床リスクは残る。"
         },
         "next_earnings": {
-          "value": null,
-          "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+          "value": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526448527/glue-ex99_1.htm",
+          "evidence_sha256": "f4f8cb3bba4aec42da8a12b7e41d37115d6079161fd6d30c0d4bd17c7cb872b2",
+          "excerpt": "Nov. 5, 2026",
+          "published_at": "2026-11-05T12:02:56.000Z",
+          "checked_at": "2026-12-31T11:39:29+00:00",
+          "rationale": "11/5実決算から12/31 NY日56暦日。公式IRイベント https://ir.monterosatx.com/news-and-events/events 、最新ニュースに次回決算の公式公表なし。既存60日条件内。",
+          "date": "",
+          "next_date_unannounced": true,
+          "last_earnings_date": "2026-11-05"
         }
       },
       "official_documents": [
@@ -1116,7 +1152,7 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "1095f4b1bf9b7a1bfb4817ba01673bf1d2b42b1082d596f33115bafbce994f4d"
+      "assessment_sha256": "f64caa17ba1588f05ec64c476409a122b600ae99895323d5a70eecb1622062d3"
     },
     {
       "symbol": "GTES",
@@ -2443,12 +2479,11 @@
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
     "PASS": 0,
-    "FAIL": 0,
-    "INSUFFICIENT_EVIDENCE": 26
+    "FAIL": 1,
+    "INSUFFICIENT_EVIDENCE": 25
   },
   "financial_pass_count": 26,
   "unreviewed_unheld": [
-    "DMC",
     "GLUE"
   ],
   "reviewed_unheld_holds": [
@@ -2480,14 +2515,12 @@
     "LPX"
   ],
   "direct_review_focus": [
-    "DMC",
     "GLUE"
   ],
   "pending_review_queue": [
     "FRPH",
     "HXL",
     "WLFC",
-    "DMC",
     "MPTI",
     "GLUE",
     "ACAD",
@@ -2706,6 +2739,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 2,
+  "codex_pending_count": 1,
   "codex_queue_path": "input/review_reports/2026-12-31/codex_queue.json"
 }
