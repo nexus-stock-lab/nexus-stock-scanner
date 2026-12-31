@@ -4,25 +4,46 @@
   "rules_version": "nexus_rules_20261105_v3",
   "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
   "financial_evidence_sha256": "056514be95a23f18610027fd60da7653924d924e632bd5225f1811d93e35c80b",
-  "reviewed_at": null,
+  "reviewed_at": "2026-12-31T11:39:29+00:00",
   "generated_at": "2026-12-31T18:16:32.378820+09:00",
-  "reviewer_id": "unassigned",
+  "reviewer_id": "codex-delegated",
   "assertions": {
     "guidance_not_lowered": {
       "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "rationale": "7/29・10/28公式決算を照合。Q3増収・利益改善だが同一期間の明示的な売上見通し維持を確認できない。12/18計画的CEO交代は売上見通しではない。"
     },
     "decline_explanation_verified": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000047/october282026-earningspr.htm",
+      "evidence_sha256": "cdac76dc41010b4ac22bfb913687fcc14b3bbcedd21409812e1a77cdfc504b28",
+      "excerpt": "volume, foreign currency, and cost pressures",
+      "published_at": "2026-10-28T10:02:03.000Z",
+      "checked_at": "2026-12-31T11:39:29+00:00",
+      "rationale": "10/29調整終値-4.24%（当日research）。Q3売上11.0億ドルは市場予想11.6億ドルを下回り、数量・為替・原価圧力と買収統合負担を考慮し収益期待の修正を合理的要因と推定。株価因果は断定しない。https://www.investing.com/news/earnings/del-monte-meets-earnings-view-but-revenue-falls-short-93CH-4978153"
     },
     "no_material_business_impairment": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": true,
+      "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000050/fdp-20260925.htm",
+      "evidence_sha256": "75c08309ed53f01265ecfaca57e9a2f39d689ed29cda154ee36f47ef7e2278c5",
+      "excerpt": "we were in compliance with all the covenants contained in the 2026 Amended Credit Agreement",
+      "published_at": "2026-10-28T20:21:08.000Z",
+      "checked_at": "2026-12-31T11:39:29+00:00",
+      "rationale": "Q3売上+7.2%、営業黒字29.1百万ドル、債務契約遵守。買収で負債増・農場閉鎖・CEO退職金は注意点、12/18後継者就任は計画的人事。買収対象の破産と上場発行体を区別。確認資料から重大事業毀損の新事実なし。"
     },
     "next_earnings": {
-      "value": null,
-      "rationale": "公式資料の明示的な定性審査が未完了。収集だけでは承認しない。"
+      "value": false,
+      "source": "https://www.sec.gov/Archives/edgar/data/1047340/000104734026000047/october282026-earningspr.htm",
+      "evidence_sha256": "cdac76dc41010b4ac22bfb913687fcc14b3bbcedd21409812e1a77cdfc504b28",
+      "excerpt": "October 28, 2026",
+      "published_at": "2026-10-28T10:02:03.000Z",
+      "checked_at": "2026-12-31T11:39:29+00:00",
+      "rationale": "公式IRイベント https://investorrelations.freshdelmonte.com/events-and-presentations/ に次回決算日なし。10/28実決算から12/31 NY日64暦日、60日条件外。",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-10-28"
     }
-  }
+  },
+  "delegation_id": "owner_20261107_paper_only",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2027-01-01T05:45:00+09:00"
 }
