@@ -1,0 +1,168 @@
+{
+  "decision_time_jst": "2026-12-31T23:45:00+09:00",
+  "plan_sha256": "42ca7fa760a1847e1c4cfe84b4e1a6e8a4561d3312ba548d925711124b29bab2",
+  "observed_at": "2027-01-01T00:01:00.589981+09:00",
+  "report": {
+    "decision_time_jst": "2026-12-31T23:45:00+09:00",
+    "paper_only": true,
+    "pending_evidence": [
+      "Official guidance/decline-cause review where evidence is missing"
+    ],
+    "prices": [
+      {
+        "symbol": "GLUE",
+        "status": "REFERENCE_OBSERVED",
+        "evidence_uri": "input/market_evidence/9e2691f4b6509c2248c1c40fadb85e28dc84a11c8f9a02e7cd53f0d189feddc4.json",
+        "price": 9.59,
+        "market_time": "2026-12-31T14:44:49.538961335Z",
+        "source": "Alpaca historical SIP",
+        "retrieved_at": "2027-01-01T00:01:00.960160+09:00",
+        "reference_age_seconds": 10.461038665,
+        "provider_verified": true,
+        "previous_close": 9.649999618530273,
+        "previous_close_date": "2026-12-30",
+        "reason": "Reference price verified; entry still requires approved evidence-bearing plan"
+      }
+    ],
+    "registered": 1,
+    "session": {
+      "open": true,
+      "session": "2026-12-31",
+      "market_open": "2026-12-31T14:30:00+00:00",
+      "market_close": "2026-12-31T21:00:00+00:00",
+      "source": "exchange_calendars XNYS",
+      "version": "4.13.5"
+    },
+    "research_candidates": 21,
+    "plan_audit": [
+      {
+        "symbol": "UA",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "CDZI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "MDXG",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "WLFC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "FRPH",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "TBN",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "DMC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "CGNT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "ABEO",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "HXL",
+        "status": "ALREADY_OPEN",
+        "reason": "Open paper position; no new entry plan"
+      },
+      {
+        "symbol": "MPTI",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "XRPN",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "RGNX",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "VITL",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "XPOF",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "GPOR",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "SGHC",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "FBRT",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "INSP",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      },
+      {
+        "symbol": "SKYD",
+        "status": "BLOCKED",
+        "reason": "official guidance, decline and earnings evidence missing"
+      }
+    ],
+    "disclosure_checks": [
+      {
+        "symbol": "GLUE",
+        "status": "NO_NEW_SEC_FILINGS_OBSERVED",
+        "new_accessions": [],
+        "sec_clear": true,
+        "ir_coverage_verified": false,
+        "source": "https://data.sec.gov/submissions/CIK0001826457.json",
+        "evidence_sha256": "3924ec57bff120b492dd07472a6d02d712e14ec57535a967d58d04ec81f8b828",
+        "retrieved_at": "2027-01-01T00:01:00.864149+09:00",
+        "registered": true,
+        "may_register": true
+      }
+    ],
+    "price_diagnostics_deferred": 20,
+    "verified_quote_count": 1,
+    "status": "VERIFIED_INPUT_READY",
+    "entry_audit": [
+      {
+        "symbol": "GLUE",
+        "status": "REGISTERED",
+        "trade_id": "GLUE-2026-12-31T23:45:00+09:00",
+        "decision_time_jst": "2026-12-31T23:45:00+09:00",
+        "rr": 3.3953468167342242
+      }
+    ],
+    "may_register": true
+  },
+  "sha256": "a772df997af6c8a0b39f67d3dbed38729a4b061302b89715b6d469a6e7da79e5"
+}
