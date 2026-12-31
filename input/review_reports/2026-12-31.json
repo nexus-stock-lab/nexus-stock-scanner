@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
   "decision_time_jst": "2026-12-31T23:45:00+09:00",
-  "observed_at": "2026-12-31T20:42:22.157952+09:00",
+  "observed_at": "2026-12-31T20:46:47.736480+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -1046,10 +1046,10 @@
     },
     {
       "symbol": "GLUE",
-      "status": "INSUFFICIENT_EVIDENCE",
+      "status": "PASS",
       "financial_evidence_sha256": "db047908a6f47449917ca82ef80efcf322511bdb3060694b59afe400f11e5ac0",
       "reasons": [
-        "ValueError: announced earnings date missing from official quote"
+        "All four explicit assertions validated"
       ],
       "assertions": {
         "guidance_not_lowered": {
@@ -1081,9 +1081,9 @@
         },
         "next_earnings": {
           "value": true,
-          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526448527/glue-ex99_1.htm",
-          "evidence_sha256": "f4f8cb3bba4aec42da8a12b7e41d37115d6079161fd6d30c0d4bd17c7cb872b2",
-          "excerpt": "Nov. 5, 2026",
+          "source": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526448527/glue-20261105.htm",
+          "evidence_sha256": "eacc26353310c09aff8a685f2b68a3d459e5fa828a3a59be80a7a85287cb1c9a",
+          "excerpt": "On November 5, 2026, Monte Rosa Therapeutics, Inc. (the \"Company\") announced its financial results for the quarter ended September 30, 2026.",
           "published_at": "2026-11-05T12:02:56.000Z",
           "checked_at": "2026-12-31T11:39:29+00:00",
           "rationale": "11/5実決算から12/31 NY日56暦日。公式IRイベント https://ir.monterosatx.com/news-and-events/events 、最新ニュースに次回決算の公式公表なし。既存60日条件内。",
@@ -1152,7 +1152,9 @@
         "registry_version": "official_ir_20261029_v1",
         "status": "IR_SOURCE_NOT_CONFIGURED"
       },
-      "assessment_sha256": "f64caa17ba1588f05ec64c476409a122b600ae99895323d5a70eecb1622062d3"
+      "assessment_sha256": "e3d70ef2b02914b0541d50a48530576062c7e0594aef1b54999dc119340d9c77",
+      "packet_sha256": "a0ddb53dddb710403c67c4ce72bb0ad5df69afb362d047978e465b95389374a4",
+      "saved_path": "input/review_inbox/2026-12-31/GLUE.json"
     },
     {
       "symbol": "GTES",
@@ -2473,19 +2475,17 @@
       "assessment_sha256": "75983f0668f2707ce822ab5bec62c71c35894ed0854aad36a32f738a1f1395da"
     }
   ],
-  "saved_count": 0,
-  "local_readback_count": 0,
+  "saved_count": 1,
+  "local_readback_count": 1,
   "remote_verified_count": 0,
   "remote_verification": "NOT_PERFORMED_BY_THIS_LOCAL_PROCESS",
   "counts": {
-    "PASS": 0,
+    "PASS": 1,
     "FAIL": 1,
-    "INSUFFICIENT_EVIDENCE": 25
+    "INSUFFICIENT_EVIDENCE": 24
   },
   "financial_pass_count": 26,
-  "unreviewed_unheld": [
-    "GLUE"
-  ],
+  "unreviewed_unheld": [],
   "reviewed_unheld_holds": [
     "FRPH",
     "WLFC",
@@ -2514,15 +2514,12 @@
     "BXC",
     "LPX"
   ],
-  "direct_review_focus": [
-    "GLUE"
-  ],
+  "direct_review_focus": [],
   "pending_review_queue": [
     "FRPH",
     "HXL",
     "WLFC",
     "MPTI",
-    "GLUE",
     "ACAD",
     "AVO",
     "CAL",
@@ -2544,7 +2541,7 @@
     "BXC",
     "LPX"
   ],
-  "active_pass_count": 0,
+  "active_pass_count": 1,
   "automated_review": {
     "kind": "AUTOMATED_SEMANTIC_REVIEW",
     "observed_at": "2026-12-31T18:16:05.697407+09:00",
@@ -2739,6 +2736,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 1,
+  "codex_pending_count": 0,
   "codex_queue_path": "input/review_reports/2026-12-31/codex_queue.json"
 }
