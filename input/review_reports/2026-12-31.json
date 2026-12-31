@@ -2,7 +2,7 @@
   "kind": "SOURCE_REVIEW_REPORT",
   "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
   "decision_time_jst": "2026-12-31T23:45:00+09:00",
-  "observed_at": "2026-12-31T23:26:23.088362+09:00",
+  "observed_at": "2027-01-01T00:02:31.334982+09:00",
   "rules_version": "nexus_rules_20261105_v3",
   "results": [
     {
@@ -2483,7 +2483,10 @@
     "INSUFFICIENT_EVIDENCE": 24
   },
   "financial_pass_count": 26,
-  "unreviewed_unheld": [],
+  "unreviewed_unheld": [
+    "BXC",
+    "LPX"
+  ],
   "reviewed_unheld_holds": [
     "FRPH",
     "WLFC",
@@ -2508,11 +2511,12 @@
     "PRLB",
     "TKR",
     "XPER",
-    "AMSC",
+    "AMSC"
+  ],
+  "direct_review_focus": [
     "BXC",
     "LPX"
   ],
-  "direct_review_focus": [],
   "pending_review_queue": [
     "FRPH",
     "HXL",
@@ -2734,6 +2738,6 @@
     },
     "status": "COMPLETED_WITH_EXPLICIT_HOLDS"
   },
-  "codex_pending_count": 0,
+  "codex_pending_count": 2,
   "codex_queue_path": "input/review_reports/2026-12-31/codex_queue.json"
 }
