@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "symbol": "MPTI",
+    "assertions": [
+      {
+        "name": "guidance_not_lowered",
+        "verdict": "UNKNOWN",
+        "rationale": "The provided documents contain detailed reports of historical revenue and backlogs, but do not contain explicit quantitative revenue guidance issued by management to verify whether guidance was reaffirmed or lowered.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "decline_explanation_verified",
+        "verdict": "SUPPORTED",
+        "rationale": "The documents explicitly attribute a decrease in diluted earnings per share to an increase in weighted shares outstanding resulting from a rights offering completed in April 2026.",
+        "date": "",
+        "citations": [
+          {
+            "document_id": "b261ddbce48687f41fffdf3c420f2ec595942eba6585fba158ba27a8a8f32332",
+            "excerpt": "The decrease in diluted earnings per share is due to the increase in weighted shares outstanding related to the rights offering that was completed in April 2026."
+          }
+        ]
+      },
+      {
+        "name": "no_material_business_impairment",
+        "verdict": "UNKNOWN",
+        "rationale": "The available document set is limited to specific quarterly earnings filings and press releases, which is inadequate in scope to fully exclude all potential unmentioned material accounting issues, going-concern assessments, or broader corporate liabilities.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "next_earnings",
+        "verdict": "SUPPORTED",
+        "rationale": "The latest actual earnings release date disclosed in the provided documents is November 12, 2026, which reported financial results for the three and nine months ended September 30, 2026. This actual results date is within 60 calendar days of the decision time (2027-01-01 JST). An unannounced future earnings date is not cited.",
+        "date": "2026-11-12",
+        "citations": [
+          {
+            "document_id": "960b4f5845bdca7460ed9ff84b88052f093ee90f9d4b7322607cc9cf5089360e",
+            "excerpt": "On November 12, 2026, M-tron Industries, Inc. (\"Mtron\" or the \"Company\") reported its financial results for the three and nine months ended September 30, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  "provider_response_sha256": "53e3d9d478c3f43dd7dfc6365e1101172519aadc0563547df79ec1cecd4b1926",
+  "model": "gemini-3.6-flash"
+}

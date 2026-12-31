@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "symbol": "WLFC",
+    "assertions": [
+      {
+        "name": "guidance_not_lowered",
+        "verdict": "UNKNOWN",
+        "rationale": "The provided documents contain historical financial statements and operational updates but do not contain explicit qualitative or quantitative revenue guidance figures issued by management for future periods.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "decline_explanation_verified",
+        "verdict": "UNKNOWN",
+        "rationale": "The documents do not contain any information or data regarding a stock price decline for WLFC.",
+        "date": "",
+        "citations": []
+      },
+      {
+        "name": "no_material_business_impairment",
+        "verdict": "SUPPORTED",
+        "rationale": "The latest SEC Form 10-Q filing for Q3 2026 demonstrates strong ongoing operations, record revenues, net profitability, full compliance with debt covenants, and substantial liquidity and available borrowing capacity. There are no indications of bankruptcy, going-concern warnings, or material financial impairments.",
+        "date": "",
+        "citations": [
+          {
+            "document_id": "feef03ef0480937d7e61a0538f2ed12303844d2f3b7b71ef3a1909c1e6258802",
+            "excerpt": "Record quarterly total revenue of $246.3 million, an increase of 34.3%"
+          },
+          {
+            "document_id": "94ad486ea7379be44109eafec8dbff38c4f7806255ca16c1ccfc0111669e175a",
+            "excerpt": "Compliance with these covenants is tested either monthly, quarterly or annually, as required, and the Company was in full compliance with all financial covenant requirements at September 30, 2026."
+          }
+        ]
+      },
+      {
+        "name": "next_earnings",
+        "verdict": "SUPPORTED",
+        "rationale": "No future earnings release date is announced in the provided text. Therefore, the latest actual earnings release date within 60 calendar days of the decision time (2027-01-01) is cited, which was November 3, 2026 for the third quarter 2026 financial results.",
+        "date": "2026-11-03",
+        "citations": [
+          {
+            "document_id": "feef03ef0480937d7e61a0538f2ed12303844d2f3b7b71ef3a1909c1e6258802",
+            "excerpt": "COCONUT CREEK, FL — November 3, 2026 — Willis Lease Finance Corporation (NASDAQ: WLFC) (“WLFC” or the “Company”), the leading lessor of commercial aircraft engines and global provider of aviation services, today announced its financial results for the third quarter ended September 30, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  "provider_response_sha256": "eee930fc60041e51154657aa19e191eca713b1730cc2566d754d993e9ef8aac9",
+  "model": "gemini-3.6-flash"
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "FRPH",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
+  "financial_evidence_sha256": "fce17dab22d42da7a9751f4684807332010ff8f0abd6b61d9ac908e0c134aa2c",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-31T18:19:52.558936+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2027-01-01T05:45:00+09:00",
+  "automated_evidence_sha256": "81a9fafa0768c2153b31b7124b323c2249784a336f2bd6b9b6edea91d3ffd47c",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The provided documents do not disclose explicit numeric annual revenue guidance for the current or upcoming periods, nor do they contain explicit statements regarding whether revenue guidance was reaffirmed, raised, or lowered."
+    },
+    "decline_explanation_verified": {
+      "value": true,
+      "rationale": "The executive management explicitly attributes lower stock/operational performance and pressures across quarters to sector and temporary factors such as leasing challenges/vacancies in Washington, D.C. multifamily assets and Maryland industrial portfolios, higher G&A expenses from integrating the Altman acquisition, and reduced interest income as cash was deployed into development projects.",
+      "source": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000090/frph-20261104xexx99.htm",
+      "evidence_sha256": "31e848923b3ac38793145a94711ed0c7420a3b49d1245edfff0aa57c5b5b15e1",
+      "excerpt": "“Third quarter results reflect continued leasing challenges in our Washington, DC multifamily assets and Maryland industrial portfolio, higher G&A following the Altman acquisition, and lower interest income as we deploy cash into development and balances in our lending ventures decline,” said John Baker III, CEO of FRP Holdings.",
+      "published_at": "2026-11-04T22:03:39.000Z",
+      "checked_at": "2026-12-31T18:19:52.558936+09:00"
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The company's Form 10-Q filing for the quarter ended September 30, 2026 confirms that FRP Holdings, Inc. remains a going concern with substantial assets ($777.2 million), cash and cash equivalents ($73.2 million), and available credit line capacity ($37.9 million). The filing confirms compliance with all debt covenants and reports no material legal proceedings, going-concern warnings, or bankruptcy disclosures.",
+      "source": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000093/frph-20260930.htm",
+      "evidence_sha256": "59c60b64829b2f7bb5ea590fbb57f2bd67957a2e036050c698c165a7997a080a",
+      "excerpt": "The Company was in compliance with all debt covenants as of September 30, 2026.",
+      "published_at": "2026-11-13T13:22:54.000Z",
+      "checked_at": "2026-12-31T18:19:52.558936+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "The company issued its press release for the third quarter ended September 30, 2026 on November 4, 2026 (filed via Form 8-K), which fell within 60 calendar days of the evaluation date (2027-01-01 JST). Future earnings dates remain unannounced in the provided sources.",
+      "source": "https://www.sec.gov/Archives/edgar/data/844059/000084405926000090/frph-20261104.htm",
+      "evidence_sha256": "6e382ca3e2b4d8c1890127f475918a9c35a6323481fa32664fd25b3fcca70dd4",
+      "excerpt": "On November 4, 2026, FRP Holdings, Inc. issued a press release announcing results of operations for the second quarter ended September 30, 2026.",
+      "published_at": "2026-11-04T22:03:39.000Z",
+      "checked_at": "2026-12-31T18:19:52.558936+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-04"
+    }
+  }
+}

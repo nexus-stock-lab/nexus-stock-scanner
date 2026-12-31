@@ -1,0 +1,44 @@
+{
+  "kind": "SOURCE_ASSESSMENT",
+  "symbol": "WLFC",
+  "rules_version": "nexus_rules_20261105_v3",
+  "research_sha256": "10106ec3a8e6896605c73eac0f6466e08f204615d0ded2cd953ce60370f5b658",
+  "financial_evidence_sha256": "994927b24086fea3c1391a3d6596e24c6cdf0a2e5c455f552795ef6ad7f5c4d1",
+  "reviewer_id": "gemini-delegated",
+  "delegation_id": "owner_20261120_official_paper_automation",
+  "reviewed_at": "2026-12-31T18:20:23.473101+09:00",
+  "approval_scope": "US_REGULAR_SESSION",
+  "decision_time_jst": "2027-01-01T05:45:00+09:00",
+  "automated_evidence_sha256": "8829023abbf8de2e9e2754f0eb40aaf8d108c851aa85c44252ec4792c3245d5d",
+  "assertions": {
+    "guidance_not_lowered": {
+      "value": null,
+      "rationale": "The provided documents contain historical financial statements and operational updates but do not contain explicit qualitative or quantitative revenue guidance figures issued by management for future periods."
+    },
+    "decline_explanation_verified": {
+      "value": null,
+      "rationale": "The documents do not contain any information or data regarding a stock price decline for WLFC."
+    },
+    "no_material_business_impairment": {
+      "value": true,
+      "rationale": "The latest SEC Form 10-Q filing for Q3 2026 demonstrates strong ongoing operations, record revenues, net profitability, full compliance with debt covenants, and substantial liquidity and available borrowing capacity. There are no indications of bankruptcy, going-concern warnings, or material financial impairments.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018164/000101816426000092/q32026ex991.htm",
+      "evidence_sha256": "feef03ef0480937d7e61a0538f2ed12303844d2f3b7b71ef3a1909c1e6258802",
+      "excerpt": "Record quarterly total revenue of $246.3 million, an increase of 34.3%",
+      "published_at": "2026-11-03T13:25:22.000Z",
+      "checked_at": "2026-12-31T18:20:23.473101+09:00"
+    },
+    "next_earnings": {
+      "value": true,
+      "rationale": "No future earnings release date is announced in the provided text. Therefore, the latest actual earnings release date within 60 calendar days of the decision time (2027-01-01) is cited, which was November 3, 2026 for the third quarter 2026 financial results.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1018164/000101816426000092/q32026ex991.htm",
+      "evidence_sha256": "feef03ef0480937d7e61a0538f2ed12303844d2f3b7b71ef3a1909c1e6258802",
+      "excerpt": "COCONUT CREEK, FL — November 3, 2026 — Willis Lease Finance Corporation (NASDAQ: WLFC) (“WLFC” or the “Company”), the leading lessor of commercial aircraft engines and global provider of aviation services, today announced its financial results for the third quarter ended September 30, 2026.",
+      "published_at": "2026-11-03T13:25:22.000Z",
+      "checked_at": "2026-12-31T18:20:23.473101+09:00",
+      "date": "",
+      "next_date_unannounced": true,
+      "last_earnings_date": "2026-11-03"
+    }
+  }
+}
